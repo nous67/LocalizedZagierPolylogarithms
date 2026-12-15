@@ -3,4 +3,4 @@ This is a proposed (and likely correct with lean asides from things taken as hyp
 
 GH - AI Agents were extensively used including Opus 5.5, Fable 5.2, and GPT Astra 6.3
 
-TLDR lol: Localized polylogarithm symbols over number fields. Zagier's determinant formula and Goncharov's formal depth criteria, with Lean 4 verification from explicit hypotheses. Independent review welcome.
+TLDR: Localized polylogarithm symbols over number fields. Zagier's determinant formula and Goncharov's formal depth criteria, with Lean 4 verification from explicit hypotheses. Independent review welcome.
