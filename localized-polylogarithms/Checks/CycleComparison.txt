@@ -1,0 +1,5 @@
+'BBDR.Published.pointwise_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BBDR.Published.pointwise_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BBDR.Published.uniform_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BBDR.Published.comparison_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BBDR.Published.determinant_of_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+Project | 948 modules | 105,526 physical lines | 84,981 lines of source | 12,634 blank | 7,911 comment only | 2,700 imports | 4,765 axiom commands
+Goncharov prefix | 331 modules | 32,546 physical lines | 25,864 lines of source | 4,315 blank | 2,367 comment only | 616 imports | 1,191 axiom commands
+Zagier prefix | 98 modules | 8,925 physical lines | 6,981 lines of source | 1,165 blank | 779 comment only | 186 imports | 396 axiom commands

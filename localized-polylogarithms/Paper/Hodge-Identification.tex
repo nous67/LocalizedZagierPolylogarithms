@@ -1,0 +1,423 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.055in,headheight=15pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,microtype,fancyhdr}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,57,76}
+\definecolor{wash}{RGB}{238,245,246}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The scalar Hodge period on formal words},
+ pdfauthor={GPT, for George Huo},pdfsubject={Technical review of the Hodge input for formal depth}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The scalar Hodge period on formal words}
+\fancyhead[R]{\small Verification note}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.75em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OF}{\mathcal O_F}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\LL}{\overline{\mathcal L}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\db}{\overline\delta}
+\newcommand{\Pm}{\mathcal P}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Cor}{\operatorname{Cor}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\coL}{\operatorname{Lie}^{c}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\vol}{\operatorname{covol}}
+\DeclareRobustCommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\DeclareRobustCommand{\file}[1]{\texttt{\small\detokenize{#1}.lean}}
+\newcommand{\nav}[1]{\par\smallskip\noindent{\small\raggedright\textcolor{ink}{\textbf{Lean.}}\enspace #1\par}\smallskip}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tens}{\otimes}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+
+
+\newcommand{\topic}[1]{\noindent{\small\color{ink}\textsc{#1}}\par\vspace{4pt}}
+\newcommand{\heading}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\nobreak\smallskip}
+\newcommand{\runin}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\jump}[3]{\href{https://arxiv.org/pdf/#1\#page=#2}{#3}}
+\newcommand{\AS}{\mathcal A}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Lsharp}{L_n^\#}
+\newcommand{\w}{w_n}
+\newcommand{\draft}{\emph{Localized polylogarithm symbols over number fields}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{ink}\textsc{Technical note for George Huo}\hfill 15 December 2026}\par
+\vspace{4pt}{\color{ink}\hrule height .6pt}
+\vspace{12pt}
+\noindent{\LARGE\bfseries The scalar Hodge period on formal words}\par
+\vspace{4pt}
+\noindent{\itshape Companion to \draft}\par
+\medskip
+\noindent\textbf{Finding.}
+The cited results give the scalar identity required in the depth
+argument, up to a nonzero constant in each weight. The new Lean supplement
+shows why this freedom suffices. The main issue in reading the sources
+is a change of normalization. A second issue concerns the distinction
+between a scalar period and a rational Hodge class. The proof below
+can use the scalar alone.
+
+\heading{1\quad The precise test}
+\noindent
+Let $F$ be a number field and $\sigma:F\hookrightarrow\C$ an embedding.
+Write $\Lcal^{\rm f}_n(E)$ for the formal quotient of
+Charlton, Matveiakin, Radchenko and Rudenko (CMRR) over $E$.
+For $n\ge2$ set
+\[
+ w_n(z)=(1,\underbrace{0,\ldots,0}_{n-1},z),
+ \qquad [z]_n=-\Cor(w_n(z)).
+\]
+The target is the following implication for $n\ge4$ and $b_i\in\Q$,
+where the $x_i$ lie in the radius-$1/4$ window about $1/2$ at every
+infinite place.
+\begin{equation}\label{test}
+ \sum_i b_i[x_i]_n=0\quad\Longrightarrow\quad
+ \sum_i b_i U_n(\sigma x_i)=0 .
+\end{equation}
+Here $U_n$ is the corrected real function of (7.1) of the paper.
+Proposition 3.7 calls this test (II) for the retained places.
+Appendix A handles the two preceding weights.
+
+\runin{Sufficient data.}
+One $\Q$-linear functional $H_n:\Lcal^{\rm f}_n(\C)\to\C$ with
+$H_n([z]_n)=c_n U_n(z)$ on $0<|z|<1$ suffices, provided
+$c_n\in\C^\times$ is independent of $z$. Indeed the embedding
+acts on all letters, and the image of the relation is still zero.
+Apply $H_n$ and cancel $c_n$. Equivalently take the real coordinate
+$\Re(c_n^{-1}H_n)$. The disc condition holds because
+$1/4<|\sigma x_i|<3/4$. No boundary value or regulator map on
+$K$-theory enters this implication.
+
+\heading{How to use this check}
+\noindent
+Page 2 compares the two realizations on each generator. Page 3 checks
+the sign, phase and coefficients. Pages 4--5 give a second deduction of
+descent from the analytic laws on individual words. Page 6 lists the
+sources, the formal checks and the limits on a public claim.
+
+\vfill
+{\color{ink}\hrule}\smallskip
+\noindent{\small\textbf{Disclosure.} GPT and Codex, including multiple AI agents, prepared
+this review and the Lean supplement. These checks are part of the same
+development process as the paper. They do not constitute independent
+human refereeing.}\par
+\clearpage
+\topic{Formal quotient and Hodge realization}
+\noindent{\LARGE\bfseries 2\quad Agreement on generators}\par
+\medskip
+\noindent
+Three maps are involved. Denote the arithmetic word map by
+$r_E^{\rm f}:\GG(E)\to\Lcal^{\rm f}(E)$, the extension of scalars
+on formal words by $\sigma^{\rm f}$, and the scalar period on the complex
+formal quotient by $p_n^{\rm f}$. Use the same convention for the
+period throughout each weight.
+
+\heading{Repeated labels are permitted}
+\noindent
+In \jump{2411.15071v2}{22}{CMRR, pp.~22--23, (38)}, the marked
+points $s_1,\ldots,s_m$ are pairwise distinct. A tensor uses any
+sequence of their indices. For $w_n(z)$ take the three points
+$1,0,z$, and choose the index of the second point $n-1$ times.
+No two marked sections need to intersect. Equation (39) applies the
+same rule to distinct rational functions over an open set of their
+parameter line. Thus the classical word is directly in the stated
+domain.
+
+\runin{Formal relations.}
+\jump{2411.15071v2}{23}{CMRR, Proposition 48} states that rational
+Hodge realization kills the recursively defined relations.
+\jump{2411.15071v2}{24}{Remark 49} takes the real period after passage
+to real Hodge structures. Its subsequent conjectural comparison with
+a Chern character is a separate statement. We use only the first
+part of the remark.
+
+\heading{The comparison square}
+\noindent
+By \jump{2606.23863}{85}{Kupers--Rudenko--Sierra I, Theorems 7.28
+and 7.29(2)}, arithmetic words map to the corresponding formal and
+Hodge words. By \jump{2608.26392v1}{57}{KRS II, \S7.1}, the real
+period on arithmetic words over $\C$ is the composition of the Hodge
+realization and the real period. In compatible conventions, for
+$u=\Cor^{\GG}(x_0,\ldots,x_n)$,
+\[
+ p_n^{\GG}(\GG(\sigma)u)
+ =\Cor_{\mathcal H}(\sigma x_0,\ldots,\sigma x_n)
+ =p_n^{\rm f}(\sigma^{\rm f}r_F^{\rm f}u).
+\]
+Equality on generators extends by linearity. In particular the period
+annihilates the kernel of $r_F^{\rm f}$ even when injectivity is
+unknown. This is the kernel inclusion used in Proposition 9.2.
+One may equally take the formal complex space itself as the target
+of the embedding maps, as in the Lean supplement.
+
+\heading{Why keep a second proof?}
+\noindent
+CMRR use rational Hodge structures and cite Malkin's Theorem 28 in
+(40). Malkin's family argument is formulated for real variations.
+A real equality alone cannot in general prove equality of rational
+classes. This observation does not refute Proposition 48. Pages 4--5
+give a route to the required scalar statement that needs no converse
+to extension of scalars.
+\clearpage
+\topic{Classical words}
+\noindent{\LARGE\bfseries 3\quad Checking the normalization}\par
+\medskip
+\noindent
+Let $P_m$ be the real function of (2.1) in the paper, and put
+$\epsilon_m=1$ for odd $m$ and $\epsilon_m=\ii$ for even $m$.
+The projection in \jump{2608.26392v1}{58}{KRS II, \S7.1.2} uses
+$\epsilon_m P_m$. For $\ell=\log |z|$, their corrected function is
+\[
+ \Lsharp(z)=4^{1-n}\!
+ \sum_{\substack{0\le k\le n-2\\k\ {\rm even}}}
+ \binom{2n-k-3}{n-1}\frac{2^{k+1}}{(k+1)!}\,
+ \epsilon_{n-k}P_{n-k}(z)\ell^k .
+\]
+For every surviving $k$ the phase $\epsilon_{n-k}$ is the same.
+Using $\ii^{n-1}\epsilon_n=(-1)^{\lfloor n/2\rfloor}$ gives
+\begin{equation}\label{lead}
+ (2\pi\ii)^{n-1}\Lsharp(z)=d_n U_n(z),\quad
+ d_n=(-1)^{\lfloor n/2\rfloor}(2\pi)^{n-1}4^{1-n}
+ \binom{2n-2}{n-1}.
+\end{equation}
+The constant $d_n$ is real and nonzero. The factor $2$ in the
+$k=0$ summand uses $2\binom{2n-3}{n-1}=\binom{2n-2}{n-1}$.
+Dividing by this leading coefficient gives exactly the ratios
+in (7.1). For example
+\[
+ U_4=P_4+\tfrac1{15}\ell^2P_2,\qquad
+ U_6=P_6+\tfrac19\ell^2P_4+\tfrac1{945}\ell^4P_2 .
+\]
+A replacement of $U_4$ by $P_4$ would lose the relative coefficient.
+A constant rescaling of the whole row preserves it.
+
+\heading{The sign from the tree}
+\noindent
+Use \jump{2608.26392v1}{58}{KRS II, (24)} with the undifferentiated
+edge at $1$. A branch off the path from $1$ to $z$ with two or more
+leaves has a vertex adjacent to two zero leaves. The two identical
+differentials wedge to zero. Hence the single path with one zero
+leaf per internal vertex is the only surviving tree. Its integral
+$I_n$ in Proposition B.1 of the paper equals
+$-(2\pi\ii)^{n-1}\Lsharp(z)$. The symbol is the negative correlator.
+With $\lambda_n\ne0$ the common period normalization, we get
+$p_n^{\rm f}([z]_n)=\lambda_n d_n U_n(z)$,
+in agreement with \jump{2608.26392v1}{59}{KRS II, Lemma 7.4}.
+At $n=2$, $I_2=\pi P_2$ and $d_2=-\pi$, checking the sign.
+
+\heading{A convention that needs care}
+\noindent
+In \jump{2003.06521}{3}{Malkin, p.~3}, (3) has prefactor
+$(-4)^{n-1}/\binom{2n-2}{n-1}$. At $n=2$ this is $-2$ before
+orientation, whereas the example below uses $-1/8$ with the same
+edge factors. The magnitudes differ. Also $d^{\C}=\partial-\bar\partial$
+on the $2(n-1)$ differential slots introduces $(-1)^{n-1}$, since only
+type $(n-1,n-1)$ survives. We use the KRS convention for values.
+The differential argument needs only the form of the factorization.
+
+\runin{Finite check.}
+Expanding $W_n(X)(1-\ee^{-2X})/(2X)$ over $\Q$ gives all 8,255
+predicted coefficients in degrees $0$ through $n-1$ for $2\le n\le128$.
+Appendix B proves the general identity.
+\clearpage
+\topic{Scalar proof without the rational specialization comparison}
+\noindent{\LARGE\bfseries 4\quad From the differential to descent}\par
+\medskip
+\noindent
+Let $h_m$ be the scalar functions in one consistent real coordinate
+per weight. We use cyclic symmetry, translation invariance, scaling
+in weights $m\ge2$ and shuffle from \jump{2003.06521}{4}{Malkin,
+\S1.2.2}. The shuffle of one zero with $m-1$ zeros gives $m$ copies of
+the same word with first letter fixed. Thus constant lists and lists
+with only one exceptional entry give zero. The functions extend
+linearly on the affine presentation $\AS_m(\C)$. In weight one use
+$\log|y-x|$ for unequal pairs and zero for equal pairs.
+
+\heading{Analytic input}
+\noindent
+Use continuity off the total diagonal
+(\jump{2003.06521}{18}{Malkin, Theorem 11}) and the factorization
+of $dh_m$ through the full cyclic cut in (16) on the configuration of
+distinct marked sections. For fixed coincidences the rule on $u\wedge v$, of weights
+$p+q=m$, has the form
+\[
+ b_{p,q}h_q(v)\,Jdh_p(u)-b_{q,p}h_p(u)\,Jdh_q(v).
+\]
+Here $J$ denotes the action of complex structure on real one-forms
+with either fixed sign convention. The coefficients absorb the choice
+of coordinates and depend only on the weights. In particular a change
+$h_k\mapsto a_k h_k$ multiplies the corresponding coefficient by
+$a_m/(a_p a_q)$. Neither its absolute value nor a universal sign
+enters the vanishing argument. Identical letters use the same marked
+section. For equal adjacent letters the two cut terms containing
+that pair have the same other word up to cyclic rotation and
+opposite wedge order. They cancel before taking any logarithm.
+
+\heading{Proof on the quotient}
+\noindent
+Induct on $m\ge2$ over $\C$. A defining relation has the form
+$(\Sp_0-\Sp_1)y$, where $y$ is an affine combination over $\C(t)$
+with zero full cut modulo the lower relations. The kernel of the
+exterior square of a quotient map is spanned by wedges with one
+factor in the kernel, by choosing a complement. Thus each summand
+in some finite expansion of the cut has a lower relation as a factor.
+In weight two the affine cut is already zero.
+
+Each lower relation specializes to a lower relation at every finite
+point by \jump{2411.15071v2}{9}{CMRR, Corollary 9}. Induction kills
+its scalar function and hence its derivative wherever that
+function is evaluated on a regular family. The differential of the
+sum is zero away from finitely many poles and accidental collisions.
+At any exceptional point subtract the first letter of each nonconstant
+word, then divide by the power of a local parameter whose exponent is
+the least order among the nonzero differences. The resulting functions
+are regular with at least two distinct residues. Affine invariance
+and continuity identify their limits with normalized specialization.
+A continuous function on the real segment with zero derivative off a
+finite set is constant, by applying the mean value theorem on successive
+subintervals. The relation therefore evaluates to zero.
+\clearpage
+\topic{The new Lean supplement}
+\noindent{\LARGE\bfseries 5\quad What the formal proof assumes}\par
+\medskip
+\noindent
+In \file{HodgeDescent} the input $P$ supplies one $\Q$-linear
+functional on the affine space over $\C$ for each weight.
+The index $n$ in \code{row} means weight $n+1$. Projecting to that
+weight makes values in all other weights irrelevant. The higher
+affine space has zero weight-one component. Logarithms have their
+own summand throughout the full cut.
+
+\heading{Why the analytic input has the Lean type}
+\noindent
+Put $K=\C(t)$. To test a word of weight $m$, retain from each
+factor $u$ of weight $2\le p<m$ the full function
+\[
+                  z\longmapsto h_p(\Sp_z u),\qquad z\in\C ,
+\]
+in its own weight slot. Retain the weight-one factor as an element of
+$\Q\otimes_\Z K^\times$. The tensor of these two collections applied
+to the cut is called \code{observed}. For a fixed real parameter $s$
+we need a common rational linear functional $B_s$ on this tensor
+whose value gives the derivative of the specializations along the
+real line at $s$, except for finitely many $s$ per word.
+
+\runin{Construction of $B_s$.}
+On real-valued functions differentiable at $s$ as maps from $\R^2$, use
+evaluation and the transverse derivative specified by $J$. Both
+operations are rational linear. Extend the derivative to all functions
+by choosing a vector space complement. For logarithms use the
+subgroup of rational functions regular and nonzero at $s$. Taking
+$\log|f|$ and its transverse derivative at $s$ defines additive
+maps on this multiplicative group. They extend to the rationalized
+subspace, then to the whole logarithm space by the same complement
+argument. Indeed rationalization preserves the subgroup inclusion.
+The products of these linear functionals in the rule on page 4
+define a bilinear form, hence a linear functional on the tensor.
+With an antisymmetrized tensor cut use the ordered first term so that
+its transpose supplies the other term. Sum over the contributing
+weight pairs. The coefficient choices are fixed before evaluating any
+word. For each individual word only finitely many parameters can
+require the arbitrary extensions. This proves the needed quantifier
+order from the cited scalar laws.
+
+\heading{What Lean then proves}
+\noindent
+\code{trace_weight} extends the individual differential laws to a
+finite combination of words. In \code{observed_zero}, induction and
+specialization kill each lower relation as a function of the full
+complex parameter. Hence the observed tensor vanishes. The theorem
+\code{descent} applies the real-line constancy lemma and constructs
+descent in all weights. \code{period_word} recovers the original
+values on generators. No Hodge class, regulator or rank assumption
+occurs in this induction.
+\clearpage
+\topic{Verification record and sources}
+\noindent{\LARGE\bfseries 6\quad What can be claimed}\par
+\medskip
+\noindent
+\textbf{Zagier determinant.} Lean checks the deduction over number
+fields from explicit regulator and comparison data. The paper
+matches these inputs to Borel's theorem and de Jeu's comparison as
+stated in \href{https://math.univ-lyon1.fr/~roblot/resources/beilinson.pdf}{Besser--Buckingham--de Jeu--Roblot}, Theorems 2.2 and 4.7.
+The latter supplies the factorial diagram and finite generation.
+Remark 4.8 separates the full image rank question. The proof of
+that rank in the paper uses the restriction argument.
+
+\runin{Formal depth.}
+The Hodge check supplies test (II) on the cited analytic results.
+The independent upper bound on the full primitive kernel remains
+an arithmetic input to Lean. The paper uses KRS II, Theorem~5.7(2)
+and Propositions~5.4 and~5.13.
+The conclusion concerns the formal number-field
+statements in CMRR Conjectures 42 and 44. No assertion about every
+field, an arbitrary motivic coalgebra or a comparison with a
+conjectural Chern character is needed.
+
+\heading{Reproducing the additional check}
+\noindent
+Place \file{HodgeDescent} beside the extracted \code{Lean} directory.
+From that directory, after building the archived project, run
+\begin{verbatim}
+lake env lean -s65536 ../HodgeDescent.lean
+\end{verbatim}
+\noindent
+Lean 4.24.0 checked the supplement against the built project.
+The 13 requested axiom reports each list \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. This is a separate
+check from the archived replay. In \code{NumberFieldAudit.Scalar},
+\code{direct_equations} uses a functional already on the formal
+quotient. The theorem \code{depth} instead takes the affine
+differential and value laws plus the primitive bound.
+The theorem \code{joint} supplies the original embedding and period
+premises and retains the other nine premises. The analytic laws
+and their interpretation in the literature are outside Lean.
+
+\heading{Primary texts checked}
+\begingroup\small\raggedright
+\noindent
+\jump{2411.15071v2}{23}{\textbf{CMRR.} S.~Charlton, A.~Matveiakin, D.~Radchenko and D.~Rudenko,
+\emph{The Hopf algebra of formal multiple polylogarithms}.}
+\S2 and pp.~22--24, (38)--(40), Proposition 48 and Remark 49.\par\smallskip
+\noindent
+\jump{0803.0297}{21}{\textbf{Goncharov.} A.~B.~Goncharov, \emph{Hodge correlators}.}
+Theorem 1.14 and \S11.1, in particular Lemma 11.2 and (253).\par\smallskip
+\noindent
+\jump{2003.06521}{3}{\textbf{Malkin.} N.~Malkin, \emph{Shuffle relations for Hodge and motivic correlators}.}
+Pages 3--4, (3)--(5), Theorems 6, 10, 11 and 28, and (16) on p.~18.\par\smallskip
+\noindent
+\textbf{KRS.} A.~Kupers, D.~Rudenko and I.~Sierra,
+\jump{2606.23863}{85}{\emph{The Goncharov Lie coalgebra of a field}},
+Theorems 7.28--7.29, and
+\jump{2608.26392v1}{57}{\emph{Mixed Tate motives over number fields}},
+\S7.1, (24)--(25), Proposition 7.3 and Lemma 7.4. Both are cited as preprints.\par
+\endgroup
+\end{document}

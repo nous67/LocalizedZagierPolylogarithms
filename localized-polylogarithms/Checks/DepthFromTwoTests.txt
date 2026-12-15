@@ -1,0 +1,5 @@
+'NumberFieldAudit.all_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberFieldAudit.depth_from_two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberFieldAudit.highRelations_of_period_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberFieldAudit.lower_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NumberFieldAudit.depth_from_lower_data' depends on axioms: [propext, Classical.choice, Quot.sound]

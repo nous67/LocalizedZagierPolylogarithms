@@ -1,0 +1,6 @@
+Cyclic cuts vs. free Lie brackets, weights 2 through 14, lengths up to 7
+1679 ordered tree comparisons, 1274 forced-zero cases
+84169 nonzero signed coefficients agree over the integers
+Inputs include the correlator cut rule, vanishing with fewer than two
+nonzero entries, cyclicity, scaling and the classical symbol convention.
+No test of arithmetic restriction or period realization is made here.

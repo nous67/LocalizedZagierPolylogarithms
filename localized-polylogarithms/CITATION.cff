@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this preprint by title and author and include the commit you reviewed."
+type: software
+title: "Localized polylogarithm symbols over number fields"
+authors:
+  - family-names: Huo
+    given-names: George
+abstract: "Lean 4 sources, verification records and manuscript on a localization argument for Zagier's determinant and Goncharov's formal depth criteria over number fields. The formal deductions take explicit mathematical hypotheses."
+keywords:
+  - polylogarithms
+  - number fields
+  - algebraic K-theory
+  - Lean 4

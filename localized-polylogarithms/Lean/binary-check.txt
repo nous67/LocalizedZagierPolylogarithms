@@ -1,0 +1,4 @@
+32 binary words, 128 shuffles with multiplicity
+shuffle rank 26, quotient dimension 6, obstruction rank 3
+shuffle space plus three classical symbols = preimage of kernel, dimension 29
+probes, signs and obstruction witnesses verified over Q

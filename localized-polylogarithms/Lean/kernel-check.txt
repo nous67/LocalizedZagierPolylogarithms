@@ -1,0 +1,408 @@
+Compiler entry outside safe replay in GoncharovCyclic: CyclicSum.split._unsafe_rec
+Compiler entry outside safe replay in GoncharovCyclic: CyclicSum.mark._unsafe_rec
+Compiler entry outside safe replay in ZagierPrequotient: ZagierPrequotient.Tower.lower._unsafe_rec
+Compiler entry outside safe replay in RelativeDetection: RelativeDetection.Data.iterate._unsafe_rec
+Compiler entry outside safe replay in SliceTaylor: SliceTaylor.remainder._unsafe_rec
+Compiler entry outside safe replay in SliceTaylor: SliceTaylor.mixed._unsafe_rec
+Compiler entry outside safe replay in Coercivity: Coercivity.chain._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutTree: GoncharovCut.Tree.pair._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutTree: GoncharovCut.Tree.value._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutTree: GoncharovCut.Tree.mass._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutTree: GoncharovCut.Tree.size._unsafe_rec
+Compiler entry outside safe replay in ZagierTensor: IntegralCycles.realPower._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutDynkin: GoncharovCut.Tree.evalLie._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutDynkin: GoncharovCut.wordValue._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutDynkin: GoncharovCut.Tree.expand._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutDynkin: GoncharovCut.rightNorm._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutRaw: GoncharovCut.C._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutShuffle: GoncharovCut.pairing._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutShuffle: GoncharovCut.shuffles._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutShuffle: GoncharovCut.unshuffle._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutCoalgebra: GoncharovCut.Coalgebra.bracket._unsafe_rec
+Compiler entry outside safe replay in GoncharovCutCoalgebra: GoncharovCut.Coalgebra.path._unsafe_rec
+Compiler entry outside safe replay in GoncharovShuffleDynkin: _private.GoncharovShuffleDynkin.0.GoncharovCut.rightTreeAux._unsafe_rec
+Compiler entry outside safe replay in GoncharovShuffleTranspose: GoncharovCut.splitSum._unsafe_rec
+Compiler entry outside safe replay in GoncharovSpecRelations: GoncharovCut.Presentation.Spec.R._unsafe_rec
+Compiler entry outside safe replay in SupportTensor: SupportTensor.remainder._unsafe_rec
+Compiler entry outside safe replay in ZagierIntegral: ZagierIntegral.data._unsafe_rec
+Compiler entry outside safe replay in ZagierDouble: BBDR.altData._unsafe_rec
+Compiler entry outside safe replay in GoncharovPeriodMap: GoncharovPeriod.Data.T._unsafe_rec
+Compiler entry outside safe replay in ZagierPublishedQuot: BBDR.Published.table._unsafe_rec
+948 modules. 14015 distinct safe declarations. 30 unsafe or partial entries excluded. 67 repeated names.
+Rechecked ZagierComparison.real_coordinates
+Rechecked ZagierComparison.weight_two
+Rechecked Zagier.primitive_rank
+Rechecked Zagier.classical_formula
+Rechecked Zagier.rank_and_determinant
+Rechecked ZagierComparison.totally_real_weight_three
+Rechecked ZagierComparison.mixed_supports
+Rechecked Zagier.image_rank
+Rechecked Zagier.weight_five
+Rechecked Zagier.weight_five_totally_real
+Rechecked BBDR.equiv
+Rechecked BBDR.rank
+Rechecked BBDR.localized
+Rechecked BBDR.determinant
+Rechecked BBDR.normalized
+Rechecked BBDR.from_skew
+Rechecked ZagierInversion.symbols_ne_zero
+Rechecked ZagierInversion.twice_symbols_zero
+Rechecked ZagierFlatCheck.primitive_gap
+Rechecked Goncharov.canonical_grids
+Rechecked Goncharov.number_field_determines
+Rechecked Goncharov.number_field_blocks
+Rechecked Goncharov.number_field_simultaneous
+Rechecked Goncharov.number_field_depth
+Rechecked GoncharovTriangular.coordinates
+Rechecked GoncharovBox.powers_room
+Rechecked ZagierRoots.rational_determinant
+Rechecked ZagierComplex.rank
+Rechecked ZagierComplex.determinant
+Rechecked ZagierComplex.of_krs
+Rechecked ZagierPrequotient.Tower.mod_reg
+Rechecked BBDR.Input.volume_iff_borel
+Rechecked ZagierBernoulli.tower_expansion
+Rechecked ZagierComplex.from_flat
+Rechecked ZagierComplex.rank_from_witnesses
+Rechecked Goncharov.finite_family
+Rechecked Goncharov.common
+Rechecked Goncharov.simultaneous_real
+Rechecked Goncharov.depth_of_coordinates_and_cuts
+Rechecked Goncharov.range_and_span
+Rechecked GoncharovSeparation.coordinates_injective
+Rechecked GoncharovTensor.column_bottom
+Rechecked GoncharovTensor.column_tail
+Rechecked GoncharovTensor.simultaneous
+Rechecked GoncharovTensor.rational_corrected
+Rechecked GoncharovTensor.depth_criterion
+Rechecked GoncharovCut.equation_twelve
+Rechecked GoncharovCut.Coalgebra.lift_cut
+Rechecked GoncharovCut.Tree.dynkin
+Rechecked GoncharovCut.Tree.shuffle_value
+Rechecked GoncharovCut.Coalgebra.sibling
+Rechecked GoncharovCut.Coalgebra.word_upper
+Rechecked GoncharovCut.Coalgebra.depth_from_generation
+Rechecked GoncharovKoszul.B_iff
+Rechecked GoncharovTensor.krs_span
+Rechecked GoncharovTensor.local_iff
+Rechecked GoncharovCut.Presentation.quotient_depth
+Rechecked CyclicSum.cancel
+Rechecked GoncharovCut.Presentation.jacobi
+Rechecked GoncharovCut.Presentation.affine_jacobi
+Rechecked GoncharovCut.Presentation.compatible_Aextra
+Rechecked GoncharovCut.Presentation.structural
+Rechecked GoncharovCut.Presentation.comparison_depth
+Rechecked GoncharovCut.Presentation.affineExtra_depth_iff
+Rechecked GoncharovCut.Presentation.affine_depth_iff
+Rechecked GoncharovCut.Coalgebra.blocks_top
+Rechecked GoncharovCut.Coalgebra.blocks_depth
+Rechecked GoncharovCut.Presentation.comparison_blocks
+Rechecked GoncharovCut.Shuffle.separation
+Rechecked GoncharovCut.Shuffle.wordEquiv
+Rechecked GoncharovCut.Coalgebra.lieCut_kernel
+Rechecked GoncharovCut.Coalgebra.gradedLie_evaluation
+Rechecked GoncharovCut.Coalgebra.first_eq
+Rechecked GoncharovCut.Presentation.depth_of_generation
+Rechecked GoncharovCut.Presentation.Spec.generic_commute
+Rechecked GoncharovCut.Presentation.Spec.specializes
+Rechecked GoncharovCut.Presentation.Spec.fullCompatible
+Rechecked GoncharovCut.Presentation.Spec.full_point_cut
+Rechecked GoncharovCut.Presentation.Spec.zero_iff_difference
+Rechecked GoncharovCut.Presentation.Full.jacobi
+Rechecked GoncharovCut.Presentation.Full.stepMap_mixed
+Rechecked GoncharovCut.Presentation.Full.full_primitive
+Rechecked GoncharovCut.Presentation.Full.rationalData_determinants_iff
+Rechecked GoncharovCut.Presentation.Full.bottomWedge
+Rechecked GoncharovCut.Presentation.Full.tailWedge
+Rechecked GoncharovPeriod.Data.injective
+Rechecked GoncharovPeriod.RationalData.depth
+Rechecked GoncharovCut.Presentation.Spec.depth_from_periods
+Rechecked GoncharovCut.Presentation.Spec.weight_two_depth
+Rechecked GoncharovCut.Presentation.Spec.weight_two_lie
+Rechecked GoncharovPeriod.RationalData.depth_of_separation
+Rechecked GoncharovPeriod.det_iff_bijective
+Rechecked GoncharovPeriod.bijective_of_bound
+Rechecked GoncharovCut.Presentation.Spec.period_surjective
+Rechecked GoncharovCut.Presentation.Spec.relationTest_iff
+Rechecked GoncharovCut.Presentation.Spec.functional_iff_relations
+Rechecked GoncharovCut.Presentation.Spec.recover_periods
+Rechecked GoncharovCut.Presentation.Spec.arithmetic_iff_periods
+Rechecked GoncharovCut.Presentation.Spec.exact_dimension
+Rechecked GoncharovCut.Presentation.Spec.depth_from_separation
+Rechecked GoncharovCut.Presentation.Spec.depth_from_arithmetic
+Rechecked GoncharovPeriod.KRS.lead_real
+Rechecked GoncharovPeriod.KRS.unscaled_eq
+Rechecked GoncharovPeriod.KRS.expansion_eq
+Rechecked GoncharovCut.Presentation.Spec.depth_from_expansion
+Rechecked GoncharovCut.Presentation.Spec.integral_bottom
+Rechecked GoncharovCut.Presentation.Spec.integral_next
+Rechecked GoncharovCut.Presentation.Spec.descend_integral
+Rechecked GoncharovCut.Presentation.Spec.global_local
+Rechecked GoncharovCut.Presentation.Spec.cycle_compatibility
+Rechecked GoncharovCut.Presentation.Spec.cycleMap_value
+Rechecked GoncharovCut.Presentation.Spec.comparison_covolume_iff
+Rechecked GoncharovCut.Presentation.Spec.global_iff
+Rechecked GoncharovCut.Presentation.Spec.unique_values
+Rechecked GoncharovCut.Presentation.Spec.global_localized
+Rechecked GoncharovCut.Presentation.Spec.joint
+Rechecked GoncharovCut.Presentation.Spec.volume_law_iff
+Rechecked GoncharovCut.Presentation.Spec.lower_only
+Rechecked GoncharovCut.Presentation.Spec.depth_and_nonvanishing
+Rechecked GoncharovCut.Presentation.Spec.joint_from_tests
+Rechecked BBDR.basis_and_rank
+Rechecked BBDR.manuscript_of_columns
+Rechecked BBDR.manuscript
+Rechecked BBDR.both_from_tests
+Rechecked GoncharovPeriod.KRS.lead_rational
+Rechecked GoncharovPeriod.KRS.lead_unitScale
+Rechecked GoncharovCut.Presentation.Spec.uniform_graded
+Rechecked GoncharovCut.Presentation.Spec.universal_depth
+Rechecked GoncharovCut.Presentation.Spec.scaled_columns
+Rechecked GoncharovCut.Presentation.Spec.volume_from_borel
+Rechecked GoncharovCut.Presentation.Spec.both_from_borel
+Rechecked GoncharovCut.Presentation.Spec.weight_two_number_field
+Rechecked GoncharovCut.Presentation.Spec.weight_three_lie
+Rechecked GoncharovCut.Presentation.Spec.weight_three_diagonal
+Rechecked GoncharovCut.Presentation.Spec.weight_three_le
+Rechecked GoncharovCut.Presentation.Spec.weight_three_depth
+Rechecked GoncharovCut.Presentation.Spec.formal_poly_inv_all
+Rechecked GoncharovCut.Presentation.Spec.diagonal_iff_parity
+Rechecked GoncharovCut.Presentation.Spec.top_surjection
+Rechecked GoncharovCut.Presentation.Spec.maximal_surjection
+Rechecked GoncharovCut.Presentation.Spec.top_words
+Rechecked GoncharovCut.Presentation.Spec.local_joint
+Rechecked GoncharovCut.Presentation.Spec.both_local
+Rechecked GoncharovCut.Presentation.Spec.local_volume_iff
+Rechecked GoncharovCut.Presentation.Spec.local_lower_only
+Rechecked GoncharovCut.Presentation.Spec.supported_basis
+Rechecked GoncharovCut.Presentation.Spec.depth_from_chains
+Rechecked GoncharovCut.Presentation.Spec.named_from_chains
+Rechecked GoncharovCut.Presentation.Spec.values_from_chains
+Rechecked GoncharovCut.Presentation.Spec.primitiveBound_of_cofree
+Rechecked GoncharovCut.Presentation.Spec.primitiveBound_of_chains
+Rechecked GoncharovCut.Presentation.Spec.hodge_disc_functional
+Rechecked GoncharovCut.Presentation.Spec.zagierEquiv_unique_on_cycles
+Rechecked GoncharovCut.Presentation.Spec.diff_of_full
+Rechecked GoncharovCut.Presentation.Spec.manuscript_from_lower
+Rechecked ZagierThree.localized_three
+Rechecked ZagierThree.midpoint_value
+Rechecked GoncharovArch.rigidity
+Rechecked ZagierThree.named_map
+Rechecked ZagierThree.rational_even
+Rechecked GoncharovCut.Coalgebra.graded_injective_iff
+Rechecked ZagierIntegral.split_local
+Rechecked GoncharovCut.Presentation.Spec.depth_cap_iff
+Rechecked GoncharovCut.Presentation.Spec.depth_pred_top
+Rechecked GoncharovCut.Presentation.Spec.formal_poly_double
+Rechecked GoncharovCut.Presentation.Spec.formal_three_term
+Rechecked GoncharovCut.Presentation.Spec.pureThree_near_neg
+Rechecked GoncharovCut.Presentation.Spec.pureThree_near_one_double
+Rechecked GoncharovCut.Presentation.Spec.claim_iff_pureThree
+Rechecked GoncharovCut.Presentation.Spec.claim_iff_local_pureThree
+Rechecked GoncharovCut.Presentation.Spec.claim_of_near_neg
+Rechecked GoncharovCut.Presentation.Spec.functional_iff_higher
+Rechecked GoncharovCut.Presentation.Spec.higher_iff_periods
+Rechecked GoncharovCut.Presentation.Spec.depth_higher
+Rechecked GoncharovCut.Presentation.Spec.both_higher
+Rechecked GoncharovCut.Presentation.Spec.zagier_higher
+Rechecked GoncharovCut.Presentation.Spec.low_det
+Rechecked GoncharovCut.Presentation.Spec.low_zagier
+Rechecked GoncharovCut.Presentation.Spec.flatten_cut_all
+Rechecked GoncharovBW.specialization
+Rechecked GoncharovBW.D_deriv
+Rechecked GoncharovBW.D_reflect
+Rechecked GoncharovBW.classicalD
+Rechecked GoncharovBW.global_test
+Rechecked GoncharovBW.functional
+Rechecked GoncharovBW.onto
+Rechecked GoncharovBW.injective_iff
+Rechecked GoncharovBW.T_deriv
+Rechecked GoncharovBW.D_at_poly
+Rechecked GoncharovBW.quadValue_res
+Rechecked GoncharovBW.T_specialization
+Rechecked GoncharovBW.T_trace
+Rechecked GoncharovBW.classicalT
+Rechecked GoncharovBW.T_three
+Rechecked GoncharovBW.pair_global_values
+Rechecked GoncharovBW.pair_global
+Rechecked GoncharovBW.pair_functional
+Rechecked GoncharovBW.pair_localized_of_bound
+Rechecked GoncharovBloch.symbol_five
+Rechecked GoncharovBloch.proj_symbol
+Rechecked GoncharovBloch.proj_onto
+Rechecked GoncharovBloch.boundary_symbol
+Rechecked GoncharovBloch.period_symbol
+Rechecked GoncharovBloch.primitives_onto
+Rechecked GoncharovBloch.pre_bijective
+Rechecked GoncharovBloch.upper_iff
+Rechecked GoncharovBloch.rank_exact
+Rechecked GoncharovBloch.localized_three_det
+Rechecked GoncharovBloch.window_span
+Rechecked GoncharovBloch.clear_window
+Rechecked GoncharovBloch.kill_torsion
+Rechecked GoncharovBloch.boundary_toPre
+Rechecked GoncharovBloch.local_representative
+Rechecked GoncharovBloch.local_primitive_rep
+Rechecked GoncharovBloch.local_period
+Rechecked GoncharovBloch.transport_det
+Rechecked GoncharovBloch.value_equiv
+Rechecked GoncharovBloch.all_windows
+Rechecked GoncharovBloch.named_two
+Rechecked ZagierGaussian.degree
+Rechecked ZagierGaussian.scale_all
+Rechecked ZagierGaussian.card_all
+Rechecked ZagierGaussian.field_discr
+Rechecked ZagierGaussian.fourth
+Rechecked ZagierGaussian.ramified
+Rechecked ZagierGaussian.norm_root
+Rechecked ZagierGaussian.split_exists
+Rechecked ZagierGaussian.prime_above
+Rechecked ZagierGaussian.cover_split
+Rechecked ZagierGaussian.cover_inert
+Rechecked ZagierGaussian.count_double
+Rechecked ZagierGaussian.coeff_rec
+Rechecked ZagierGaussian.conv_hasSum
+Rechecked ZagierGaussian.count_coeff
+Rechecked ZagierGaussian.factorization
+Rechecked ZagierGaussian.character_value
+Rechecked ZagierGaussian.character_even
+Rechecked ZagierGaussian.character_odd
+Rechecked ZagierGaussian.character_three
+Rechecked ZagierGaussian.gaussian_two
+Rechecked ZagierGaussian.gaussian_three
+Rechecked ZagierGaussian.localized_two
+Rechecked ZagierGaussian.concrete_two
+Rechecked ZagierGaussian.localized_three
+Rechecked ZagierGaussian.mid_cycle
+Rechecked ZagierGaussian.all_weights
+Rechecked ZagierGaussian.all_volume
+Rechecked ZagierGaussian.named_gaussian
+Rechecked ZagierGaussian.named_rational
+Rechecked GoncharovCut.Presentation.Spec.volume_unit
+Rechecked BBDR.zeta_positive
+Rechecked BBDR.extend_project
+Rechecked BBDR.extend_periods
+Rechecked BBDR.borel_nondegenerate
+Rechecked BBDR.borel_injective
+Rechecked BBDR.contains_of_formula
+Rechecked BBDR.exists_regulator_formula
+Rechecked BBDR.regulatorLift_unique
+Rechecked BBDR.zagier_from_containment
+Rechecked BBDR.zagier_from_citations
+Rechecked BBDR.zagier_all_weights
+Rechecked GoncharovCut.Presentation.Spec.embedFormal_poly
+Rechecked GoncharovCut.Presentation.Spec.embedFormal_cut
+Rechecked GoncharovCut.Presentation.Spec.closed_iff_global
+Rechecked GoncharovCut.Presentation.Spec.complex_iff_values
+Rechecked GoncharovCut.Presentation.Spec.complex_global
+Rechecked GoncharovCut.Presentation.Spec.complex_literal_global
+Rechecked GoncharovCut.Presentation.Spec.complex_global_hodge
+Rechecked GoncharovCut.Presentation.Spec.edgeIso_apply
+Rechecked GoncharovCut.Presentation.Spec.edge_kernel
+Rechecked GoncharovCut.Presentation.Spec.edge_image
+Rechecked GoncharovCut.Presentation.Spec.primitiveQuotMap_injective
+Rechecked GoncharovCut.Presentation.Spec.primitiveQuotEquiv_mk
+Rechecked GoncharovCut.Presentation.Spec.quotientHomology_rep
+Rechecked GoncharovCut.Presentation.Spec.quotientHomology_unique
+Rechecked GoncharovCut.Presentation.Spec.inducedInput_equiv
+Rechecked GoncharovCut.Presentation.Spec.inducedPsi_unique
+Rechecked GoncharovCut.Presentation.Spec.rank_from_citations
+Rechecked GoncharovCut.Presentation.Spec.relations_from_citations
+Rechecked GoncharovCut.Presentation.Spec.goncharov_from_citations
+Rechecked GoncharovCut.Presentation.Spec.both_from_citations
+Rechecked GoncharovCut.Presentation.Spec.goncharov_all_weights
+Rechecked GoncharovFarey.short_representative
+Rechecked GoncharovFarey.signed_potential
+Rechecked GoncharovFarey.short_ratLog
+Rechecked NumberFieldReview.from_sources
+Rechecked NumberFieldReview.integral_both
+Rechecked NumberFieldReview.both
+Rechecked NumberFieldReview.depth
+Rechecked NumberFieldReview.from_existence
+Rechecked BBDR.Published.integral_zagier_all_weights
+Rechecked BBDR.Published.integral_conjecture_all_weights
+Rechecked BBDR.Published.conjecture_via_borel
+Rechecked BBDR.Published.diagram_iff
+Rechecked BBDR.Published.diagram_injective
+Rechecked BBDR.Published.borel_to_beilinson
+Rechecked BBDR.Published.determinant_double
+Rechecked GoncharovCut.Presentation.Spec.goncharov_edge_places
+Rechecked GoncharovCut.Presentation.Spec.EdgeRealization.shrinking_window
+Rechecked GoncharovCut.Presentation.Spec.EdgeRealization.primitive_dimension
+Rechecked GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.pullback_word
+Rechecked GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.from_midpoint
+Rechecked GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.from_disc
+Rechecked GoncharovPeriod.KRS.levin_circle_explicit
+Rechecked PairedPrescription.manuscript_budget
+Rechecked PairedPrescription.equation
+Rechecked PairedSupport.joint_volume_cell
+Rechecked PairedSupport.normalized
+Rechecked DirectLabels.Groups.equation_twenty_three
+Rechecked DirectLabels.Groups.simultaneous_laws
+Rechecked PairedDensity.kappa_pos
+Rechecked PairedDensity.kappa_formula
+Rechecked PairedDensity.reference_limit
+Rechecked PairedVolume.image
+Rechecked PairedDensity.physical_limit
+Rechecked PairedDensity.compare_at
+Rechecked PairedDensity.equation_twenty
+Rechecked PairedDensity.paired_count
+Rechecked PairedDensity.normalized_count
+Rechecked BBDR.Published.Chart.integralBorel_iff
+Rechecked BBDR.Published.Chart.abs_det_reordered
+Rechecked BBDR.Published.Chart.image_volume_eq
+Rechecked BBDR.Published.diagram_unique
+Rechecked BBDR.Published.source_zagier
+Rechecked GoncharovCut.Presentation.SourceAffine.relations_eq
+Rechecked GoncharovCut.Presentation.SourceAffine.One.equivalence_sym
+Rechecked GoncharovCut.Presentation.SourceAffine.recursive
+Rechecked GoncharovCut.Presentation.SourceAffine.kernel_weight
+Rechecked GoncharovCut.Presentation.SourceAffine.weightEquiv_cor
+Rechecked GoncharovCut.Presentation.SourceAffine.toFull_word
+Rechecked SourceRatios.reverse
+Rechecked SourceRatios.generic
+Rechecked SourceSpanning.distinct_span
+Rechecked SourceCut.transport_distinct_half
+Rechecked SourceCut.transport_distinct_one
+Rechecked SourceCut.extend_distinct
+Rechecked NumberFieldReview.integralDepth_eq
+Rechecked NumberFieldReview.cmrr42_integrals
+Rechecked NumberFieldReview.cmrr44_integrals
+Rechecked NumberFieldReview.cmrr44_graded
+Rechecked NumberFieldAudit.map_weight
+Rechecked NumberFieldAudit.surjective
+Rechecked NumberFieldAudit.Arithmetic.grade
+Rechecked NumberFieldAudit.Arithmetic.primitive_iff
+Rechecked NumberFieldAudit.Arithmetic.inclusion_exact
+Rechecked NumberFieldAudit.window
+Rechecked NumberFieldAudit.depth
+Rechecked NumberFieldAudit.cmrr
+Rechecked NumberFieldAudit.goncharov
+Rechecked NumberFieldAudit.both
+Rechecked NumberFieldAudit.aligned
+Rechecked NumberFieldAudit.from_decomposition
+Rechecked BBDR.Published.comparison_primitive_iff
+Rechecked BBDR.Published.comparison_of_skew
+Rechecked BBDR.Published.comparison_of_modified
+Rechecked BBDR.Published.zagier_of_skew
+Rechecked NumberFieldAudit.fullLi_one
+Rechecked NumberFieldAudit.one_span
+Rechecked NumberFieldAudit.one_whole
+Rechecked NumberFieldAudit.fullLi_high
+Rechecked NumberFieldAudit.span_iff_image
+Rechecked NumberFieldAudit.higher_span_iff
+Rechecked NumberFieldAudit.full_classical
+Rechecked NumberFieldAudit.assemble_graded
+Rechecked NumberFieldAudit.full_results
+Confirmed project theorem BBDR.Published.integral_zagier_all_weights
+Confirmed project theorem GoncharovCut.Presentation.Spec.EdgeRealization.shrinking_window
+Confirmed project theorem NumberFieldReview.from_sources
+Confirmed project theorem PairedDensity.normalized_count
+Confirmed project theorem BBDR.Published.source_zagier
+Confirmed project theorem NumberFieldAudit.goncharov
+Confirmed project theorem NumberFieldAudit.aligned
+Confirmed project theorem NumberFieldAudit.from_decomposition
+Confirmed project theorem BBDR.Published.zagier_of_skew
+Confirmed project theorem NumberFieldAudit.full_results
+Transitive axioms of all safe project declarations: #[propext, Quot.sound, Classical.choice].
+Lean kernel replay passed against Mathlib.

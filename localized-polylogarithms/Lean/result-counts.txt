@@ -1,0 +1,31 @@
+Project | 948 modules | 105,526 physical lines | 84,981 lines of source | 12,634 blank | 7,911 comment only | 2,700 imports | 4,765 axiom commands
+Goncharov prefix | 331 modules | 32,546 physical lines | 25,864 lines of source | 4,315 blank | 2,367 comment only | 616 imports | 1,191 axiom commands
+Zagier prefix | 98 modules | 8,925 physical lines | 6,981 lines of source | 1,165 blank | 779 comment only | 186 imports | 396 axiom commands
+Zagier | 4,649 distinct project declarations
+Zagier whole files containing a dependency | 449 modules | 54,030 physical lines | 43,734 lines of source | 6,189 blank | 4,107 comment only | 844 imports | 1,795 axiom commands
+Goncharov | 6,905 distinct project declarations
+Goncharov whole files containing a dependency | 625 modules | 72,382 physical lines | 58,410 lines of source | 8,687 blank | 5,285 comment only | 1,163 imports | 2,396 axiom commands
+Joint | 7,528 distinct project declarations
+Joint whole files containing a dependency | 687 modules | 78,290 physical lines | 63,018 lines of source | 9,449 blank | 5,823 comment only | 1,285 imports | 2,646 axiom commands
+Paired | 2,953 distinct project declarations
+Paired whole files containing a dependency | 276 modules | 36,303 physical lines | 29,537 lines of source | 4,013 blank | 2,753 comment only | 556 imports | 1,248 axiom commands
+Regulator | 4,662 distinct project declarations
+Regulator whole files containing a dependency | 450 modules | 54,095 physical lines | 43,777 lines of source | 6,197 blank | 4,121 comment only | 845 imports | 1,797 axiom commands
+Depth | 7,042 distinct project declarations
+Depth whole files containing a dependency | 634 modules | 73,611 physical lines | 59,357 lines of source | 8,842 blank | 5,412 comment only | 1,179 imports | 2,452 axiom commands
+Aligned | 7,759 distinct project declarations
+Aligned whole files containing a dependency | 699 modules | 79,761 physical lines | 64,173 lines of source | 9,641 blank | 5,947 comment only | 1,306 imports | 2,709 axiom commands
+Decomposition | 7,771 distinct project declarations
+Decomposition whole files containing a dependency | 701 modules | 79,955 physical lines | 64,327 lines of source | 9,666 blank | 5,962 comment only | 1,313 imports | 2,713 axiom commands
+Skew | 4,699 distinct project declarations
+Skew whole files containing a dependency | 456 modules | 54,583 physical lines | 44,154 lines of source | 6,260 blank | 4,169 comment only | 857 imports | 1,818 axiom commands
+Full | 7,802 distinct project declarations
+Full whole files containing a dependency | 703 modules | 80,180 physical lines | 64,507 lines of source | 9,694 blank | 5,979 comment only | 1,315 imports | 2,722 axiom commands
+Shared | 4,065 distinct project declarations
+Shared whole files containing a dependency | 392 modules | 48,657 physical lines | 39,505 lines of source | 5,505 blank | 3,647 comment only | 732 imports | 1,571 axiom commands
+Combined | 7,489 distinct project declarations
+Combined whole files containing a dependency | 682 modules | 77,755 physical lines | 62,639 lines of source | 9,371 blank | 5,745 comment only | 1,275 imports | 2,620 axiom commands
+Joint and paired | 8,061 distinct project declarations
+Joint and paired whole files containing a dependency | 723 modules | 82,566 physical lines | 66,428 lines of source | 10,015 blank | 6,123 comment only | 1,354 imports | 2,835 axiom commands
+Raw project size in bytes (top-level Lean sources) | 4,609,124
+Whole files include unused declarations, comments and verification commands. Imported Mathlib source is excluded.

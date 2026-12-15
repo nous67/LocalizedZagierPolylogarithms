@@ -1,0 +1,2 @@
+All 4,765 queries matched for 3,713 distinct declarations. Only standard axioms appeared.
+This checks the log. Run lake build to verify the source with Lean.

@@ -1,0 +1,3 @@
+948 local modules, 105526 lines, all included by Continuation.lean.
+193 local modules in the import closure of ProductCount.lean.
+Source text scan passed. This check supplements but does not replace the Lean build.

@@ -1,0 +1,2007 @@
+def PeriodCriterion.region.{u_1} : (F : Type u_1) → [Field F] → ℝ → F → Prop :=
+fun F [Field F] η x => ∀ (i : NumberField.InfinitePlace F), ‖i.embedding x - 1 / 2‖ < min η (1 / 4)
+def GoncharovCut.Presentation.Spec.Claim : (F : Type) → [inst : Field F] → [NumberField F] → ℕ → ℝ → Prop :=
+fun F [Field F] [NumberField F] i η =>
+  Submodule.span ℚ (Set.range ((formal F).symbols i)) = ⊤ ∧ (formal F).depthResult i GoncharovCut.asUnit ⋯ ⋯ ⋯
+def GoncharovCut.Coalgebra.depthResult.{u_1, u_2} : {F : Type} →
+  [inst : Field F] →
+    {J : Type u_1} →
+      {V : Type u_2} →
+        [inst_1 : AddCommGroup V] →
+          [inst_2 : Module ℚ V] →
+            (B : GoncharovCut.Coalgebra F V) → ℕ → (J → Fˣ) → iSupIndep B.weights → B.Anti → B.Jacobi → Prop :=
+fun {F} [Field F] {J} {V} [AddCommGroup V] [Module ℚ V] B i b hi hs hj =>
+  ∀ (m : Fin (i + 1)),
+    have d := ↑m + 2;
+    B.firstLayer d = B.K d ∧
+      B.blocks b d (d / 2) = ⊤ ∧
+        ∀ (k : ℕ),
+          B.blocks b d (min k (d / 2)) = B.D d k ∧
+            GoncharovCut.Coalgebra.lieConclusion (GoncharovCut.degree i) d k B hi hs hj ∧
+              ∀ (x : ↥(B.weights d)), x ∈ B.D d k ↔ B.VanishesOnBrackets (GoncharovCut.degree i) d k ↑x
+def GoncharovCut.Coalgebra.lieConclusion.{u_1, u_2, u_3} : {V : Type u_1} →
+  {I : Type u_2} →
+    [inst : AddCommGroup V] →
+      [inst_1 : Module ℚ V] →
+        [Fintype I] →
+          [DecidableEq I] →
+            (I → ℕ) →
+              ℕ →
+                ℕ →
+                  {F : Type u_3} →
+                    [inst_4 : Field F] →
+                      (B : GoncharovCut.Coalgebra F V) → iSupIndep B.weights → B.Anti → B.Jacobi → Prop :=
+fun {V} {I} [AddCommGroup V] [Module ℚ V] [Fintype I] [DecidableEq I] wt n k {F} [Field F] B hi hs hj =>
+  B.D n k = LinearMap.ker (GoncharovCut.Coalgebra.lieCut wt n k B hi hs hj) ∧
+    ∃ e,
+      ∀ (x : ↥(B.D n (k + 1))),
+        (GoncharovCut.Shuffle.evaluate wt n (k + 1) B.K ⋯) (e (Submodule.Quotient.mk x)) =
+          (GoncharovCut.Shuffle.evaluate wt n (k + 1) B.weights ⋯)
+            ((GoncharovCut.Coalgebra.lieCut wt n k B hi hs hj) ↑x)
+@[reducible] def GoncharovCut.Coalgebra.gr.{u_1, u_3} : {V : Type u_1} →
+  [inst : AddCommGroup V] →
+    [inst_1 : Module ℚ V] → {F : Type u_3} → [inst_2 : Field F] → GoncharovCut.Coalgebra F V → ℕ → ℕ → Type u_1 :=
+fun {V} [AddCommGroup V] [Module ℚ V] {F} [Field F] B n k =>
+  ↥(B.D n (k + 1)) ⧸ Submodule.comap (B.D n (k + 1)).subtype (B.D n k)
+GoncharovCut.Presentation.Spec.weight_two_number_field (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η) :
+  Claim F 0 η
+GoncharovCut.Presentation.Spec.weight_three_diagonal (F : Type) [Field F] [Infinite F] :
+  Submodule.span ℚ (Set.range ((formal F).diagonal (GoncharovCut.degree 1) ⋯ id)) = ⊤
+GoncharovCut.Presentation.Spec.weight_three_lie (F : Type) [Field F] [Infinite F] (k : ℕ) :
+  GoncharovCut.Coalgebra.lieConclusion (GoncharovCut.degree 1) 3 k (formal F) ⋯ ⋯ ⋯
+GoncharovCut.Presentation.Spec.maximal_surjection (F : Type) [Field F] [Infinite F] (i : ℕ) (hi : 1 ≤ i) :
+  have k := (i + 2) / 2 - 1;
+  ∃ e,
+    Function.Surjective ⇑e ∧
+      ∀ (x : ↥((formal F).D (i + 2) (k + 1))),
+        (GoncharovCut.Shuffle.evaluate (GoncharovCut.degree i) (i + 2) (k + 1) (formal F).K ⋯)
+            (e (Submodule.Quotient.mk x)) =
+          ((formal F).iterated ⋯ (GoncharovCut.degree i) (i + 2) k) ↑x
+GoncharovCut.Coalgebra.graded_injective_iff.{u_1, u_2, u_3} {F : Type u_1} {V : Type u_2} {I : Type u_3} [Field F]
+  [AddCommGroup V] [Module ℚ V] [Fintype I] [DecidableEq I] (B : GoncharovCut.Coalgebra F V) (hi : iSupIndep B.weights)
+  (wt : I → ℕ) (n k : ℕ) (e : B.gr n k →ₗ[ℚ] GoncharovCut.Shuffle.model wt n (k + 1) B.K)
+  (he :
+    ∀ (x : ↥(B.D n (k + 1))),
+      (GoncharovCut.Shuffle.evaluate wt n (k + 1) B.K ⋯) (e (Submodule.Quotient.mk x)) = (B.iterated hi wt n k) ↑x) :
+  Function.Injective ⇑e ↔ B.D n k = LinearMap.ker (B.iterated hi wt n k) ⊓ B.D n (k + 1)
+GoncharovCut.Presentation.Spec.pureThree_near_neg (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η) (y : F)
+  (hy : ∀ (σ : NumberField.InfinitePlace F), ‖σ.embedding y + 1‖ < min η (1 / 4)) : pureThree F y ∈ pairSpan F η
+GoncharovCut.Presentation.Spec.claim_iff_pureThree (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η) :
+  Claim F 1 η ↔ ∀ (x : F), (pairSpan F η).mkQ (pureThree F x) = 0
+GoncharovCut.Presentation.Spec.depth_cap_iff.{u} (m : ℕ) :
+  (∀ (F : Type u) [inst : Field F] [inst_1 : Infinite F], (formal F).D m (m / 2) = ⊤) ↔
+    ∀ (F : Type u) [inst : Field F] [inst_1 : Infinite F], PathCutBound F m (m / 2)
+ZagierThree.localized_three (η : ℝ) (hη : 0 < η) :
+  (ZagierIntegral.sumBoundary ℚ (ZagierIntegral.globalValues ℚ) 1) ZagierThree.witness = 0 ∧
+    ZagierIntegral.Supported ℚ η ZagierThree.witness ∧
+      (0 < (ZagierIntegral.basis ℚ 1).det fun x => ZagierIntegral.classicalColumn ℚ 1 ZagierThree.witness) ∧
+        NumberField.dedekindZeta ℚ ↑(1 + 2) =
+          ↑(↑(8 / 7) * PeriodCriterion.scale ℚ (1 + 2) *
+              (ZagierIntegral.basis ℚ 1).det fun x => ZagierIntegral.classicalColumn ℚ 1 ZagierThree.witness)
+ZagierThree.rational_even (i : ℕ) (he : Even (i + 2)) (η : ℝ) :
+  ∃ w,
+    (∀ (j : PeriodCriterion.Place ℚ (i + 2)),
+        (ZagierIntegral.sumBoundary ℚ (ZagierIntegral.globalValues ℚ) i) (w j) = 0) ∧
+      (∀ (j : PeriodCriterion.Place ℚ (i + 2)), ZagierIntegral.Supported ℚ η (w j)) ∧
+        ((ZagierIntegral.basis ℚ i).det fun j => ZagierIntegral.classicalColumn ℚ i (w j)) ≠ 0 ∧ ValueAt ℚ i w
+ZagierThree.named_map (R : BBDR.Input ℚ 1) (η : ℝ) (hη : 0 < η) : BBDR.Manuscript ℚ 1 R η
+def ZagierThree.witness : ZagierIntegral.FormalZ ℚ :=
+fun₀ | ZagierThree.midpoint => 1
+structure BBDR.Input (F : Type) [Field F] (i : ℕ) : Type 1
+number of parameters: 3
+fields:
+  BBDR.Input.K : Type
+  BBDR.Input.addK : AddCommGroup self.K
+  BBDR.Input.modK : Module ℚ self.K
+  BBDR.Input.k : Module.Basis (PeriodCriterion.Place F (i + 2)) ℚ self.K
+  BBDR.Input.regulator : self.K →ₗ[ℚ] BBDR.All F
+  BBDR.Input.parity : ∀ (y : self.K), BBDR.Parity F i (self.regulator y)
+  BBDR.Input.lattice : LinearIndependent ℝ fun j => self.regulator (self.k j)
+  BBDR.Input.poly : BBDR.AnalyticValue (i + 2)
+  BBDR.Input.ψ : BBDR.Quot F i →+ self.K
+  BBDR.Input.formula : ∀ (z : BBDR.Cycle F i),
+      self.regulator (self.ψ ((BBDR.mk F i) z)) = ↑(i + 1).factorial • (BBDR.evaluate F i self.poly) ↑z
+constructor:
+  BBDR.Input.mk {F : Type} [Field F] {i : ℕ} (K : Type) [addK : AddCommGroup K] [modK : Module ℚ K]
+    (k : Module.Basis (PeriodCriterion.Place F (i + 2)) ℚ K) (regulator : K →ₗ[ℚ] BBDR.All F)
+    (parity : ∀ (y : K), BBDR.Parity F i (regulator y)) (lattice : LinearIndependent ℝ fun j => regulator (k j))
+    (poly : BBDR.AnalyticValue (i + 2)) (ψ : BBDR.Quot F i →+ K)
+    (formula :
+      ∀ (z : BBDR.Cycle F i), regulator (ψ ((BBDR.mk F i) z)) = ↑(i + 1).factorial • (BBDR.evaluate F i poly) ↑z) :
+    BBDR.Input F i
+def BBDR.Input.volume : (F : Type) → [inst : Field F] → (i : ℕ) → [NumberField F] → BBDR.Input F i → Prop :=
+fun F [Field F] i [NumberField F] R =>
+  ∃ q,
+    q ≠ 0 ∧
+      (NumberField.dedekindZeta F ↑(i + 2)).re * √|↑(NumberField.discr F)| =
+        ↑q * Real.pi ^ ((i + 2) * (Module.finrank ℚ F - Fintype.card (PeriodCriterion.Place F (i + 2)))) *
+          |(ZagierIntegral.basis F i).det fun j => (BBDR.project F i) (R.regulator (R.k j))|
+def BBDR.Manuscript : (F : Type) → [inst : Field F] → [NumberField F] → (i : ℕ) → BBDR.Input F i → ℝ → Prop :=
+fun F [Field F] [NumberField F] i R η =>
+  Module.finrank ℚ (TensorProduct ℤ ℚ ↥R.ψ.range) = Fintype.card (PeriodCriterion.Place F (i + 2)) ∧
+    ∃ w,
+      (∀ (j : PeriodCriterion.Place F (i + 2)), ∀ x ∈ (↑(w j)).support, PeriodCriterion.region F η ↑x) ∧
+        (∃ b, ∀ (j : PeriodCriterion.Place F (i + 2)), b j = R.ψ ((BBDR.mk F i) (w j))) ∧
+          ((ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i ↑(w j)) ≠ 0 ∧
+            ∃ q,
+              q ≠ 0 ∧
+                NumberField.dedekindZeta F ↑(i + 2) =
+                  ↑(↑q * PeriodCriterion.scale F (i + 2) *
+                      (ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i ↑(w j))
+BBDR.manuscript (F : Type) [Field F] [NumberField F] (i : ℕ) (R : BBDR.Input F i) (η : ℝ) (hη : 0 < η)
+  (lower : ∀ j < i, Nonempty (BBDR.Input F j)) (hv : BBDR.Input.volume F i R) : BBDR.Manuscript F i R η
+GoncharovBW.classicalD {F : Type} [Field F] (σ : F →+* ℂ) [Infinite F] (x : F) :
+  (GoncharovBW.realizeD σ) ((formal F).poly 2 x) = ZagierIntegral.globalPeriod 2 (σ x)
+GoncharovBW.classicalT {F : Type} [Field F] (σ : F →+* ℂ) [Infinite F] (x : F) :
+  (GoncharovBW.realizeT σ) ((formal F).poly 3 x) = ZagierIntegral.globalPeriod 3 (σ x)
+GoncharovBW.onto (F : Type) [Field F] [NumberField F] :
+  Function.Surjective
+    ⇑(LinearMap.liftBaseChange ℝ (GoncharovBW.coordinates F 0 ∘ₗ (LinearMap.ker (primitiveCut F 0)).subtype))
+GoncharovBW.injective_iff (F : Type) [Field F] [NumberField F] :
+  Function.Injective
+      ⇑(LinearMap.liftBaseChange ℝ (GoncharovBW.coordinates F 0 ∘ₗ (LinearMap.ker (primitiveCut F 0)).subtype)) ↔
+    PrimitiveBound F 0
+GoncharovBW.specialization {F : Type} [Field F] (σ : F →+* ℂ) (y : A (RatFunc F))
+  (hy : y ∈ (GoncharovCut.Presentation.affine (RatFunc F)).weights 2) (hd : (cutMod (R 1 (RatFunc F))) y = 0) :
+  (GoncharovBW.affineD σ GoncharovBW.D_reflect) ((atPoint 0) y) =
+    (GoncharovBW.affineD σ GoncharovBW.D_reflect) ((atPoint 1) y)
+GoncharovBW.T_specialization {F : Type} [Field F] (σ : F →+* ℂ) [Infinite F] (y : A (RatFunc F))
+  (hy : y ∈ (GoncharovCut.Presentation.affine (RatFunc F)).weights 3) (hd : (cutMod (R 2 (RatFunc F))) y = 0) :
+  (GoncharovBW.affineT (GoncharovBW.P3 σ) ⋯ ⋯) ((atPoint 0) y) =
+    (GoncharovBW.affineT (GoncharovBW.P3 σ) ⋯ ⋯) ((atPoint 1) y)
+GoncharovBW.pair_global (F : Type) [Field F] [NumberField F] : GlobalTest F 1
+GoncharovBW.pair_functional (F : Type) [Field F] [NumberField F] (η : ℝ) : FunctionalEquation F 1 η
+GoncharovBW.pair_localized_of_bound (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η)
+  (hb : PrimitiveBound F 1) : Claim F 1 η
+def GoncharovCut.Presentation.Spec.HigherEquations : (F : Type) → [inst : Field F] → [NumberField F] → ℕ → ℝ → Prop :=
+fun F [Field F] [NumberField F] i η =>
+  ∀ (j : ℕ),
+    4 ≤ j + 2 →
+      j ≤ i →
+        ∀ (c : Goncharov.Points F η →₀ ℚ),
+          ∀ y ∈ (GoncharovCut.Presentation.affine (RatFunc F)).weights (j + 2),
+            (cutMod (R (j + 1) (RatFunc F))) y = 0 →
+              (atPoint 0) y - (atPoint 1) y = (affineCombination F η j) c →
+                (Finsupp.linearCombination ℚ fun x σ => GoncharovPeriod.normalized (j + 2) ((↑σ).embedding ↑x)) c = 0
+GoncharovCut.Presentation.Spec.higher_iff_periods (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η) :
+  HigherEquations F i η ∧ PrimitiveBound F i ↔ ∃ p, PeriodInput F i η p
+GoncharovCut.Presentation.Spec.depth_higher (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (he : HigherEquations F i η) (hb : PrimitiveBound F i) : Claim F i η
+GoncharovCut.Presentation.Spec.both_higher (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (R : BBDR.Input F i) (he : HigherEquations F i η) (hb : PrimitiveBound F i) (hv : BBDR.Input.volume F i R) :
+  Claim F i η ∧ BBDR.Manuscript F i R η
+GoncharovCut.Presentation.Spec.low_det (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (hi : i + 2 ≤ 4) (hb : ∀ j < i, PrimitiveBound F j) :
+  ∃ w,
+    (∀ (j : PeriodCriterion.Place F (i + 2)),
+        (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) i) (w j) = 0) ∧
+      (∀ (j : PeriodCriterion.Place F (i + 2)), ZagierIntegral.Supported F η (w j)) ∧
+        ((ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i (w j)) ≠ 0
+GoncharovCut.Presentation.Spec.low_zagier (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (hi : i + 2 ≤ 4) (R : BBDR.Input F i) (hb : ∀ j < i, PrimitiveBound F j) (hv : BBDR.Input.volume F i R) :
+  BBDR.Manuscript F i R η
+def GoncharovCut.Presentation.Spec.FunctionalEquation : (F : Type) →
+  [inst : Field F] → [NumberField F] → ℕ → ℝ → Prop :=
+fun F [Field F] [NumberField F] i η =>
+  ∀ j ≤ i,
+    ∀ (c : Goncharov.Points F η →₀ ℚ),
+      ∀ y ∈ (GoncharovCut.Presentation.affine (RatFunc F)).weights (j + 2),
+        (cutMod (R (j + 1) (RatFunc F))) y = 0 →
+          (atPoint 0) y - (atPoint 1) y = (affineCombination F η j) c →
+            (Finsupp.linearCombination ℚ fun x σ => GoncharovPeriod.normalized (j + 2) ((↑σ).embedding ↑x)) c = 0
+def GoncharovCut.Presentation.Spec.PrimitiveBound : (F : Type) → [inst : Field F] → [NumberField F] → ℕ → Prop :=
+fun F [Field F] [NumberField F] i =>
+  ∀ j ≤ i,
+    Module.Finite ℚ ↥(LinearMap.ker (primitiveCut F j)) ∧
+      Module.finrank ℚ ↥(LinearMap.ker (primitiveCut F j)) ≤ Fintype.card (PeriodCriterion.Place F (j + 2))
+GoncharovCut.Presentation.Spec.arithmetic_iff_periods (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ)
+  (hη : 0 < η) : FunctionalEquation F i η ∧ PrimitiveBound F i ↔ ∃ p, PeriodInput F i η p
+GoncharovCut.Presentation.Spec.depth_from_arithmetic (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (he : FunctionalEquation F i η) (hb : PrimitiveBound F i) : Claim F i η
+GoncharovCut.Presentation.Spec.universal_depth (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η)
+  (he : ∀ (i : ℕ), FunctionalEquation F i η) (hb : ∀ (i : ℕ), PrimitiveBound F i) :
+  (∀ (i : ℕ), Submodule.span ℚ (Set.range ((formal F).symbols i)) = ⊤) ∧
+    ∀ (n : ℕ),
+      2 ≤ n →
+        ∀ (k : ℕ) (hk : 1 ≤ k),
+          (formal F).D n k =
+              LinearMap.ker (GoncharovCut.Coalgebra.lieCut (GoncharovCut.degree (n - 2)) n k (formal F) ⋯ ⋯ ⋯) ∧
+            ∃ e,
+              ∀ (x : ↥((formal F).D n k))
+                (t : GoncharovCut.Tree (Fin (n - 2 + 1)) (Module.Dual ℚ (GoncharovCut.Presentation.Space (W F))))
+                (ht : t.size = k) (hm : GoncharovCut.Tree.mass (GoncharovCut.degree (n - 2)) t = n),
+                (GoncharovCut.Shuffle.evaluate (GoncharovCut.degree (n - 2)) n k (formal F).K hk)
+                    (e (Submodule.Quotient.mk ⟨↑x, ⋯⟩)) ⟨t, ⋯⟩ =
+                  ((formal F).bracket ((formal F).tests ⋯ (GoncharovCut.degree (n - 2))) t) ↑↑x
+GoncharovCut.Presentation.Spec.local_lower_only (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (lower : ∀ j < i, FunctionalEquation F j η ∧ PrimitiveBound F j) :
+  ∃ w,
+    (∀ (j : PeriodCriterion.Place F (i + 2)),
+        (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) i) (w j) = 0) ∧
+      (∀ (j : PeriodCriterion.Place F (i + 2)), ZagierIntegral.Supported F η (w j)) ∧
+        ((ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i (w j)) ≠ 0
+GoncharovCut.Presentation.Spec.supported_basis (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (p : Periods F)
+  (hp : PeriodInput F i η p) (hη : 0 < η) :
+  ∃ w,
+    (∀ (j : PeriodCriterion.Place F (i + 2)),
+        (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) i) (w j) = 0) ∧
+      (∀ (j : PeriodCriterion.Place F (i + 2)), ZagierIntegral.Supported F η (w j)) ∧
+        ((ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i (w j)) ≠ 0 ∧
+          ∃ b,
+            ∀ (j : PeriodCriterion.Place F (i + 2)),
+              ↑(b j) = (toFormal F i) (w j) ∧ (p i) ↑(b j) = ZagierIntegral.classicalColumn F i (w j)
+GoncharovCut.Presentation.Spec.local_joint (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (p : Periods F)
+  (hp : PeriodInput F i η p) (hη : 0 < η) (hv : PrimitiveVolume F i p) :
+  Claim F i η ∧
+    ∃ v,
+      (∀ (j : PeriodCriterion.Place F (i + 2)),
+          (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) i) (v j) = 0) ∧
+        (∀ (j : PeriodCriterion.Place F (i + 2)), ZagierIntegral.Supported F η (v j)) ∧
+          ((ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i (v j)) ≠ 0 ∧
+            ValueAt F i v ∧
+              ∃ b,
+                ∀ (j : PeriodCriterion.Place F (i + 2)),
+                  ↑(b j) = (toFormal F i) (v j) ∧ (p i) ↑(b j) = ZagierIntegral.classicalColumn F i (v j)
+GoncharovCut.Presentation.Spec.both_local (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (R : BBDR.Input F i) (he : FunctionalEquation F i η) (hb : PrimitiveBound F i) (hv : BBDR.Input.volume F i R) :
+  Claim F i η ∧ BBDR.Manuscript F i R η
+GoncharovCut.Presentation.Spec.manuscript_from_lower (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (R : BBDR.Input F i) (lower : ∀ j < i, FunctionalEquation F j η ∧ PrimitiveBound F j) (hv : BBDR.Input.volume F i R) :
+  BBDR.Manuscript F i R η
+def GoncharovCut.Presentation.Spec.DiscFormula : ℕ → (ℕ → ℝ) → (List ℂ → ℝ) → Prop :=
+fun i a P =>
+  ∀ (n : ℕ),
+    2 ≤ n →
+      n ≤ i + 2 →
+        a n ≠ 0 ∧
+          ∀ (z : ℂ),
+            z ≠ 0 → ‖z‖ < 1 → -↑(P (1 :: (List.replicate (n - 1) 0 ++ [z]))) = GoncharovPeriod.KRS.literal n (a n) z
+def GoncharovHomology.PlaceChains : (F : Type) → [inst : Field F] → [NumberField F] → ℕ → Prop :=
+fun F [Field F] [NumberField F] n =>
+  ∃ s,
+    (∀ (σ : PeriodCriterion.Place F n), (GoncharovHomology.down (GoncharovHomology.Large F n) (2 * n - 1)) (s σ) = 0) ∧
+      ∀ (c : GoncharovHomology.NewBar F n),
+        (GoncharovHomology.down (GoncharovHomology.Large F n) (2 * n - 1)) c = 0 →
+          ∃ a w v,
+            (GoncharovHomology.down (GoncharovHomology.Small F n) (2 * n - 1)) w = 0 ∧
+              c =
+                ∑ σ, a σ • s σ + (GoncharovHomology.push (GoncharovHomology.block F n) (2 * n - 1)) w +
+                  (GoncharovHomology.boundary (GoncharovHomology.Large F n) (2 * n - 1)) v
+structure GoncharovCut.Presentation.Spec.BarComparison (F : Type) [Field F] [NumberField F] (n : ℕ) : Type
+number of parameters: 4
+fields:
+  GoncharovCut.Presentation.Spec.BarComparison.value : (Fin (2 * n - 1) → GoncharovHomology.Large F n) →
+      GoncharovCut.Presentation.Space (W F)
+  GoncharovCut.Presentation.Spec.BarComparison.cocycle : GoncharovHomology.Cocycle self.value
+  GoncharovCut.Presentation.Spec.BarComparison.stable : ∀ (w : GoncharovHomology.OldBar F n),
+      (GoncharovHomology.down (GoncharovHomology.Small F n) (2 * n - 1)) w = 0 →
+        (GoncharovHomology.evaluate self.value) ((GoncharovHomology.push (GoncharovHomology.block F n) (2 * n - 1)) w) =
+          0
+  GoncharovCut.Presentation.Spec.BarComparison.represents : ∀ y ∈ (formal F).weights n,
+      (fullCut F) y = 0 →
+        ∃ c,
+          (GoncharovHomology.down (GoncharovHomology.Large F n) (2 * n - 1)) c = 0 ∧
+            (GoncharovHomology.evaluate self.value) c = y
+constructor:
+  GoncharovCut.Presentation.Spec.BarComparison.mk {F : Type} [Field F] [NumberField F] {n : ℕ}
+    (value : (Fin (2 * n - 1) → GoncharovHomology.Large F n) → GoncharovCut.Presentation.Space (W F))
+    (cocycle : GoncharovHomology.Cocycle value)
+    (stable :
+      ∀ (w : GoncharovHomology.OldBar F n),
+        (GoncharovHomology.down (GoncharovHomology.Small F n) (2 * n - 1)) w = 0 →
+          (GoncharovHomology.evaluate value) ((GoncharovHomology.push (GoncharovHomology.block F n) (2 * n - 1)) w) = 0)
+    (represents :
+      ∀ y ∈ (formal F).weights n,
+        (fullCut F) y = 0 →
+          ∃ c,
+            (GoncharovHomology.down (GoncharovHomology.Large F n) (2 * n - 1)) c = 0 ∧
+              (GoncharovHomology.evaluate value) c = y) :
+    BarComparison F n
+GoncharovCut.Presentation.Spec.depth_from_chains (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (a : ℕ → ℝ) (P : List ℂ → ℝ)
+  (hP : ∀ (σ : F →+* ℂ), W F ≤ LinearMap.ker (Finsupp.linearCombination ℚ (hodgePull F i P σ))) (hh : DiscFormula i a P)
+  (hc : ∀ j ≤ i, GoncharovHomology.PlaceChains F (j + 2)) (T : (j : ℕ) → j ≤ i → BarComparison F (j + 2)) : Claim F i η
+GoncharovCut.Presentation.Spec.named_from_chains (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (a : ℕ → ℝ) (P : List ℂ → ℝ)
+  (hP : ∀ (σ : F →+* ℂ), W F ≤ LinearMap.ker (Finsupp.linearCombination ℚ (hodgePull F i P σ))) (hh : DiscFormula i a P)
+  (hc : ∀ j ≤ i, GoncharovHomology.PlaceChains F (j + 2)) (T : (j : ℕ) → j ≤ i → BarComparison F (j + 2))
+  (R : BBDR.Input F i) (hv : BBDR.Input.volume F i R) : Claim F i η ∧ BBDR.Manuscript F i R η
+GoncharovCut.Presentation.Spec.values_from_chains (F : Type) [Field F] [NumberField F] (i : ℕ) (η : ℝ) (hη : 0 < η)
+  (a : ℕ → ℝ) (P : List ℂ → ℝ)
+  (hP : ∀ (σ : F →+* ℂ), W F ≤ LinearMap.ker (Finsupp.linearCombination ℚ (hodgePull F i P σ))) (hh : DiscFormula i a P)
+  (hc : ∀ j ≤ i, GoncharovHomology.PlaceChains F (j + 2)) (T : (j : ℕ) → j ≤ i → BarComparison F (j + 2))
+  (b : Module.Basis (PeriodCriterion.Place F (i + 2)) ℚ ↥(LinearMap.ker (primitiveCut F i)))
+  (B : PeriodCriterion.Place F (i + 2) → ZagierIntegral.Reg F i)
+  (h : BorelComparison F i a (hodgePeriods F (hodgePull F i P) hP) b B) (hv : BorelValue F i B) :
+  Claim F i η ∧
+    ∃ v,
+      (∀ (j : PeriodCriterion.Place F (i + 2)),
+          (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) i) (v j) = 0) ∧
+        (∀ (j : PeriodCriterion.Place F (i + 2)), ZagierIntegral.Supported F η (v j)) ∧
+          ((ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i (v j)) ≠ 0 ∧ ValueAt F i v
+def GoncharovBloch.five : (F : Type) → [Field F] → F → F → GoncharovBloch.Raw F :=
+fun F [Field F] x y =>
+  GoncharovBloch.gen F x - GoncharovBloch.gen F y + GoncharovBloch.gen F (y / x) -
+      GoncharovBloch.gen F (y / x * ((1 - x) / (1 - y))) +
+    GoncharovBloch.gen F ((1 - x) / (1 - y))
+def GoncharovBloch.rel : (F : Type) → [Field F] → Submodule ℚ (GoncharovBloch.Raw F) :=
+fun F [Field F] =>
+  Submodule.span ℚ
+    ({GoncharovBloch.gen F 0, GoncharovBloch.gen F 1} ∪
+      {u | ∃ x y, x ≠ 0 ∧ x ≠ 1 ∧ y ≠ 0 ∧ y ≠ 1 ∧ x ≠ y ∧ u = GoncharovBloch.five F x y})
+@[reducible] def GoncharovBloch.Bloch : (F : Type) →
+  [inst : Field F] → [NumberField F] → Submodule ℚ (GoncharovBloch.Pre F) :=
+fun F [Field F] [NumberField F] => LinearMap.ker (GoncharovBloch.boundary F)
+def GoncharovBloch.Upper : (F : Type) → [inst : Field F] → [NumberField F] → Prop :=
+fun F [Field F] [NumberField F] =>
+  Module.Finite ℚ ↥(GoncharovBloch.Bloch F) ∧
+    Module.finrank ℚ ↥(GoncharovBloch.Bloch F) ≤ Fintype.card (PeriodCriterion.Place F 2)
+def GoncharovBloch.BlochValue : (F : Type) → [inst : Field F] → [NumberField F] → Prop :=
+fun F [Field F] [NumberField F] =>
+  ∃ x,
+    ((ZagierIntegral.basis F 0).det fun j => (GoncharovBloch.period F) ↑(x j)) ≠ 0 ∧
+      ∃ q,
+        q ≠ 0 ∧
+          NumberField.dedekindZeta F ↑(0 + 2) =
+            ↑(↑q * PeriodCriterion.scale F 2 * (ZagierIntegral.basis F 0).det fun j => (GoncharovBloch.period F) ↑(x j))
+def GoncharovBloch.WindowValue : (F : Type) → [inst : Field F] → [NumberField F] → ℝ → Prop :=
+fun F [Field F] [NumberField F] η =>
+  ∃ z,
+    (∀ (j : PeriodCriterion.Place F 2), (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) 0) (z j) = 0) ∧
+      (∀ (j : PeriodCriterion.Place F 2), ZagierIntegral.Supported F η (z j)) ∧
+        ((ZagierIntegral.basis F 0).det fun j => ZagierIntegral.classicalColumn F 0 (z j)) ≠ 0 ∧ ValueAt F 0 z
+GoncharovBloch.symbol_five (F : Type) [Field F] : GoncharovDilogr.FiveRelation (GoncharovBloch.symbol F)
+GoncharovBloch.proj_symbol (F : Type) [Field F] [NumberField F] (x : F) :
+  ↑((GoncharovBloch.proj F) (GoncharovBloch.symbol F x)) = (formal F).poly 2 x
+GoncharovBloch.proj_onto (F : Type) [Field F] [NumberField F] : Function.Surjective ⇑(GoncharovBloch.proj F)
+GoncharovBloch.boundary_symbol (F : Type) [Field F] [NumberField F] (x : F) :
+  (GoncharovBloch.boundary F) (GoncharovBloch.symbol F x) =
+    (exteriorPower.ιMulti ℚ 2) ![GoncharovCut.Presentation.Full.log x, GoncharovCut.Presentation.Full.log (1 - x)]
+GoncharovBloch.period_symbol (F : Type) [Field F] [NumberField F] (x : F) (v : PeriodCriterion.Place F 2) :
+  (GoncharovBloch.period F) (GoncharovBloch.symbol F x) v = ZagierIntegral.globalPeriod 2 ((↑v).embedding x)
+GoncharovBloch.primitives_onto (F : Type) [Field F] [NumberField F] :
+  Function.Surjective ⇑(GoncharovBloch.onPrimitives F)
+GoncharovBloch.pre_bijective (F : Type) [Field F] [NumberField F] (hb : GoncharovBloch.Upper F) :
+  Function.Bijective ⇑(GoncharovBloch.proj F)
+GoncharovBloch.upper_iff (F : Type) [Field F] [NumberField F] :
+  GoncharovBloch.Upper F ↔ Function.Injective ⇑(GoncharovBloch.proj F) ∧ PrimitiveBound F 0
+GoncharovBloch.rank_exact (F : Type) [Field F] [NumberField F] (hb : GoncharovBloch.Upper F) :
+  Module.finrank ℚ ↥(GoncharovBloch.Bloch F) = Fintype.card (PeriodCriterion.Place F 2)
+GoncharovBloch.localized_three_det (F : Type) [Field F] [NumberField F] (hb : GoncharovBloch.Upper F) (η : ℝ)
+  (hη : 0 < η) :
+  ∃ w,
+    (∀ (j : PeriodCriterion.Place F 3), (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) 1) (w j) = 0) ∧
+      (∀ (j : PeriodCriterion.Place F 3), ZagierIntegral.Supported F η (w j)) ∧
+        ((ZagierIntegral.basis F 1).det fun j => ZagierIntegral.classicalColumn F 1 (w j)) ≠ 0
+GoncharovBloch.window_span (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η) :
+  Submodule.span ℚ (Set.range fun x => GoncharovBloch.symbol F ↑x) = ⊤
+GoncharovBloch.clear_window (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η) (y : GoncharovBloch.Pre F) :
+  ∃ z n, 0 < n ∧ ZagierIntegral.Supported F η z ∧ (GoncharovBloch.toPre F) z = ↑n • y
+GoncharovBloch.kill_torsion (F : Type) [Field F] (w : ↥(⋀[ℤ]^2 (Additive Fˣ))) (hw : (rationalizeExterior F) w = 0) :
+  ∃ n, 0 < n ∧ n • w = 0
+GoncharovBloch.boundary_toPre (F : Type) [Field F] [NumberField F] (z : ZagierIntegral.FormalZ F) :
+  (GoncharovBloch.boundary F) ((GoncharovBloch.toPre F) z) =
+    -(rationalizeExterior F) ((ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) 0) z)
+GoncharovBloch.local_representative (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η)
+  (x : ↥(GoncharovBloch.Bloch F)) :
+  ∃ z n,
+    0 < n ∧
+      ZagierIntegral.Supported F η z ∧
+        (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) 0) z = 0 ∧ (GoncharovBloch.toPre F) z = ↑n • ↑x
+GoncharovBloch.local_primitive_rep (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η)
+  (y : ↥(LinearMap.ker (primitiveCut F 0))) :
+  ∃ z n,
+    0 < n ∧
+      ZagierIntegral.Supported F η z ∧
+        (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) 0) z = 0 ∧ (toFormal F 0) z = ↑n • ↑y
+GoncharovBloch.local_period (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η) (x : ↥(GoncharovBloch.Bloch F)) :
+  ∃ z n,
+    0 < n ∧
+      ZagierIntegral.Supported F η z ∧
+        (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) 0) z = 0 ∧
+          ZagierIntegral.classicalColumn F 0 z = ↑n • (GoncharovBloch.period F) ↑x
+GoncharovBloch.transport_det (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η)
+  (x : PeriodCriterion.Place F 2 → ↥(GoncharovBloch.Bloch F)) :
+  ∃ z m,
+    0 < m ∧
+      (∀ (j : PeriodCriterion.Place F 2), (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) 0) (z j) = 0) ∧
+        (∀ (j : PeriodCriterion.Place F 2), ZagierIntegral.Supported F η (z j)) ∧
+          ((ZagierIntegral.basis F 0).det fun j => ZagierIntegral.classicalColumn F 0 (z j)) =
+            ↑m * (ZagierIntegral.basis F 0).det fun j => (GoncharovBloch.period F) ↑(x j)
+GoncharovBloch.value_equiv (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η) :
+  GoncharovBloch.BlochValue F ↔ GoncharovBloch.WindowValue F η
+GoncharovBloch.all_windows (F : Type) [Field F] [NumberField F] :
+  GoncharovBloch.BlochValue F ↔ ∀ (η : ℝ), 0 < η → GoncharovBloch.WindowValue F η
+GoncharovBloch.named_two (F : Type) [Field F] [NumberField F] (η : ℝ) (hη : 0 < η) (R : BBDR.Input F 0)
+  (hb : GoncharovBloch.BlochValue F) : BBDR.Manuscript F 0 R η
+ZagierGaussian.degree (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] : Module.finrank ℚ K = 2
+ZagierGaussian.scale_all (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (m : ℕ) :
+  PeriodCriterion.scale K m = Real.pi ^ m / 2
+ZagierGaussian.card_all (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (m : ℕ) :
+  Fintype.card (PeriodCriterion.Place K m) = 1
+ZagierGaussian.field_discr (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] :
+  NumberField.discr K = -4
+ZagierGaussian.fourth (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (m : ℕ) :
+  ∃ a, ↑a ^ 4 = 1 ∧ ∀ (v : PeriodCriterion.Place K m), (↑v).embedding ↑a = Complex.I
+ZagierGaussian.ramified (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] :
+  ∃ P, Ideal.absNorm P = 2 ∧ Ideal.span {↑2} = P ^ 2
+ZagierGaussian.norm_root (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (p : ℕ) (hp : Nat.Prime p)
+  (P : Ideal (NumberField.RingOfIntegers K)) (hP : Ideal.absNorm P = p) : ∃ a, a ^ 2 = -1
+ZagierGaussian.split_exists (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (p : ℕ)
+  (hp : Nat.Prime p) (h : p % 4 = 1) : ∃ P Q, Ideal.absNorm P = p ∧ Ideal.absNorm Q = p ∧ P ≠ Q
+ZagierGaussian.prime_above (K : Type) [Field K] [NumberField K] (p : ℕ) (hp : Nat.Prime p)
+  (I : Ideal (NumberField.RingOfIntegers K)) (hi : Ideal.absNorm I ≠ 0) (h : p ∣ Ideal.absNorm I) :
+  ∃ P, Prime P ∧ P ∣ Ideal.span {↑p} ∧ P ∣ I
+ZagierGaussian.cover_split (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (p : ℕ)
+  (hp : Nat.Prime p) (P Q : Ideal (NumberField.RingOfIntegers K)) (hP : Ideal.absNorm P = p) (hQ : Ideal.absNorm Q = p)
+  (hne : P ≠ Q) (I : Ideal (NumberField.RingOfIntegers K)) (hi : Ideal.absNorm I ≠ 0) (hd : p ∣ Ideal.absNorm I) :
+  P ∣ I ∨ Q ∣ I
+ZagierGaussian.cover_inert (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (p : ℕ)
+  (hp : Nat.Prime p) (h : ∀ (P : Ideal (NumberField.RingOfIntegers K)), Ideal.absNorm P ≠ p)
+  (I : Ideal (NumberField.RingOfIntegers K)) (hi : Ideal.absNorm I ≠ 0) (hd : p ∣ Ideal.absNorm I) : Ideal.span {↑p} ∣ I
+ZagierGaussian.count_double (K : Type) [Field K] [NumberField K] (P Q : Ideal (NumberField.RingOfIntegers K)) (p n : ℕ)
+  (_hn : n ≠ 0) (hp : Nat.Prime p) (hd : p ∣ n) (hP : Ideal.absNorm P = p) (hQ : Ideal.absNorm Q = p) (hne : P ≠ Q)
+  (hc : ∀ (I : Ideal (NumberField.RingOfIntegers K)), Ideal.absNorm I = n → P ∣ I ∨ Q ∣ I) :
+  (ZagierGaussian.count K n + if p ^ 2 ∣ n then ZagierGaussian.count K (n / p ^ 2) else 0) =
+    2 * ZagierGaussian.count K (n / p)
+ZagierGaussian.coeff_rec (p n : ℕ) (hp : Nat.Prime p) (hn : n ≠ 0) (hd : p ∣ n) :
+  (ZagierGaussian.coeff n + ↑(ZMod.χ₄ ↑p) * if p ^ 2 ∣ n then ZagierGaussian.coeff (n / p ^ 2) else 0) =
+    (1 + ↑(ZMod.χ₄ ↑p)) * ZagierGaussian.coeff (n / p)
+ZagierGaussian.conv_hasSum {s : ℂ} (hs : 1 < s.re) :
+  LSeriesHasSum ZagierGaussian.coeff s (riemannZeta s * LSeries (fun n => ↑(ZMod.χ₄ ↑n)) s)
+ZagierGaussian.count_coeff (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (n : ℕ) (hn : n ≠ 0) :
+  ↑(ZagierGaussian.count K n) = ZagierGaussian.coeff n
+ZagierGaussian.factorization (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] {s : ℂ}
+  (hs : 1 < s.re) : NumberField.dedekindZeta K s = riemannZeta s * LSeries (fun n => ↑(ZMod.χ₄ ↑n)) s
+ZagierGaussian.character_value : LSeries (fun n => ↑(ZMod.χ₄ ↑n)) 2 = ↑(ZagierIntegral.globalPeriod 2 Complex.I)
+ZagierGaussian.character_even (m : ℕ) (hm : 2 ≤ m) (he : Even m) :
+  LSeries (fun n => ↑(ZMod.χ₄ ↑n)) ↑m = ↑(ZagierIntegral.globalPeriod m Complex.I)
+ZagierGaussian.character_odd (m : ℕ) (hm : 2 ≤ m) (ho : Odd m) :
+  ∃ q, q ≠ 0 ∧ LSeries (fun n => ↑(ZMod.χ₄ ↑n)) ↑m = ↑q * ↑Real.pi ^ m
+ZagierGaussian.character_three : LSeries (fun n => ↑(ZMod.χ₄ ↑n)) 3 = ↑Real.pi ^ 3 / 32
+ZagierGaussian.gaussian_two (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] :
+  NumberField.dedekindZeta K 2 = ↑(1 / 3 * PeriodCriterion.scale K 2 * ZagierIntegral.globalPeriod 2 Complex.I)
+ZagierGaussian.gaussian_three (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] :
+  NumberField.dedekindZeta K 3 = riemannZeta 3 * (↑Real.pi ^ 3 / 32)
+ZagierGaussian.localized_two (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (η : ℝ) (hη : 0 < η) :
+  GoncharovBloch.WindowValue K η
+ZagierGaussian.concrete_two (η : ℝ) (hη : 0 < η) : GoncharovBloch.WindowValue (CyclotomicField 4 ℚ) η
+ZagierGaussian.localized_three (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (η : ℝ)
+  (hη : 0 < η) :
+  (ZagierIntegral.sumBoundary K (ZagierIntegral.globalValues K) 1) (ZagierGaussian.mid K) = 0 ∧
+    ZagierIntegral.Supported K η (ZagierGaussian.mid K) ∧
+      (0 < (ZagierIntegral.basis K 1).det fun x => ZagierIntegral.classicalColumn K 1 (ZagierGaussian.mid K)) ∧
+        NumberField.dedekindZeta K ↑(1 + 2) =
+          ↑(↑(1 / 14) * PeriodCriterion.scale K (1 + 2) *
+              (ZagierIntegral.basis K 1).det fun x => ZagierIntegral.classicalColumn K 1 (ZagierGaussian.mid K))
+ZagierGaussian.mid_cycle (K : Type) [Field K] [NumberField K] :
+  (ZagierIntegral.sumBoundary K (ZagierIntegral.globalValues K) 1) (ZagierGaussian.mid K) = 0
+ZagierGaussian.all_weights (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (i : ℕ) :
+  ∃ w,
+    (∀ (j : PeriodCriterion.Place K (i + 2)),
+        (ZagierIntegral.sumBoundary K (ZagierIntegral.globalValues K) i) (w j) = 0) ∧
+      (∀ (j : PeriodCriterion.Place K (i + 2)),
+          (ZagierIntegral.sumPeriods K (ZagierIntegral.globalValues K) i) (w j) =
+            ZagierIntegral.classicalColumn K i (w j)) ∧
+        ((ZagierIntegral.basis K i).det fun j => ZagierIntegral.classicalColumn K i (w j)) ≠ 0 ∧ ValueAt K i w
+ZagierGaussian.all_volume (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (i : ℕ)
+  (R : BBDR.Input K i) : BBDR.Input.volume K i R
+ZagierGaussian.named_gaussian (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K] (i : ℕ) (η : ℝ)
+  (hη : 0 < η) (R : BBDR.Input K i) (lower : ∀ j < i, Nonempty (BBDR.Input K j)) : BBDR.Manuscript K i R η
+ZagierGaussian.named_rational (i : ℕ) (η : ℝ) (hη : 0 < η) (R : BBDR.Input ℚ i)
+  (lower : ∀ j < i, Nonempty (BBDR.Input ℚ j)) : BBDR.Manuscript ℚ i R η
+GoncharovCut.Presentation.Spec.volume_unit (F : Type) [Field F] [NumberField F] (i : ℕ)
+  (w : PeriodCriterion.Place F (i + 2) → ZagierIntegral.FormalZ F) (R : BBDR.Input F i)
+  (hw :
+    ∀ (j : PeriodCriterion.Place F (i + 2)), (ZagierIntegral.sumBoundary F (ZagierIntegral.globalValues F) i) (w j) = 0)
+  (hu :
+    ∀ (j : PeriodCriterion.Place F (i + 2)),
+      (ZagierIntegral.sumPeriods F (ZagierIntegral.globalValues F) i) (w j) = ZagierIntegral.classicalColumn F i (w j))
+  (hd : ((ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i (w j)) ≠ 0) (q : ℚ) (hq : q ≠ 0)
+  (hz :
+    NumberField.dedekindZeta F ↑(i + 2) =
+      ↑(↑q * PeriodCriterion.scale F (i + 2) *
+          (ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i (w j))) :
+  BBDR.Input.volume F i R
+def BBDR.BorelLaw : (F : Type) →
+  [inst : Field F] →
+    [NumberField F] →
+      (i : ℕ) →
+        {E : Type} → [inst_2 : AddCommGroup E] → [inst_3 : Module ℚ E] → (E →ₗ[ℚ] ZagierIntegral.Reg F i) → Prop :=
+fun F [Field F] [NumberField F] i {E} [AddCommGroup E] [Module ℚ E] r =>
+  ∃ b q,
+    (NumberField.dedekindZeta F ↑(i + 2)).re * √|↑(NumberField.discr F)| =
+      ↑q * Real.pi ^ ((i + 2) * (Module.finrank ℚ F - Fintype.card (PeriodCriterion.Place F (i + 2)))) *
+        |(ZagierIntegral.basis F i).det fun j => r (b j)|
+def BBDR.ContainsPeriods : (F : Type) →
+  [inst : Field F] →
+    (i : ℕ) →
+      {E : Type} → [inst_1 : AddCommGroup E] → [inst_2 : Module ℚ E] → (E →ₗ[ℚ] ZagierIntegral.Reg F i) → Prop :=
+fun F [Field F] i {E} [AddCommGroup E] [Module ℚ E] r =>
+  ∀ (z : BBDR.Cycle F i), (ZagierIntegral.sumPeriods F (ZagierIntegral.globalValues F) i) ↑z ∈ LinearMap.range r
+def BBDR.RegulatorFormula : (F : Type) →
+  [inst : Field F] →
+    (i : ℕ) →
+      {E : Type} →
+        [inst_1 : AddCommGroup E] →
+          [inst_2 : Module ℚ E] → (E →ₗ[ℚ] ZagierIntegral.Reg F i) → (BBDR.Quot F i →+ E) → Prop :=
+fun F [Field F] i {E} [AddCommGroup E] [Module ℚ E] r g =>
+  ∀ (z : BBDR.Cycle F i),
+    r (g ((BBDR.mk F i) z)) = ↑(i + 1).factorial • (ZagierIntegral.sumPeriods F (ZagierIntegral.globalValues F) i) ↑z
+def BBDR.CitedAt : (F : Type) → [inst : Field F] → [NumberField F] → ℕ → Prop :=
+fun F [Field F] [NumberField F] i => ∃ K x x_1 ρ, BBDR.BorelLaw F i ρ ∧ BBDR.ContainsPeriods F i ρ
+def BBDR.LocalizedRank : (F : Type) →
+  [inst : Field F] →
+    [NumberField F] →
+      (i : ℕ) → {E : Type} → [inst_2 : AddCommGroup E] → [Module ℚ E] → (BBDR.Quot F i →+ E) → ℝ → Prop :=
+fun F [Field F] [NumberField F] i {E} [AddCommGroup E] [Module ℚ E] ψ η =>
+  Module.finrank ℚ (TensorProduct ℤ ℚ ↥ψ.range) = Fintype.card (PeriodCriterion.Place F (i + 2)) ∧
+    ∃ w,
+      (∀ (j : PeriodCriterion.Place F (i + 2)), ∀ x ∈ (↑(w j)).support, PeriodCriterion.region F η ↑x) ∧
+        (∃ b, ∀ (j : PeriodCriterion.Place F (i + 2)), b j = ψ ((BBDR.mk F i) (w j))) ∧
+          ((ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i ↑(w j)) ≠ 0 ∧
+            ∃ q,
+              q ≠ 0 ∧
+                NumberField.dedekindZeta F ↑(i + 2) =
+                  ↑(↑q * PeriodCriterion.scale F (i + 2) *
+                      (ZagierIntegral.basis F i).det fun j => ZagierIntegral.classicalColumn F i ↑(w j))
+structure GoncharovCut.Presentation.Spec.GradedComparison (F : Type) [Field F] [NumberField F] (i : ℕ) : Type 1
+number of parameters: 4
+fields:
+  GoncharovCut.Presentation.Spec.GradedComparison.C : Type
+  GoncharovCut.Presentation.Spec.GradedComparison.addC : AddCommGroup self.C
+  GoncharovCut.Presentation.Spec.GradedComparison.modC : Module ℚ self.C
+  GoncharovCut.Presentation.Spec.GradedComparison.δ : self.C →ₗ[ℚ] TensorProduct ℚ self.C self.C
+  GoncharovCut.Presentation.Spec.GradedComparison.realization : self.C ≃ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F)
+  GoncharovCut.Presentation.Spec.GradedComparison.cut : ∀ (x : self.C),
+      (fullCut F) (self.realization x).1 = (TensorProduct.congr self.realization self.realization) (self.δ x)
+  GoncharovCut.Presentation.Spec.GradedComparison.U : ℕ → Submodule ℚ self.C
+  GoncharovCut.Presentation.Spec.GradedComparison.grade : ∀ (n : ℕ),
+      2 ≤ n →
+        n ≤ i + 2 →
+          ∀ (x : self.C), x ∈ self.U n ↔ (self.realization x).1 ∈ (formal F).weights n ∧ (self.realization x).2 = 0
+  GoncharovCut.Presentation.Spec.GradedComparison.E : ℕ → Type
+  GoncharovCut.Presentation.Spec.GradedComparison.addE : (n : ℕ) → AddCommGroup (self.E n)
+  GoncharovCut.Presentation.Spec.GradedComparison.modE : (n : ℕ) → Module ℚ (self.E n)
+  GoncharovCut.Presentation.Spec.GradedComparison.π : (n : ℕ) → ↥(self.U n) →ₗ[ℚ] self.E n
+  GoncharovCut.Presentation.Spec.GradedComparison.lines : ∀ (n : ℕ),
+      2 ≤ n → n ≤ i + 2 → GoncharovCut.Cofree.LineLifts (self.δ ∘ₗ (self.U n).subtype) (self.π n)
+  GoncharovCut.Presentation.Spec.GradedComparison.finite : ∀ (n : ℕ), 2 ≤ n → n ≤ i + 2 → Module.Finite ℚ (self.E n)
+  GoncharovCut.Presentation.Spec.GradedComparison.rank : ∀ (n : ℕ),
+      2 ≤ n →
+        n ≤ i + 2 →
+          Module.finrank ℚ (self.E n) ≤
+            if Even n then NumberField.InfinitePlace.nrComplexPlaces F
+            else NumberField.InfinitePlace.nrRealPlaces F + NumberField.InfinitePlace.nrComplexPlaces F
+constructor:
+  GoncharovCut.Presentation.Spec.GradedComparison.mk {F : Type} [Field F] [NumberField F] {i : ℕ} (C : Type)
+    [addC : AddCommGroup C] [modC : Module ℚ C] (δ : C →ₗ[ℚ] TensorProduct ℚ C C)
+    (realization : C ≃ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F))
+    (cut : ∀ (x : C), (fullCut F) (realization x).1 = (TensorProduct.congr realization realization) (δ x))
+    (U : ℕ → Submodule ℚ C)
+    (grade :
+      ∀ (n : ℕ),
+        2 ≤ n → n ≤ i + 2 → ∀ (x : C), x ∈ U n ↔ (realization x).1 ∈ (formal F).weights n ∧ (realization x).2 = 0)
+    (E : ℕ → Type) [addE : (n : ℕ) → AddCommGroup (E n)] [modE : (n : ℕ) → Module ℚ (E n)]
+    (π : (n : ℕ) → ↥(U n) →ₗ[ℚ] E n)
+    (lines : ∀ (n : ℕ), 2 ≤ n → n ≤ i + 2 → GoncharovCut.Cofree.LineLifts (δ ∘ₗ (U n).subtype) (π n))
+    (finite : ∀ (n : ℕ), 2 ≤ n → n ≤ i + 2 → Module.Finite ℚ (E n))
+    (rank :
+      ∀ (n : ℕ),
+        2 ≤ n →
+          n ≤ i + 2 →
+            Module.finrank ℚ (E n) ≤
+              if Even n then NumberField.InfinitePlace.nrComplexPlaces F
+              else NumberField.InfinitePlace.nrRealPlaces F + NumberField.InfinitePlace.nrComplexPlaces F) :
+    GradedComparison F i
+def GoncharovCut.Cofree.LineLifts.{u_1, u_2, u_3} : {U : Type u_1} →
+  {D : Type u_2} →
+    {E : Type u_3} →
+      [inst : AddCommGroup U] →
+        [inst_1 : Module ℚ U] →
+          [inst_2 : AddCommGroup D] →
+            [inst_3 : Module ℚ D] →
+              [inst_4 : AddCommGroup E] → [inst_5 : Module ℚ E] → (U →ₗ[ℚ] D) → (U →ₗ[ℚ] E) → Prop :=
+fun {U} {D} {E} [AddCommGroup U] [Module ℚ U] [AddCommGroup D] [Module ℚ D] [AddCommGroup E] [Module ℚ E] δ π =>
+  ∀ (g : ℚ →ₗ[ℚ] E), ∃! f, δ ∘ₗ f = 0 ∧ π ∘ₗ f = g
+def GoncharovCut.Presentation.Spec.ComplexClosedFormula : ℕ → (ℕ → ℝ) → ComplexPeriods → Prop :=
+fun i a P =>
+  ∀ (j : ℕ),
+    4 ≤ j + 2 →
+      j ≤ i →
+        a (j + 2) ≠ 0 ∧
+          ∀ (z : ComplexDisc),
+            ↑((P j) ((formal ℂ).poly (j + 2) ↑z)) = GoncharovPeriod.KRS.literal (j + 2) (a (j + 2)) ↑z
+def GoncharovCut.Presentation.Spec.ComplexDiscEquations : ℕ → Prop :=
+fun i =>
+  ∀ (j : ℕ),
+    4 ≤ j + 2 →
+      j ≤ i →
+        ∀ (c : ComplexDisc →₀ ℚ),
+          ∀ y ∈ (GoncharovCut.Presentation.affine (RatFunc ℂ)).weights (j + 2),
+            (cutMod (R (j + 1) (RatFunc ℂ))) y = 0 →
+              (atPoint 0) y - (atPoint 1) y = (discCombination j) c →
+                (Finsupp.linearCombination ℚ fun z => GoncharovPeriod.normalized (j + 2) ↑z) c = 0
+BBDR.zeta_positive (F : Type) [Field F] [NumberField F] (i : ℕ) : 0 < (NumberField.dedekindZeta F ↑(i + 2)).re
+BBDR.extend_project (F : Type) [Field F] (i : ℕ) (y : BBDR.All F) (hy : BBDR.Parity F i y) :
+  (BBDR.extendPlaces F i) ((BBDR.project F i) y) = y
+BBDR.extend_periods (F : Type) [Field F] (i : ℕ) (z : ZagierIntegral.FormalZ F) :
+  (BBDR.extendPlaces F i) ((ZagierIntegral.sumPeriods F (ZagierIntegral.globalValues F) i) z) = (BBDR.allPeriods F i) z
+BBDR.borel_nondegenerate (F : Type) [Field F] [NumberField F] (i : ℕ) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (r : E →ₗ[ℚ] ZagierIntegral.Reg F i) (hr : BBDR.BorelLaw F i r) :
+  ⋯.choose ≠ 0 ∧ LinearIndependent ℝ fun j => r ((Exists.choose hr) j)
+BBDR.borel_injective (F : Type) [Field F] [NumberField F] (i : ℕ) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (r : E →ₗ[ℚ] ZagierIntegral.Reg F i) (hr : BBDR.BorelLaw F i r) : Function.Injective ⇑r
+BBDR.contains_of_formula (F : Type) [Field F] (i : ℕ) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (r : E →ₗ[ℚ] ZagierIntegral.Reg F i) (g : BBDR.Quot F i →+ E) (hg : BBDR.RegulatorFormula F i r g) :
+  BBDR.ContainsPeriods F i r
+BBDR.exists_regulator_formula (F : Type) [Field F] [NumberField F] (i : ℕ) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (r : E →ₗ[ℚ] ZagierIntegral.Reg F i) (hr : BBDR.BorelLaw F i r) (hc : BBDR.ContainsPeriods F i r) :
+  ∃! g, BBDR.RegulatorFormula F i r g
+BBDR.regulatorLift_unique (F : Type) [Field F] [NumberField F] (i : ℕ) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (r : E →ₗ[ℚ] ZagierIntegral.Reg F i) (hr : BBDR.BorelLaw F i r) (hc : BBDR.ContainsPeriods F i r)
+  (g : BBDR.Quot F i →+ E) (hg : BBDR.RegulatorFormula F i r g) : g = BBDR.regulatorLift F i r hr hc
+BBDR.zagier_from_containment (F : Type) [Field F] [NumberField F] (i : ℕ) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (r : E →ₗ[ℚ] ZagierIntegral.Reg F i) (hr : BBDR.BorelLaw F i r) (lower : ∀ j < i, BBDR.CitedAt F j)
+  (hc : BBDR.ContainsPeriods F i r) :
+  ∃! ψ, BBDR.RegulatorFormula F i r ψ ∧ ∀ (η : ℝ), 0 < η → BBDR.LocalizedRank F i ψ η
+BBDR.zagier_from_citations (F : Type) [Field F] [NumberField F] (i : ℕ) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (r : E →ₗ[ℚ] ZagierIntegral.Reg F i) (hr : BBDR.BorelLaw F i r) (g : BBDR.Quot F i →+ E)
+  (hg : BBDR.RegulatorFormula F i r g) (lower : ∀ j < i, BBDR.CitedAt F j) {η : ℝ} (hη : 0 < η) :
+  BBDR.LocalizedRank F i g η
+BBDR.zagier_all_weights (F : Type) [Field F] [NumberField F] (K : ℕ → Type) [(n : ℕ) → AddCommGroup (K n)]
+  [(n : ℕ) → Module ℚ (K n)] (r : (j : ℕ) → K (j + 2) →ₗ[ℚ] ZagierIntegral.Reg F j)
+  (g : (j : ℕ) → BBDR.Quot F j →+ K (j + 2)) (hb : ∀ (j : ℕ), BBDR.BorelLaw F j (r j))
+  (hg : ∀ (j : ℕ), BBDR.RegulatorFormula F j (r j) (g j)) (i : ℕ) (η : ℝ) : 0 < η → BBDR.LocalizedRank F i (g i) η
+GoncharovCut.Presentation.Spec.embedFormal_poly.{u_1, u_2} {F : Type u_1} {E : Type u_2} [Field F] [Field E]
+  (e : F →+* E) [Infinite F] [Infinite E] (m : ℕ) (x : F) :
+  (embedFormal e) ((formal F).poly m x) = (formal E).poly m (e x)
+GoncharovCut.Presentation.Spec.embedFormal_cut.{u_1, u_2} {F : Type u_1} {E : Type u_2} [Field F] [Field E]
+  (e : F →+* E) [Infinite F] [Infinite E] (x : GoncharovCut.Presentation.Space (W F)) :
+  (GoncharovCut.Presentation.Full.descend (W E) ⋯) ((embedFormal e) x) =
+    (TensorProduct.map (embedFull e) (embedFull e)) ((GoncharovCut.Presentation.Full.descend (W F) ⋯) x)
+GoncharovCut.Presentation.Spec.closed_iff_global (F : Type) [Field F] [NumberField F] (i : ℕ) :
+  ClosedRelations F i ↔ GlobalTest F i
+GoncharovCut.Presentation.Spec.complex_iff_values (i : ℕ) : ComplexDiscEquations i ↔ ∃ P, ComplexDiscValues i P
+GoncharovCut.Presentation.Spec.complex_global (i : ℕ) (F : Type) [Field F] [NumberField F]
+  (h : ComplexDiscEquations i) : GlobalTest F i
+GoncharovCut.Presentation.Spec.complex_literal_global (i : ℕ) (a : ℕ → ℝ) (P : ComplexPeriods) (F : Type) [Field F]
+  [NumberField F] (hc : ComplexClosedFormula i a P) : GlobalValues F i (complexCoordinates F (scaleComplex a P))
+GoncharovCut.Presentation.Spec.complex_global_hodge (i : ℕ) (a : ℕ → ℝ) (P : ComplexPeriods) (F : Type) [Field F]
+  [NumberField F] (ho : ComplexOpenFormula i a P) (hr : ComplexRadial i P) :
+  GlobalValues F i (complexCoordinates F (scaleComplex a P))
+GoncharovCut.Presentation.Spec.edgeIso_apply (F : Type) [Field F] [NumberField F] (i : ℕ)
+  (H : GoncharovHomology.BorelYang F (i + 2)) (T : HomologyComparison F (i + 2)) (p : Periods F)
+  (hd : GoncharovPeriod.Det (primitiveCut F i) (p i)) (x : GoncharovHomology.Absolute F (i + 2)) :
+  ↑↑((edgeIso F i H T p hd) ((GoncharovHomology.project F (i + 2)) x)) = T.edge x
+GoncharovCut.Presentation.Spec.edge_kernel (F : Type) [Field F] [NumberField F] (i : ℕ)
+  (H : GoncharovHomology.BorelYang F (i + 2)) (T : HomologyComparison F (i + 2)) (p : Periods F)
+  (hd : GoncharovPeriod.Det (primitiveCut F i) (p i)) :
+  LinearMap.ker T.edge = LinearMap.range (GoncharovHomology.stabilize F (i + 2))
+GoncharovCut.Presentation.Spec.edge_image (F : Type) [Field F] [NumberField F] (i : ℕ)
+  (H : GoncharovHomology.BorelYang F (i + 2)) (T : HomologyComparison F (i + 2)) (p : Periods F)
+  (hd : GoncharovPeriod.Det (primitiveCut F i) (p i)) :
+  LinearMap.range T.edge = (formal F).weights (i + 2) ⊓ LinearMap.ker (fullCut F)
+GoncharovCut.Presentation.Spec.primitiveQuotMap_injective (F : Type) [Field F] [NumberField F] (i : ℕ) (p : Periods F)
+  (h : GlobalValues F i p) (hb : PrimitiveBound F i) : Function.Injective ⇑(primitiveQuotMap F i p h hb)
+GoncharovCut.Presentation.Spec.primitiveQuotEquiv_mk (F : Type) [Field F] [NumberField F] (i : ℕ) (p : Periods F)
+  (h : GlobalValues F i p) (hb : PrimitiveBound F i) (z : BBDR.Cycle F i) :
+  (primitiveQuotEquiv F i p h hb) (1 ⊗ₜ[ℤ] (BBDR.mk F i) z) = (cycleMap F i p h hb) z
+GoncharovCut.Presentation.Spec.quotientHomology_rep (F : Type) [Field F] [NumberField F] (i : ℕ)
+  (H : ∀ j ≤ i, GoncharovHomology.BorelYang F (j + 2)) (T : (j : ℕ) → j ≤ i → HomologyComparison F (j + 2))
+  (p : Periods F) (hp : GlobalValues F i p) (z : BBDR.Cycle F i) (x : GoncharovHomology.Absolute F (i + 2)) :
+  (quotientHomology F i H T p hp) (1 ⊗ₜ[ℤ] (BBDR.mk F i) z) = (GoncharovHomology.project F (i + 2)) x ↔
+    ↑((toFormal F i) ↑z) = (T i ⋯).edge x
+GoncharovCut.Presentation.Spec.quotientHomology_unique (F : Type) [Field F] [NumberField F] (i : ℕ)
+  (H : ∀ j ≤ i, GoncharovHomology.BorelYang F (j + 2)) (T : (j : ℕ) → j ≤ i → HomologyComparison F (j + 2))
+  (p : Periods F) (hp : GlobalValues F i p)
+  (f : TensorProduct ℤ ℚ (BBDR.Quot F i) →ₗ[ℚ] GoncharovHomology.Coker F (i + 2))
+  (hf :
+    ∀ (z : BBDR.Cycle F i) (x : GoncharovHomology.Absolute F (i + 2)),
+      ↑((toFormal F i) ↑z) = (T i ⋯).edge x → f (1 ⊗ₜ[ℤ] (BBDR.mk F i) z) = (GoncharovHomology.project F (i + 2)) x) :
+  f = ↑(quotientHomology F i H T p hp)
+GoncharovCut.Presentation.Spec.inducedInput_equiv (F : Type) [Field F] [NumberField F] (i : ℕ) (p : Periods F)
+  (h : GlobalValues F i p) (hb : PrimitiveBound F i) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (e : ↥(LinearMap.ker (primitiveCut F i)) ≃ₗ[ℚ] E) (r : E →ₗ[ℚ] ZagierIntegral.Reg F i)
+  (hr : ∀ (x : ↥(LinearMap.ker (primitiveCut F i))), r (e x) = (p i) ↑x) :
+  zagierEquiv F i (inducedInput F i p h hb e r hr) p h hb = e
+GoncharovCut.Presentation.Spec.inducedPsi_unique (F : Type) [Field F] [NumberField F] (i : ℕ) (p : Periods F)
+  (h : GlobalValues F i p) (hb : PrimitiveBound F i) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (e : ↥(LinearMap.ker (primitiveCut F i)) ≃ₗ[ℚ] E) (r : E →ₗ[ℚ] ZagierIntegral.Reg F i)
+  (hr : ∀ (x : ↥(LinearMap.ker (primitiveCut F i))), r (e x) = (p i) ↑x) (g : BBDR.Quot F i →+ E)
+  (hg :
+    ∀ (z : BBDR.Cycle F i),
+      r (g ((BBDR.mk F i) z)) =
+        ↑(i + 1).factorial • (ZagierIntegral.sumPeriods F (ZagierIntegral.globalValues F) i) ↑z) :
+  g = inducedPsi F i p h hb e
+GoncharovCut.Presentation.Spec.rank_from_citations (F : Type) [Field F] [NumberField F] (i : ℕ)
+  (G : GradedComparison F i) : PrimitiveBound F i
+GoncharovCut.Presentation.Spec.relations_from_citations (F : Type) [Field F] [NumberField F] (i : ℕ) (a : ℕ → ℝ)
+  (P : ComplexPeriods) (hP : ComplexClosedFormula i a P) (η : ℝ) : FunctionalEquation F i η
+GoncharovCut.Presentation.Spec.goncharov_from_citations (F : Type) [Field F] [NumberField F] (i : ℕ)
+  (G : GradedComparison F i) (a : ℕ → ℝ) (P : ComplexPeriods) (hP : ComplexClosedFormula i a P) {η : ℝ} (hη : 0 < η) :
+  Claim F i η
+GoncharovCut.Presentation.Spec.both_from_citations (F : Type) [Field F] [NumberField F] (i : ℕ)
+  (G : GradedComparison F i) (a : ℕ → ℝ) (P : ComplexPeriods) (hP : ComplexClosedFormula i a P) {η : ℝ} (hη : 0 < η)
+  {E : Type} [AddCommGroup E] [Module ℚ E] (r : E →ₗ[ℚ] ZagierIntegral.Reg F i) (hr : BBDR.BorelLaw F i r)
+  (g : BBDR.Quot F i →+ E) (hg : BBDR.RegulatorFormula F i r g) : Claim F i η ∧ BBDR.LocalizedRank F i g η
+GoncharovCut.Presentation.Spec.goncharov_all_weights (F : Type) [Field F] [NumberField F] (η : ℝ) (a : ℕ → ℝ)
+  (P : ComplexPeriods) (hη : 0 < η) (G : (i : ℕ) → GradedComparison F i) (hP : ∀ (i : ℕ), ComplexClosedFormula i a P) :
+  (∀ (i : ℕ), Submodule.span ℚ (Set.range ((formal F).symbols i)) = ⊤) ∧
+    ∀ (n : ℕ),
+      2 ≤ n →
+        ∀ (k : ℕ) (hk : 1 ≤ k),
+          (formal F).D n k =
+              LinearMap.ker (GoncharovCut.Coalgebra.lieCut (GoncharovCut.degree (n - 2)) n k (formal F) ⋯ ⋯ ⋯) ∧
+            ∃ e,
+              ∀ (x : ↥((formal F).D n k))
+                (t : GoncharovCut.Tree (Fin (n - 2 + 1)) (Module.Dual ℚ (GoncharovCut.Presentation.Space (W F))))
+                (ht : t.size = k) (hm : GoncharovCut.Tree.mass (GoncharovCut.degree (n - 2)) t = n),
+                (GoncharovCut.Shuffle.evaluate (GoncharovCut.degree (n - 2)) n k (formal F).K hk)
+                    (e (Submodule.Quotient.mk ⟨↑x, ⋯⟩)) ⟨t, ⋯⟩ =
+                  ((formal F).bracket ((formal F).tests ⋯ (GoncharovCut.degree (n - 2))) t) ↑↑x
+GoncharovFarey.short_representative (p : ℕ) [hp : Fact (Nat.Prime p)] (t : ZMod p) (ht : t ≠ 0) :
+  ∃ s b, 0 < |s| ∧ |s| ≤ ↑p.sqrt ∧ 0 < b ∧ b ≤ p.sqrt ∧ ↑s = t * ↑b
+GoncharovFarey.signed_potential.{u_1, u_2} {G : Type u_1} {V : Type u_2} [CommGroup G] [AddCommGroup V] (S : Set G)
+  (T : G → G → V) [Fintype G] [Module ℚ V] (hgen : Subgroup.closure S = ⊤)
+  (hc : ∀ x ∈ S, ∀ y ∈ S, ∀ (b : G), T x b + T y (x * b) = T y b + T x (y * b)) :
+  ∃ F,
+    F 1 = 0 ∧
+      (∀ a ∈ S, T a 1 = 0 → ∀ (b : G), T a b = F a + F b - F (a * b)) ∧
+        ∀ a ∈ S, (∀ (b : G), T a b = -T a (a * b)) → ∀ (b : G), T a b = F b - F (a * b)
+GoncharovFarey.short_ratLog.{u_1} {V : Type u_1} [AddCommGroup V] (p : ℕ) [hp : Fact (Nat.Prime p)] [Module ℚ V]
+  (T : (ZMod p)ˣ → (ZMod p)ˣ → V)
+  (hc :
+    ∀ x ∈ GoncharovFarey.short p,
+      ∀ y ∈ GoncharovFarey.short p, ∀ (b : (ZMod p)ˣ), T x b + T y (x * b) = T y b + T x (y * b))
+  (hz :
+    ∀ (a b : (ZMod p)ˣ),
+      GoncharovFarey.lift p a ≤ p.sqrt → GoncharovFarey.lift p a * GoncharovFarey.lift p b < p → T a b = 0)
+  (hneg : ∀ (b : (ZMod p)ˣ), T (-1) b = -T (-1) (-1 * b)) :
+  ∃ L,
+    (∀ (x y : ℚ), x ≠ 0 → y ≠ 0 → L (x * y) = L x + L y) ∧
+      (∀ (q : ℕ), Nat.Prime q → p ≤ q → L ↑q = 0) ∧
+        (∀ (a b : (ZMod p)ˣ),
+            GoncharovFarey.lift p a ≤ p.sqrt →
+              T a b = L (↑(GoncharovFarey.lift p a) * ↑(GoncharovFarey.lift p b) / ↑(GoncharovFarey.lift p (a * b)))) ∧
+          ∀ (b : (ZMod p)ˣ), T (-1) b = L (-↑(GoncharovFarey.lift p b) / ↑(GoncharovFarey.lift p (-1 * b)))
+NumberFieldReview.from_sources (F : Type) [Field F] [NumberField F] (a : ℕ → ℝ) (A : ℕ → Type)
+  [(n : ℕ) → AddCommGroup (A n)] (β ρ : (j : ℕ) → A (j + 2) →+ ↥(BBDR.Published.target F j))
+  (R : EdgeRealization F fun n => TensorProduct ℤ ℚ (A n))
+  (T : EdgeRealization.CorrelatorRealization F (fun n => TensorProduct ℤ ℚ (A n)) R)
+  (hb : ∀ (j : ℕ), BBDR.Published.IntegralBorel F j (β j)) (hr : ∀ (j : ℕ) (x : A (j + 2)), (β j) x = 2 • (ρ j) x)
+  (ψ : (j : ℕ) → BBDR.Published.NativeQuot F BBDR.Published.standard j →+ TensorProduct ℤ ℚ (A (j + 2)))
+  (hc :
+    ∀ (j : ℕ), BBDR.Published.Diagram F BBDR.Published.standard j (BBDR.Published.rationalRegulator F j (ρ j)) (ψ j))
+  (hp : NumberFieldReview.LocalPeriods F (fun n => TensorProduct ℤ ℚ (A n)) R T a) (η : ℝ) :
+  0 < η → (∀ (j : ℕ), BBDR.Published.Result F BBDR.Published.standard j (ψ j) η) ∧ DepthAtAllWeights F η
+NumberFieldReview.integral_both (F : Type) [Field F] [NumberField F] (a : ℕ → ℝ) (A : ℕ → Type)
+  [(n : ℕ) → AddCommGroup (A n)] (r : (j : ℕ) → A (j + 2) →+ ↥(BBDR.Published.target F j))
+  (G : EdgeRealization F fun n => TensorProduct ℤ ℚ (A n)) (T : (j : ℕ) → PeriodCriterion.Place F (j + 2) → G.C →ₗ[ℚ] ℝ)
+  (b : ∀ (j : ℕ), BBDR.Published.IntegralBorel F j (r j))
+  (ψ : (j : ℕ) → BBDR.Published.NativeQuot F BBDR.Published.standard j →+ TensorProduct ℤ ℚ (A (j + 2)))
+  (c : ∀ (j : ℕ), BBDR.Published.Diagram F BBDR.Published.standard j (BBDR.Published.rationalRegulator F j (r j)) (ψ j))
+  (w : ∀ (i : ℕ), ∃ ε, 0 < ε ∧ EdgeRealization.Window F (fun n => TensorProduct ℤ ℚ (A n)) G a T i ε) (η : ℝ) :
+  0 < η → (∀ (j : ℕ), BBDR.Published.Result F BBDR.Published.standard j (ψ j) η) ∧ DepthAtAllWeights F η
+NumberFieldReview.both (F : Type) [Field F] [NumberField F] (K : ℕ → Type) [(n : ℕ) → AddCommGroup (K n)]
+  [(n : ℕ) → Module ℚ (K n)] (ρ : (j : ℕ) → K (j + 2) →ₗ[ℚ] ↥(BBDR.Published.target F j))
+  (hb : ∀ (j : ℕ), BBDR.Published.Borel F j (ρ j)) (R : EdgeRealization F K) (a : ℕ → ℝ)
+  (H : (j : ℕ) → PeriodCriterion.Place F (j + 2) → R.C →ₗ[ℚ] ℝ)
+  (hw : ∀ (i : ℕ), ∃ ε, 0 < ε ∧ EdgeRealization.Window F K R a H i ε)
+  (ψ : (j : ℕ) → BBDR.Published.NativeQuot F BBDR.Published.standard j →+ K (j + 2))
+  (hg : ∀ (j : ℕ), BBDR.Published.Diagram F BBDR.Published.standard j (ρ j) (ψ j)) (η : ℝ) :
+  0 < η → (∀ (j : ℕ), BBDR.Published.Result F BBDR.Published.standard j (ψ j) η) ∧ DepthAtAllWeights F η
+NumberFieldReview.depth (F : Type) [Field F] [NumberField F] (K : ℕ → Type) [(n : ℕ) → AddCommGroup (K n)]
+  [(n : ℕ) → Module ℚ (K n)] (ρ : (j : ℕ) → K (j + 2) →ₗ[ℚ] ↥(BBDR.Published.target F j))
+  (hb : ∀ (j : ℕ), BBDR.Published.Borel F j (ρ j)) (R : EdgeRealization F K) (a : ℕ → ℝ)
+  (H : (j : ℕ) → PeriodCriterion.Place F (j + 2) → R.C →ₗ[ℚ] ℝ)
+  (hw : ∀ (i : ℕ), ∃ ε, 0 < ε ∧ EdgeRealization.Window F K R a H i ε) (η : ℝ) (hη : 0 < η) : DepthAtAllWeights F η
+NumberFieldReview.from_existence (F : Type) [Field F] [NumberField F] (K : ℕ → Type) [(n : ℕ) → AddCommGroup (K n)]
+  [(n : ℕ) → Module ℚ (K n)] (ρ : (j : ℕ) → K (j + 2) →ₗ[ℚ] ↥(BBDR.Published.target F j))
+  (hb : ∀ (j : ℕ), BBDR.Published.Borel F j (ρ j)) (R : EdgeRealization F K) (a : ℕ → ℝ)
+  (H : (j : ℕ) → PeriodCriterion.Place F (j + 2) → R.C →ₗ[ℚ] ℝ)
+  (hw : ∀ (i : ℕ), ∃ ε, 0 < ε ∧ EdgeRealization.Window F K R a H i ε)
+  (hc : ∀ (j : ℕ), BBDR.Published.ComparisonExists F BBDR.Published.standard j (ρ j)) :
+  ∃ ψ,
+    (∀ (j : ℕ),
+        Function.Injective ⇑(ψ j) ∧ (ψ j).range.FG ∧ BBDR.Published.Diagram F BBDR.Published.standard j (ρ j) (ψ j)) ∧
+      ∀ (η : ℝ), 0 < η → (∀ (j : ℕ), BBDR.Published.Result F BBDR.Published.standard j (ψ j) η) ∧ DepthAtAllWeights F η
+BBDR.Published.integral_zagier_all_weights (F : Type) [Field F] [NumberField F] (P : BBDR.Published.Family)
+  (K : ℕ → Type) [(n : ℕ) → AddCommGroup (K n)] (ρ : (j : ℕ) → K (j + 2) →+ ↥(BBDR.Published.target F j))
+  (ψ : (j : ℕ) → BBDR.Published.NativeQuot F P j →+ TensorProduct ℤ ℚ (K (j + 2)))
+  (hb : ∀ (j : ℕ), BBDR.Published.IntegralBorel F j (ρ j))
+  (hg : ∀ (j : ℕ), BBDR.Published.Diagram F P j (BBDR.Published.rationalRegulator F j (ρ j)) (ψ j)) (j : ℕ) (η : ℝ) :
+  0 < η → BBDR.Published.Result F P j (ψ j) η
+BBDR.Published.integral_conjecture_all_weights (F : Type) [Field F] [NumberField F] (P : BBDR.Published.Family)
+  (K : ℕ → Type) [(n : ℕ) → AddCommGroup (K n)] (ρ : (j : ℕ) → K (j + 2) →+ ↥(BBDR.Published.target F j))
+  (hb : ∀ (j : ℕ), BBDR.Published.IntegralBorel F j (ρ j))
+  (hg : ∀ (j : ℕ), BBDR.Published.ComparisonExists F P j (BBDR.Published.rationalRegulator F j (ρ j))) (j : ℕ) :
+  BBDR.Published.Conjecture F P j (BBDR.Published.rationalRegulator F j (ρ j))
+BBDR.Published.conjecture_via_borel (F : Type) [Field F] [NumberField F] (P : BBDR.Published.Family) (K : ℕ → Type)
+  [(n : ℕ) → AddCommGroup (K n)] (β ρ : (j : ℕ) → K (j + 2) →+ ↥(BBDR.Published.target F j))
+  (hb : ∀ (j : ℕ), BBDR.Published.IntegralBorel F j (β j)) (hr : ∀ (j : ℕ) (x : K (j + 2)), (β j) x = 2 • (ρ j) x)
+  (hg : ∀ (j : ℕ), BBDR.Published.ComparisonExists F P j (BBDR.Published.rationalRegulator F j (ρ j))) (j : ℕ) :
+  BBDR.Published.Conjecture F P j (BBDR.Published.rationalRegulator F j (ρ j))
+BBDR.Published.diagram_iff (F : Type) [Field F] (P : BBDR.Published.Family) (i : ℕ) {E : Type} [AddCommGroup E]
+  [Module ℚ E] (r : E →ₗ[ℚ] ↥(BBDR.Published.target F i)) (g : BBDR.Published.NativeQuot F P i →+ E) :
+  BBDR.Published.Diagram F P i r g ↔
+    BBDR.RegulatorFormula F i (BBDR.Published.selected F i r) (BBDR.Published.transport F P i g)
+BBDR.Published.diagram_injective (F : Type) [Field F] (P : BBDR.Published.Family) (i : ℕ) {E : Type} [AddCommGroup E]
+  [Module ℚ E] (r : E →ₗ[ℚ] ↥(BBDR.Published.target F i)) (g : BBDR.Published.NativeQuot F P i →+ E)
+  (h : BBDR.Published.Diagram F P i r g) : Function.Injective ⇑g
+BBDR.Published.borel_to_beilinson (F : Type) [Field F] [NumberField F] (i : ℕ) {A : Type} [AddCommGroup A]
+  (b r : A →+ ↥(BBDR.Published.target F i)) (hb : BBDR.Published.IntegralBorel F i b) (hr : ∀ (x : A), b x = 2 • r x) :
+  BBDR.Published.Borel F i (BBDR.Published.rationalRegulator F i r)
+BBDR.Published.determinant_double (F : Type) [Field F] [NumberField F] (i : ℕ)
+  (v : PeriodCriterion.Place F (i + 2) → ZagierIntegral.Reg F i) :
+  ((ZagierIntegral.basis F i).det fun j => 2 • v j) = 2 ^ BBDR.Published.count F i * (ZagierIntegral.basis F i).det v
+GoncharovCut.Presentation.Spec.goncharov_edge_places (F : Type) [Field F] [NumberField F] (E : ℕ → Type)
+  [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] (R : EdgeRealization F E)
+  (h : EdgeRealization.BorelRank F E) (a : ℕ → ℝ)
+  (D : (i : ℕ) → PlaceRealization F i (EdgeRealization.comparison F E R h i))
+  (hp : ∀ (i : ℕ), PlaceWindowFormula F i (EdgeRealization.comparison F E R h i) (D i) a) (η : ℝ) (hη : 0 < η) :
+  DepthAtAllWeights F η
+GoncharovCut.Presentation.Spec.EdgeRealization.shrinking_window (F : Type) [Field F] [NumberField F] (E : ℕ → Type)
+  [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] (R : EdgeRealization F E)
+  (h : EdgeRealization.BorelRank F E) (a : ℕ → ℝ) (H : (j : ℕ) → PeriodCriterion.Place F (j + 2) → R.C →ₗ[ℚ] ℝ)
+  (hw : ∀ (i : ℕ), ∃ ε, 0 < ε ∧ EdgeRealization.Window F E R a H i ε) (η : ℝ) (hη : 0 < η) : DepthAtAllWeights F η
+GoncharovCut.Presentation.Spec.EdgeRealization.primitive_dimension (F : Type) [Field F] [NumberField F] (E : ℕ → Type)
+  [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] (R : EdgeRealization F E)
+  (h : EdgeRealization.BorelRank F E) (j : ℕ) :
+  Module.Finite ℚ ↥(LinearMap.ker (primitiveCut F j)) ∧
+    Module.finrank ℚ ↥(LinearMap.ker (primitiveCut F j)) = Fintype.card (PeriodCriterion.Place F (j + 2))
+GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.pullback_word (F : Type) [Field F] [NumberField F]
+  (E : ℕ → Type) [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] (R : EdgeRealization F E)
+  (D : EdgeRealization.CorrelatorRealization F E R) (j : ℕ) (σ : PeriodCriterion.Place F (j + 2)) (x : F) :
+  (EdgeRealization.CorrelatorRealization.functionals F E R D j σ) (R.ρ.symm ((formal F).poly (j + 2) x, 0)) =
+    (D.period (j + 2)) (-D.hodgeCor (classicalWord j ((↑σ).embedding x)))
+GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.from_midpoint (F : Type) [Field F] [NumberField F]
+  (E : ℕ → Type) [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] (R : EdgeRealization F E)
+  (D : EdgeRealization.CorrelatorRealization F E R) (a : ℕ → ℝ) (r : (j : ℕ) → E (j + 2) →ₗ[ℚ] ZagierIntegral.Reg F j)
+  (hp : EdgeRealization.BorelProportional F E R a (EdgeRealization.CorrelatorRealization.functionals F E R D) r)
+  (hb : ∀ (j : ℕ), BBDR.BorelLaw F j (r j)) (h : EdgeRealization.CorrelatorRealization.AtMidpoint F E R D a) (η : ℝ)
+  (hη : 0 < η) : DepthAtAllWeights F η ∧ ∀ (i : ℕ), EdgeRealization.LocalFormula F E R i η
+GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.from_disc (F : Type) [Field F] [NumberField F]
+  (E : ℕ → Type) [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] (R : EdgeRealization F E)
+  (D : EdgeRealization.CorrelatorRealization F E R) (a : ℕ → ℝ) (r : (j : ℕ) → E (j + 2) →ₗ[ℚ] ZagierIntegral.Reg F j)
+  (hp : EdgeRealization.BorelProportional F E R a (EdgeRealization.CorrelatorRealization.functionals F E R D) r)
+  (hb : ∀ (j : ℕ), BBDR.BorelLaw F j (r j)) (h : EdgeRealization.CorrelatorRealization.OnDisc F E R D a) :
+  (∀ (η : ℝ), 0 < η → DepthAtAllWeights F η) ∧
+    ∀ (i : ℕ), ∃! ψ, BBDR.RegulatorFormula F i (r i) ψ ∧ ∀ (η : ℝ), 0 < η → BBDR.LocalizedRank F i ψ η
+GoncharovPeriod.KRS.levin_circle_explicit {n : ℕ} (hn : 2 ≤ n) (θ : ℝ) :
+  GoncharovPeriod.KRS.levin n (Complex.exp (↑θ * Complex.I)) =
+    2 ^ (3 - 2 * ↑n) * ↑((2 * n - 3).choose (n - 1)) *
+      if Even n then Complex.I * ↑(∑' (j : ℕ), Real.sin (↑(j + 1) * θ) / ↑(j + 1) ^ n)
+      else ↑(∑' (j : ℕ), Real.cos (↑(j + 1) * θ) / ↑(j + 1) ^ n)
+PairedPrescription.manuscript_budget {ι C : Type} [DecidableEq ι] {A B D : Finset ι} {R : ℕ} [Fintype ι]
+  (g : PairedCount.Groups A B D R) (p : PairCondition.Frame ι C) (N : ℕ) :
+  (∀ (T : Finset ι),
+      T.card ≤ 2 * N → PairedPrescription.slotBudget (p.labels A) (p.labels B) (p.labels D) (p.labels T) (2 * R)) ↔
+    PairedPrescription.length N ≤ R
+PairedPrescription.equation.{u_1} {M : Type u_1} [CommRing M] {R : ℕ} (x : PairedPrescription.Factors R → M)
+  (a b c : M) :
+  a * ∏ i ∈ DirectLabels.block R 0, PairedPrescription.pairTuple x i +
+          b * ∏ i ∈ DirectLabels.block R 1, PairedPrescription.pairTuple x i +
+        -c * ∏ i ∈ DirectLabels.block R 2, PairedPrescription.pairTuple x i =
+      0 ↔
+    a * ∏ i ∈ DirectLabels.block (2 * R) 0, x i + b * ∏ i ∈ DirectLabels.block (2 * R) 1, x i =
+      c * ∏ i ∈ DirectLabels.block (2 * R) 2, x i
+PairedSupport.joint_volume_cell.{u_1, u_2} {F : Type} [Field F] [NumberField F] {C : Type u_1} {ι : Type u_2}
+  (P : GlobalSieve.Family (WeightFive.FourierCount.Axis F) C) (p : PairCondition.Frame ι C)
+  (hu :
+    ∀ (j : C),
+      ∀ x ∈ P.Z j,
+        ∀ (v : NumberField.InfinitePlace F), (NumberField.mixedEmbedding.normAtPlace v) ((TileApprox.chart F) x) ≠ 0)
+  [Fintype ι] [Fintype C] {S : ℕ → C → Finset (NumberField.RingOfIntegers F)}
+  {w : ℕ → C → NumberField.RingOfIntegers F → ℝ} (G : ArcLaws.System F P S w) (A : Set (ι → FreePairs.Vec F))
+  (hA : MeasureTheory.volume (frontier A) = 0) :
+  Filter.Tendsto
+    (fun t =>
+      ∑ z ∈ p.support (S t) with (fun i => PairWeak.scale (TileScales.height t ^ 2) (z i)) ∈ A,
+        ∏ i, p.marginal (S t) (w t) i (z i))
+    Filter.atTop (nhds ((MeasureTheory.Measure.pi fun i => PairWeak.μ P p i).real A))
+PairedSupport.normalized.{u_1, u_2} (F : Type) [Field F] [NumberField F] {C : Type u_1} {ι : Type u_2}
+  (p : PairCondition.Frame ι C) [Fintype C] [Fintype ι] :
+  ∃ A Q,
+    (A.Z = fun x => PairedSupport.halfBox F) ∧
+      (∀ (j : C),
+          ∀ x ∈ A.Z j,
+            ∀ (v : NumberField.InfinitePlace F),
+              (NumberField.mixedEmbedding.normAtPlace v) ((TileApprox.chart F) x) ≠ 0) ∧
+        Q.μ = PairWeak.μ A p ∧ (Q.Z = fun x => DirectBox.box F) ∧ ∀ (i : ι), ∀ z ∈ interior (Q.Z i), 0 < Q.ρ i z
+DirectLabels.Groups.equation_twenty_three {C : Type} [Fintype C] {F : Type} [Field F] [NumberField F]
+  (P : GlobalSieve.Family (WeightFive.FourierCount.Axis F) C) {U : ℕ → C → Finset (NumberField.RingOfIntegers F)}
+  {u : ℕ → C → NumberField.RingOfIntegers F → ℝ} (hu : DirectLabels.Groups.ElementaryUniform P U u)
+  (J : Finset (MainData.Coeff F)) (r : ℕ) {b : ℝ} (hb : 0 ≤ b) :
+  ∀ᶠ (t : ℕ) in Filter.atTop,
+    ∀ d ∈ J,
+      ∀ (G : DirectLabels.Groups C r) (T : Finset C),
+        PairedPrescription.slotBudget G.a G.b G.c T r →
+          ∀ (v : DirectLabels.Groups.Row (U t)) (f : (C → NumberField.mixedEmbedding.mixedSpace F) → ℝ),
+            DirectLabels.Groups.unitTest P f →
+              have p := DirectLabels.Groups.restrictTo (U t) T;
+              have x := DirectLabels.Groups.scaled (U t) (TileScales.height t) v;
+              0 < PairTransfer.mass p (DirectLabels.Groups.prob (U t) (u t)) (p v) ∧
+                Filter.Tendsto (G.physicalAverage P d T (f ∘ PairedCount.mixed) x) (nhdsWithin 0 (Set.Ioi 0))
+                    (nhds (G.physicalDensity P d T (f ∘ PairedCount.mixed) x)) ∧
+                  |PairTransfer.mass p (G.signed (U t) (u t) (TileScales.height t) d (f ∘ PairedCount.mixed)) (p v) /
+                          PairTransfer.mass p (DirectLabels.Groups.prob (U t) (u t)) (p v) -
+                        PairedDensity.kappa d * G.physicalDensity P d T (f ∘ PairedCount.mixed) x| ≤
+                    Real.exp (-b * ↑t)
+DirectLabels.Groups.simultaneous_laws {C : Type} [Fintype C] {F : Type} [Field F] [NumberField F]
+  (P : GlobalSieve.Family (WeightFive.FourierCount.Axis F) C)
+  (hP :
+    ∀ (i : C),
+      ∀ y ∈ P.Z i,
+        ∀ (v : NumberField.InfinitePlace F), (NumberField.mixedEmbedding.normAtPlace v) ((TileApprox.chart F) y) ≠ 0)
+  [Nonempty C] :
+  ∃ U u,
+    ArcLaws.System F P U u ∧
+      (∀ (i : C),
+          Filter.Tendsto (fun t => PairWeak.law (U t i) (u t i) (PairWeak.scale (TileScales.height t))) Filter.atTop
+            (nhds ⟨P.μ i, ⋯⟩)) ∧
+        DirectLabels.Groups.ElementaryUniform P U u ∧ PairedDensity.Uniform P U u
+PairedDensity.kappa_pos {F : Type} [Field F] [NumberField F] (d : MainData.Coeff F) : 0 < PairedDensity.kappa d
+PairedDensity.kappa_formula {F : Type} [Field F] [NumberField F] (d : MainData.Coeff F) :
+  PairedDensity.kappa d =
+    2⁻¹ ^ NumberField.InfinitePlace.nrComplexPlaces F * √|↑(NumberField.discr F)| *
+      ∏' (i : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)),
+        (1 +
+          if d.a * d.b * d.c ∈ i.asIdeal then (↑(Ideal.absNorm i.asIdeal) - 1)⁻¹
+          else -((↑(Ideal.absNorm i.asIdeal) - 1) ^ 2)⁻¹)
+PairedDensity.reference_limit.{u_1} {F : Type} [Field F] [NumberField F] {C : Type u_1} {ι : Type}
+  (P : GlobalSieve.Family (WeightFive.FourierCount.Axis F) C) (p : PairCondition.Frame ι C) [DecidableEq ι] [Fintype ι]
+  {A B D T : Finset ι} {R : ℕ}
+  (h :
+    ∀ (i : C),
+      ∀ y ∈ P.Z i,
+        ∀ (ν : NumberField.InfinitePlace F), (NumberField.mixedEmbedding.normAtPlace ν) ((TileApprox.chart F) y) ≠ 0)
+  {H M : ℝ} (hH : 0 < H) (v : ι → NumberField.RingOfIntegers F) (hv : ∀ i ∈ T, v i ≠ 0)
+  (hb : PairedCount.block P p (JointPaired.scale H v)) (ψ : (ι → FreePairs.Vec F) → ℝ) (hM : 0 ≤ M)
+  (hψ : PairedCount.FullTest P p ψ M) (d : MainData.Coeff F) (g : PairedCount.Groups A B D R) (small : T.card < R) :
+  Filter.Tendsto (PairedDensity.average P p d A B D T (JointPaired.scale H v) ψ) (nhdsWithin 0 (Set.Ioi 0))
+    (nhds (PairedCount.reference P p H d g small v ψ))
+PairedVolume.image (F : Type) [Field F] [NumberField F] (s : Set (HeadGeometry.E F)) :
+  MeasureTheory.volume.real (⇑(HeadGeometry.coordinates F) '' s) =
+    ZLattice.covolume (NumberField.mixedEmbedding.integerLattice F) MeasureTheory.volume * MeasureTheory.volume.real s
+PairedDensity.physical_limit.{u_1} {F : Type} [Field F] [NumberField F] {C : Type u_1} {ι : Type}
+  (P : GlobalSieve.Family (WeightFive.FourierCount.Axis F) C) (p : PairCondition.Frame ι C) [DecidableEq ι] [Fintype ι]
+  {A B D T : Finset ι} {R : ℕ} (d : MainData.Coeff F) (g : PairedCount.Groups A B D R) (small : T.card < R) (H : ℝ)
+  (v : ι → NumberField.RingOfIntegers F) (ψ : (ι → FreePairs.Vec F) → ℝ)
+  (ht :
+    Filter.Tendsto (PairedDensity.average P p d A B D T (JointPaired.scale H v) ψ) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds (PairedCount.reference P p H d g small v ψ))) :
+  Filter.Tendsto (PairedDensity.smallBall P p d A B D T (JointPaired.scale H v) ψ) (nhdsWithin 0 (Set.Ioi 0))
+      (nhds (PairedDensity.density P p d A B D T (JointPaired.scale H v) ψ)) ∧
+    PairedCount.reference P p H d g small v ψ =
+      PairedDensity.kappa d * PairedDensity.density P p d A B D T (JointPaired.scale H v) ψ
+PairedDensity.compare_at.{u_1} {F : Type} [Field F] [NumberField F] {C : Type u_1}
+  (P : GlobalSieve.Family (WeightFive.FourierCount.Axis F) C) {N R n : ℕ}
+  {S : C → Finset (NumberField.RingOfIntegers F)} {w : C → NumberField.RingOfIntegers F → ℝ}
+  (h :
+    ∀ (i : C),
+      ∀ y ∈ P.Z i,
+        ∀ (ν : NumberField.InfinitePlace F), (NumberField.mixedEmbedding.normAtPlace ν) ((TileApprox.chart F) y) ≠ 0)
+  (ht : ∀ (i : C), ∑ x ∈ S i, w i x = 1)
+  (hs :
+    ∀ (i : C),
+      ∀ x ∈ S i, x ≠ 0 ∧ AmbientTile.scaled (NumberField.RingOfIntegers.basis F) (TileScales.height n) x ∈ P.Z i)
+  (d : MainData.Coeff F) {r q : ℝ} {hR : 10 * N / 3 + 1 ≤ R} (hm : PairedCount.Marginals P S w d N R n r q hR) :
+  PairedDensity.Comparison P S w d N R n (Real.exp (q * ↑n)) (Real.exp (-r * ↑n))
+PairedDensity.equation_twenty.{u_1} {F : Type} [Field F] [NumberField F] {C : Type u_1}
+  (P : GlobalSieve.Family (WeightFive.FourierCount.Axis F) C) {S : ℕ → C → Finset (NumberField.RingOfIntegers F)}
+  {w : ℕ → C → NumberField.RingOfIntegers F → ℝ} (hu : PairedDensity.Uniform P S w) (J : Finset (MainData.Coeff F))
+  (N : ℕ) (M ε : ℝ) (hM : 0 ≤ M) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ d ∈ J,
+      ∀ {I : Type} [inst : DecidableEq I] [inst_1 : Fintype I] (f : PairCondition.Frame I C) {A B D : Finset I},
+        PairedCount.Groups A B D (10 * N / 3 + 1) →
+          ∀ (T : Finset I),
+            T.card ≤ 2 * N →
+              ∀ (v : I → NumberField.RingOfIntegers F),
+                (∀ i ∈ T, v i ∈ f.values (S n) i) →
+                  ∀ (u k : (I → FreePairs.Vec F) → ℝ),
+                    PairedCount.FullTest P f u M →
+                      PairedCount.FullTest P f k M →
+                        |(PairedCount.kernel f (S n) (w n) (TileScales.height n) (10 * N / 3 + 1) d A B D T v fun x =>
+                                u x * k x) -
+                              PairedDensity.kappa d *
+                                PairedDensity.density P f d A B D T (JointPaired.scale (TileScales.height n) v) fun x =>
+                                  u x * k x| ≤
+                          ε
+PairedDensity.paired_count {F : Type} [Field F] [NumberField F] (N R : ℕ) (hR : 10 * N / 3 + 1 ≤ R)
+  (P : GlobalSieve.Family (WeightFive.FourierCount.Axis F) (PairedPrescription.Factors R))
+  (h :
+    ∀ (i : PairedPrescription.Factors R),
+      ∀ y ∈ P.Z i,
+        ∀ (ν : NumberField.InfinitePlace F), (NumberField.mixedEmbedding.normAtPlace ν) ((TileApprox.chart F) y) ≠ 0) :
+  ∃ S w,
+    ArcLaws.System F P S w ∧
+      DirectLabels.Groups.ElementaryUniform P S w ∧
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            PairedSupport.Valid P (PairedPrescription.frame R) (S n) (w n) (TileScales.height n) (Real.exp (↑n ^ 2))
+              (2 * GlobalSieve.atomCap F (PairedPrescription.Factors R) n)) ∧
+          Filter.Tendsto
+              (fun n => PairedSupport.jointLaw (PairedPrescription.frame R) (S n) (w n) (TileScales.height n))
+              Filter.atTop
+              (nhds (MeasureTheory.ProbabilityMeasure.pi fun i => PairWeak.limitLaw P (PairedPrescription.frame R) i)) ∧
+            ∀ (J : Finset (MainData.Coeff F)) (M ε : ℝ),
+              0 ≤ M →
+                0 < ε →
+                  ∀ᶠ (n : ℕ) in Filter.atTop,
+                    ∀ d ∈ J,
+                      PairedDensity.AtScale P (PairedPrescription.frame R) (S n) (w n) d (DirectLabels.block R 0)
+                        (DirectLabels.block R 1) (DirectLabels.block R 2) N R n M ε
+PairedDensity.normalized_count (F : Type) [Field F] [NumberField F] (N : ℕ) :
+  let R := 10 * N / 3 + 1;
+  ∃ P Q S w,
+    (P.Z = fun x => PairedSupport.halfBox F) ∧
+      (Q.Z = fun x => DirectBox.box F) ∧
+        Q.μ = PairWeak.μ P (PairedPrescription.frame R) ∧
+          (∀ (i : PairedPrescription.Pairs R), ∀ z ∈ interior (Q.Z i), 0 < Q.ρ i z) ∧
+            ArcLaws.System F P S w ∧
+              DirectLabels.Groups.ElementaryUniform P S w ∧
+                (∀ᶠ (n : ℕ) in Filter.atTop,
+                    PairedSupport.Valid P (PairedPrescription.frame R) (S n) (w n) (TileScales.height n)
+                      (Real.exp (↑n ^ 2)) (2 * GlobalSieve.atomCap F (PairedPrescription.Factors R) n)) ∧
+                  Filter.Tendsto
+                      (fun n => PairedSupport.jointLaw (PairedPrescription.frame R) (S n) (w n) (TileScales.height n))
+                      Filter.atTop
+                      (nhds
+                        (MeasureTheory.ProbabilityMeasure.pi fun i =>
+                          PairWeak.limitLaw P (PairedPrescription.frame R) i)) ∧
+                    (∀ (U : Set (PairedPrescription.Pairs R → FreePairs.Vec F)),
+                        MeasureTheory.volume (frontier U) = 0 →
+                          Filter.Tendsto
+                            (fun n =>
+                              ∑ z ∈ (PairedPrescription.frame R).support (S n) with
+                                (fun i => PairWeak.scale (TileScales.height n ^ 2) (z i)) ∈ U,
+                                ∏ i, (PairedPrescription.frame R).marginal (S n) (w n) i (z i))
+                            Filter.atTop (nhds ((MeasureTheory.Measure.pi Q.μ).real U))) ∧
+                      ∀ (J : Finset (MainData.Coeff F)) (M ε : ℝ),
+                        0 ≤ M →
+                          0 < ε →
+                            ∀ᶠ (n : ℕ) in Filter.atTop,
+                              ∀ d ∈ J,
+                                PairedDensity.AtScale P (PairedPrescription.frame R) (S n) (w n) d
+                                  (DirectLabels.block R 0) (DirectLabels.block R 1) (DirectLabels.block R 2) N R n M ε
+def BBDR.Published.IntegralBorel : (F : Type) →
+  [inst : Field F] →
+    (i : ℕ) → {A : Type} → [inst_1 : AddCommGroup A] → (A →+ ↥(BBDR.Published.target F i)) → [NumberField F] → Prop :=
+fun F [Field F] i {A} [AddCommGroup A] r [NumberField F] =>
+  Module.rank ℚ (TensorProduct ℤ ℚ A) = ↑(BBDR.Published.count F i) ∧
+    ∃ (x : DiscreteTopology ↥(BBDR.Published.integralImage F i r)),
+      IsZLattice ℝ (BBDR.Published.integralImage F i r) ∧
+        ∃ q,
+          q ≠ 0 ∧
+            NumberField.dedekindZeta F ↑(i + 2) * ↑√|↑(NumberField.discr F)| =
+              ↑(↑q * Real.pi ^ ((i + 2) * (Module.finrank ℚ F - BBDR.Published.count F i)) *
+                  ZLattice.covolume (BBDR.Published.integralImage F i r) MeasureTheory.volume)
+def BBDR.Published.integralImage : (F : Type) →
+  [inst : Field F] →
+    (i : ℕ) →
+      {A : Type} →
+        [inst_1 : AddCommGroup A] → (A →+ ↥(BBDR.Published.target F i)) → Submodule ℤ (ZagierIntegral.Reg F i) :=
+fun F [Field F] i {A} [AddCommGroup A] r =>
+  LinearMap.range ((↑(BBDR.Published.coordinates F i)).toAddMonoidHom.comp r).toIntLinearMap
+def BBDR.Published.target : (F : Type) → [inst : Field F] → ℕ → Submodule ℝ (BBDR.Published.AllComplex F) :=
+fun F [Field F] i =>
+  {
+    carrier :=
+      {v |
+        (∀ (σ : F →+* ℂ), BBDR.Published.OnLine (i + 2) (v σ)) ∧
+          ∀ (σ : F →+* ℂ), v (NumberField.ComplexEmbedding.conjugate σ) = (starRingEnd ℂ) (v σ)},
+    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }
+def BBDR.Published.vector : (F : Type) →
+  [inst : Field F] →
+    (i : ℕ) → BBDR.Published.Continuation (i + 2) → ZagierIntegral.FormalZ F →+ BBDR.Published.AllComplex F :=
+fun F [Field F] i p => (Finsupp.linearCombination ℤ fun a σ => p.P (σ ↑a)).toAddMonoidHom
+def BBDR.Published.table : (F : Type) → [inst : Field F] → BBDR.Published.Family → ℕ → BBDR.Published.Boundary F :=
+fun F [Field F] P x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : ℕ) → Nat.below x → BBDR.Published.Boundary F) x with
+      | 0 => fun x =>
+        { D := ↥(⋀[ℤ]^2 (Additive Fˣ)), addD := (⋀[ℤ]^2 (Additive Fˣ)).addCommGroup,
+          d := (Finsupp.linearCombination ℤ fun a => ZagierIntegral.bot F ↑a).toAddMonoidHom }
+      | j.succ => fun x =>
+        let Y := ZagierLocalization.common x.1.d (BBDR.Published.vector F j (P j));
+        { D := TensorProduct ℤ (ZagierIntegral.FormalZ F ⧸ Y) (Additive Fˣ), addD := TensorProduct.addCommGroup,
+          d :=
+            (Finsupp.linearCombination ℤ fun a =>
+                (Y.mkQ fun₀ | a => 1) ⊗ₜ[ℤ] ZagierIntegral.logZ F ↑a).toAddMonoidHom })
+      f
+@[reducible] def BBDR.Published.NativeQuot : (F : Type) → [Field F] → BBDR.Published.Family → ℕ → Type :=
+fun F [Field F] P j => BBDR.Published.NativeCycle F P j ⧸ (BBDR.Published.nativePeriod F P j).ker
+def BBDR.Published.Diagram : (F : Type) →
+  [inst : Field F] →
+    (P : BBDR.Published.Family) →
+      (i : ℕ) →
+        {E : Type} →
+          [inst_1 : AddCommGroup E] →
+            [inst_2 : Module ℚ E] →
+              (E →ₗ[ℚ] ↥(BBDR.Published.target F i)) → (BBDR.Published.NativeQuot F P i →+ E) → Prop :=
+fun F [Field F] P i {E} [AddCommGroup E] [Module ℚ E] r g =>
+  ∀ (z : BBDR.Published.NativeCycle F P i),
+    ↑(r (g ((BBDR.Published.nativeMk F P i) z))) = (i + 1).factorial • (BBDR.Published.vector F i (P i)) ↑z
+def BBDR.Published.Result : (F : Type) →
+  [inst : Field F] →
+    (P : BBDR.Published.Family) →
+      (i : ℕ) →
+        {E : Type} →
+          [inst_1 : AddCommGroup E] →
+            [Module ℚ E] → (BBDR.Published.NativeQuot F P i →+ E) → [NumberField F] → ℝ → Prop :=
+fun F [Field F] P i {E} [AddCommGroup E] [Module ℚ E] g [NumberField F] η =>
+  Module.finrank ℚ (TensorProduct ℤ ℚ ↥g.range) = Module.finrank ℚ E ∧
+    ∃ w,
+      (∀ (j : PeriodCriterion.Place F (i + 2)), ∀ x ∈ (↑(w j)).support, PeriodCriterion.region F η ↑x) ∧
+        (∃ b, ∀ (j : PeriodCriterion.Place F (i + 2)), b j = g ((BBDR.Published.nativeMk F P i) (w j))) ∧
+          ((ZagierIntegral.basis F i).det fun j => BBDR.Published.column F P i ↑(w j)) ≠ 0 ∧
+            ∃ q,
+              q ≠ 0 ∧
+                NumberField.dedekindZeta F ↑(i + 2) =
+                  ↑(↑q * PeriodCriterion.scale F (i + 2) *
+                      (ZagierIntegral.basis F i).det fun j => BBDR.Published.column F P i ↑(w j))
+def BBDR.Published.Conjecture : (F : Type) →
+  [inst : Field F] →
+    BBDR.Published.Family →
+      (i : ℕ) →
+        {E : Type} →
+          [inst_1 : AddCommGroup E] → [inst_2 : Module ℚ E] → (E →ₗ[ℚ] ↥(BBDR.Published.target F i)) → Prop :=
+fun F [Field F] P i {E} [AddCommGroup E] [Module ℚ E] r =>
+  ∃ f,
+    Function.Injective ⇑f ∧
+      f.range.FG ∧ Module.finrank ℚ (TensorProduct ℤ ℚ ↥f.range) = Module.finrank ℚ E ∧ BBDR.Published.Diagram F P i r f
+def BBDR.Published.ComparisonExists : (F : Type) →
+  [inst : Field F] →
+    BBDR.Published.Family →
+      (i : ℕ) →
+        {E : Type} →
+          [inst_1 : AddCommGroup E] → [inst_2 : Module ℚ E] → (E →ₗ[ℚ] ↥(BBDR.Published.target F i)) → Prop :=
+fun F [Field F] P i {E} [AddCommGroup E] [Module ℚ E] r => ∃ f, f.range.FG ∧ BBDR.Published.Diagram F P i r f
+structure GoncharovCut.Cofree.EdgeExact.{u_1, u_2, u_3} {C : Type u_1} {E : Type u_2} {D : Type u_3} [AddCommGroup C]
+  [Module ℚ C] [AddCommGroup E] [Module ℚ E] [AddCommGroup D] [Module ℚ D] (δ : C →ₗ[ℚ] D) (U : Submodule ℚ C)
+  (e : E →ₗ[ℚ] C) : Prop
+number of parameters: 12
+fields:
+  GoncharovCut.Cofree.EdgeExact.injective : Function.Injective ⇑e
+  GoncharovCut.Cofree.EdgeExact.image : LinearMap.range e = U ⊓ LinearMap.ker δ
+constructor:
+  GoncharovCut.Cofree.EdgeExact.mk.{u_1, u_2, u_3} {C : Type u_1} {E : Type u_2} {D : Type u_3} [AddCommGroup C]
+    [Module ℚ C] [AddCommGroup E] [Module ℚ E] [AddCommGroup D] [Module ℚ D] {δ : C →ₗ[ℚ] D} {U : Submodule ℚ C}
+    {e : E →ₗ[ℚ] C} (injective : Function.Injective ⇑e) (image : LinearMap.range e = U ⊓ LinearMap.ker δ) :
+    GoncharovCut.Cofree.EdgeExact δ U e
+structure GoncharovCut.Presentation.Spec.EdgeRealization (F : Type) [Field F] [NumberField F] (E : ℕ → Type)
+  [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] : Type 1
+number of parameters: 6
+fields:
+  GoncharovCut.Presentation.Spec.EdgeRealization.C : Type
+  GoncharovCut.Presentation.Spec.EdgeRealization.addC : AddCommGroup self.C
+  GoncharovCut.Presentation.Spec.EdgeRealization.modC : Module ℚ self.C
+  GoncharovCut.Presentation.Spec.EdgeRealization.δ : self.C →ₗ[ℚ] TensorProduct ℚ self.C self.C
+  GoncharovCut.Presentation.Spec.EdgeRealization.ρ : self.C ≃ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F)
+  GoncharovCut.Presentation.Spec.EdgeRealization.multiplier : ℚ
+  GoncharovCut.Presentation.Spec.EdgeRealization.nonzero : self.multiplier ≠ 0
+  GoncharovCut.Presentation.Spec.EdgeRealization.cut : ∀ (x : self.C),
+      (fullCut F) (self.ρ x).1 = self.multiplier • (TensorProduct.congr self.ρ self.ρ) (self.δ x)
+  GoncharovCut.Presentation.Spec.EdgeRealization.edge : (n : ℕ) → E n →ₗ[ℚ] self.C
+  GoncharovCut.Presentation.Spec.EdgeRealization.exactEdge : ∀ (n : ℕ),
+      2 ≤ n → GoncharovCut.Cofree.EdgeExact self.δ (pulledWeight F self.ρ n) (self.edge n)
+constructor:
+  GoncharovCut.Presentation.Spec.EdgeRealization.mk {F : Type} [Field F] [NumberField F] {E : ℕ → Type}
+    [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] (C : Type) [addC : AddCommGroup C] [modC : Module ℚ C]
+    (δ : C →ₗ[ℚ] TensorProduct ℚ C C) (ρ : C ≃ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F)) (multiplier : ℚ)
+    (nonzero : multiplier ≠ 0) (cut : ∀ (x : C), (fullCut F) (ρ x).1 = multiplier • (TensorProduct.congr ρ ρ) (δ x))
+    (edge : (n : ℕ) → E n →ₗ[ℚ] C)
+    (exactEdge : ∀ (n : ℕ), 2 ≤ n → GoncharovCut.Cofree.EdgeExact δ (pulledWeight F ρ n) (edge n)) : EdgeRealization F E
+structure GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization (F : Type) [Field F] [NumberField F]
+  (E : ℕ → Type) [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] (R : EdgeRealization F E) : Type 1
+number of parameters: 7
+fields:
+  GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.D : Type
+  GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.addD : AddCommGroup self.D
+  GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.modD : Module ℚ self.D
+  GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.fieldCor : List F → R.C
+  GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.hodgeCor : List ℂ → self.D
+  GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.map : (F →+* ℂ) → R.C →ₗ[ℚ] self.D
+  GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.period : ℕ → self.D →ₗ[ℚ] ℝ
+  GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.realize : ∀ (L : List F),
+      3 ≤ L.length → R.ρ (self.fieldCor L) = GoncharovCut.Presentation.Full.fullCor (W F) L
+  GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.natural : ∀ (σ : F →+* ℂ) (L : List F),
+      3 ≤ L.length → (self.map σ) (self.fieldCor L) = self.hodgeCor (List.map (⇑σ) L)
+constructor:
+  GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.mk {F : Type} [Field F] [NumberField F]
+    {E : ℕ → Type} [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] {R : EdgeRealization F E} (D : Type)
+    [addD : AddCommGroup D] [modD : Module ℚ D] (fieldCor : List F → R.C) (hodgeCor : List ℂ → D)
+    (map : (F →+* ℂ) → R.C →ₗ[ℚ] D) (period : ℕ → D →ₗ[ℚ] ℝ)
+    (realize : ∀ (L : List F), 3 ≤ L.length → R.ρ (fieldCor L) = GoncharovCut.Presentation.Full.fullCor (W F) L)
+    (natural : ∀ (σ : F →+* ℂ) (L : List F), 3 ≤ L.length → (map σ) (fieldCor L) = hodgeCor (List.map (⇑σ) L)) :
+    EdgeRealization.CorrelatorRealization F E R
+def GoncharovCut.Presentation.Spec.EdgeRealization.CorrelatorRealization.evaluation : (F : Type) →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      (E : ℕ → Type) →
+        [inst_2 : (n : ℕ) → AddCommGroup (E n)] →
+          [inst_3 : (n : ℕ) → Module ℚ (E n)] →
+            (R : EdgeRealization F E) → EdgeRealization.CorrelatorRealization F E R → (ℕ → ℝ) → ℕ → ℂ → Prop :=
+fun F [Field F] [NumberField F] E [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] R D a j z =>
+  ↑((D.period (j + 2)) (-D.hodgeCor (classicalWord j z))) = GoncharovPeriod.KRS.literal (j + 2) (a (j + 2)) z
+def NumberFieldReview.LocalPeriods : (F : Type) →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      (K : ℕ → Type) →
+        [inst_2 : (n : ℕ) → AddCommGroup (K n)] →
+          [inst_3 : (n : ℕ) → Module ℚ (K n)] →
+            (G : EdgeRealization F K) → EdgeRealization.CorrelatorRealization F K G → (ℕ → ℝ) → Prop :=
+fun F [Field F] [NumberField F] K [(n : ℕ) → AddCommGroup (K n)] [(n : ℕ) → Module ℚ (K n)] G D a =>
+  ∀ (j : ℕ),
+    4 ≤ j + 2 →
+      a (j + 2) ≠ 0 ∧
+        ∃ δ,
+          0 < δ ∧
+            ∀ (z : ℂ), ‖z - 1 / 2‖ < min δ (1 / 4) → EdgeRealization.CorrelatorRealization.evaluation F K G D a j z
+def GoncharovCut.Presentation.Spec.EdgeRealization.Window : (F : Type) →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      (E : ℕ → Type) →
+        [inst_2 : (n : ℕ) → AddCommGroup (E n)] →
+          [inst_3 : (n : ℕ) → Module ℚ (E n)] →
+            (R : EdgeRealization F E) →
+              (ℕ → ℝ) → ((j : ℕ) → PeriodCriterion.Place F (j + 2) → R.C →ₗ[ℚ] ℝ) → ℕ → ℝ → Prop :=
+fun F [Field F] [NumberField F] E [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] R a H i ε =>
+  ∀ (j : ℕ),
+    4 ≤ j + 2 →
+      j ≤ i →
+        a (j + 2) ≠ 0 ∧
+          ∀ (x : Goncharov.Points F ε) (σ : PeriodCriterion.Place F (j + 2)),
+            ↑((H j σ) (R.ρ.symm ((formal F).poly (j + 2) ↑x, 0))) =
+              GoncharovPeriod.KRS.literal (j + 2) (a (j + 2)) ((↑σ).embedding ↑x)
+def GoncharovCut.Presentation.Spec.DepthAtAllWeights : (F : Type) → [inst : Field F] → [NumberField F] → ℝ → Prop :=
+fun F [Field F] [NumberField F] η =>
+  (∀ (i : ℕ), Submodule.span ℚ (Set.range ((formal F).symbols i)) = ⊤) ∧
+    ∀ (n : ℕ),
+      2 ≤ n →
+        ∀ (k : ℕ) (hk : 1 ≤ k),
+          (formal F).D n k =
+              LinearMap.ker (GoncharovCut.Coalgebra.lieCut (GoncharovCut.degree (n - 2)) n k (formal F) ⋯ ⋯ ⋯) ∧
+            ∃ e,
+              ∀ (x : ↥((formal F).D n k))
+                (t : GoncharovCut.Tree (Fin (n - 2 + 1)) (Module.Dual ℚ (GoncharovCut.Presentation.Space (W F))))
+                (ht : t.size = k) (hm : GoncharovCut.Tree.mass (GoncharovCut.degree (n - 2)) t = n),
+                (GoncharovCut.Shuffle.evaluate (GoncharovCut.degree (n - 2)) n k (formal F).K hk)
+                    (e (Submodule.Quotient.mk ⟨↑x, ⋯⟩)) ⟨t, ⋯⟩ =
+                  ((formal F).bracket ((formal F).tests ⋯ (GoncharovCut.degree (n - 2))) t) ↑↑x
+structure MainData.Coeff (F : Type) [Field F] [NumberField F] : Type
+number of parameters: 3
+fields:
+  MainData.Coeff.a : NumberField.RingOfIntegers F
+  MainData.Coeff.b : NumberField.RingOfIntegers F
+  MainData.Coeff.c : NumberField.RingOfIntegers F
+  MainData.Coeff.ne : self.a * self.b * self.c ≠ 0
+  MainData.Coeff.ab : IsCoprime self.a self.b
+  MainData.Coeff.ac : IsCoprime self.a self.c
+  MainData.Coeff.bc : IsCoprime self.b self.c
+  MainData.Coeff.two : ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)),
+      SingularProduct.primeNorm F p = 2 → self.a * self.b * self.c ∈ p.asIdeal
+constructor:
+  MainData.Coeff.mk {F : Type} [Field F] [NumberField F] (a b c : NumberField.RingOfIntegers F) (ne : a * b * c ≠ 0)
+    (ab : IsCoprime a b) (ac : IsCoprime a c) (bc : IsCoprime b c)
+    (two :
+      ∀ (p : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers F)),
+        SingularProduct.primeNorm F p = 2 → a * b * c ∈ p.asIdeal) :
+    MainData.Coeff F
+def PairedCount.mass.{u_1} : {F : Type} →
+  [inst : Field F] →
+    {C : Type u_1} →
+      {ι : Type} →
+        PairCondition.Frame ι C →
+          (C → Finset (NumberField.RingOfIntegers F)) →
+            (C → NumberField.RingOfIntegers F → ℝ) → Finset ι → (ι → NumberField.RingOfIntegers F) → ℝ :=
+fun {F} [Field F] {C} {ι} p S w T v => ∏ i ∈ T, p.marginal S w i (v i)
+def PairedCount.kernel.{u_1} : {F : Type} →
+  [inst : Field F] →
+    {C : Type u_1} →
+      {ι : Type} →
+        PairCondition.Frame ι C →
+          (C → Finset (NumberField.RingOfIntegers F)) →
+            (C → NumberField.RingOfIntegers F → ℝ) →
+              [DecidableEq ι] →
+                [Fintype ι] →
+                  [inst_3 : NumberField F] →
+                    ℝ →
+                      ℕ →
+                        MainData.Coeff F →
+                          Finset ι →
+                            Finset ι →
+                              Finset ι →
+                                Finset ι → (ι → NumberField.RingOfIntegers F) → ((ι → FreePairs.Vec F) → ℝ) → ℝ :=
+fun {F} [Field F] {C} {ι} p S w [DecidableEq ι] [Fintype ι] [NumberField F] H R d A B D T v ψ =>
+  (∑ z ∈ PairedCount.fibre p S T v, PairedCount.solution p S w H R d A B D z * ψ (JointPaired.scale H z)) /
+    PairedCount.mass p S w T v
+def PairedCount.solution.{u_1} : {F : Type} →
+  [inst : Field F] →
+    {C : Type u_1} →
+      {ι : Type} →
+        PairCondition.Frame ι C →
+          (C → Finset (NumberField.RingOfIntegers F)) →
+            (C → NumberField.RingOfIntegers F → ℝ) →
+              [Fintype ι] →
+                [inst_2 : NumberField F] →
+                  ℝ → ℕ → MainData.Coeff F → Finset ι → Finset ι → Finset ι → (ι → NumberField.RingOfIntegers F) → ℝ :=
+fun {F} [Field F] {C} {ι} p S w [Fintype ι] [NumberField F] H R d A B D z =>
+  if PairedCount.equation d A B D z then
+    ((H ^ 2) ^ R) ^ Fintype.card (WeightFive.FourierCount.Axis F) * PairedCount.mass p S w Finset.univ z
+  else 0
+def PairedDensity.MixedTest.{u_1} : {F : Type} →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      {C : Type u_1} →
+        {ι : Type} →
+          GlobalSieve.Family (WeightFive.FourierCount.Axis F) C →
+            PairCondition.Frame ι C → [Fintype ι] → ((ι → NumberField.mixedEmbedding.mixedSpace F) → ℝ) → ℝ → Prop :=
+fun {F} [Field F] [NumberField F] {C} {ι} P p [Fintype ι] u M =>
+  (∀ x ∈ PairedCount.mixedBlock P p, |u x| ≤ M) ∧
+    ∀ x ∈ PairedCount.mixedBlock P p, ∀ y ∈ PairedCount.mixedBlock P p, |u x - u y| ≤ M * dist x y
+def PairedDensity.AtScale.{u_1} : {F : Type} →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      {C : Type u_1} →
+        {ι : Type} →
+          GlobalSieve.Family (WeightFive.FourierCount.Axis F) C →
+            PairCondition.Frame ι C →
+              [DecidableEq ι] →
+                [Fintype ι] →
+                  (C → Finset (NumberField.RingOfIntegers F)) →
+                    (C → NumberField.RingOfIntegers F → ℝ) →
+                      MainData.Coeff F → Finset ι → Finset ι → Finset ι → ℕ → ℕ → ℕ → ℝ → ℝ → Prop :=
+fun {F} [Field F] [NumberField F] {C} {ι} P p [DecidableEq ι] [Fintype ι] U w d A B D N R n M ε =>
+  (∀ z ∈ p.support U,
+      0 ≤ PairedCount.solution p U w (TileScales.height n) R d A B D z ∧
+        (PairedCount.solution p U w (TileScales.height n) R d A B D z ≠ 0 ↔ PairedCount.equation d A B D z)) ∧
+    ∀ (T : Finset ι),
+      T.card ≤ 2 * N →
+        ∀ (v : ι → NumberField.RingOfIntegers F),
+          (∀ i ∈ T, v i ∈ p.values U i) →
+            0 < PairedCount.mass p U w T v ∧
+              ∑ z ∈ PairedCount.fibre p U T v, PairedCount.mass p U w Finset.univ z = PairedCount.mass p U w T v ∧
+                ∀ (f k : (ι → NumberField.mixedEmbedding.mixedSpace F) → ℝ),
+                  PairedDensity.MixedTest P p f M →
+                    PairedDensity.MixedTest P p k M →
+                      have ψ := fun x => f (PairedCount.mixed x) * k (PairedCount.mixed x);
+                      have y := JointPaired.scale (TileScales.height n) v;
+                      Filter.Tendsto (PairedDensity.smallBall P p d A B D T y ψ) (nhdsWithin 0 (Set.Ioi 0))
+                          (nhds (PairedDensity.density P p d A B D T y ψ)) ∧
+                        |PairedCount.kernel p U w (TileScales.height n) R d A B D T v ψ -
+                              PairedDensity.kappa d * PairedDensity.density P p d A B D T y ψ| ≤
+                          ε
+def PairedDensity.freeLaw.{u_1} : {F : Type} →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      {C : Type u_1} →
+        {ι : Type} →
+          GlobalSieve.Family (WeightFive.FourierCount.Axis F) C →
+            PairCondition.Frame ι C →
+              [inst_2 : DecidableEq ι] →
+                (A B D T : Finset ι) →
+                  MeasureTheory.Measure (FreePairs.Output F { x // x ∈ A \ T } { x // x ∈ B \ T } { x // x ∈ D \ T }) :=
+fun {F} [Field F] [NumberField F] {C} {ι} P p [DecidableEq ι] A B D T =>
+  DeltaCount.productLaw P (PairedCount.cut p (A \ T)) (PairedCount.cut p (B \ T)) (PairedCount.cut p (D \ T))
+def PairedDensity.smallBall.{u_1} : {F : Type} →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      {C : Type u_1} →
+        {ι : Type} →
+          GlobalSieve.Family (WeightFive.FourierCount.Axis F) C →
+            PairCondition.Frame ι C →
+              [DecidableEq ι] →
+                MainData.Coeff F →
+                  Finset ι →
+                    Finset ι → Finset ι → Finset ι → (ι → FreePairs.Vec F) → ((ι → FreePairs.Vec F) → ℝ) → ℝ → ℝ :=
+fun {F} [Field F] [NumberField F] {C} {ι} P p [DecidableEq ι] d A B D T z ψ r =>
+  (∫ (x : FreePairs.Output F { x // x ∈ A \ T } { x // x ∈ B \ T } { x // x ∈ D \ T }),
+      if PairedDensity.equation d A B D (PairedCount.glue z x.1 x.2.1 x.2.2) ∈ PairedDensity.window F r then
+        ψ (PairedCount.glue z x.1 x.2.1 x.2.2)
+      else 0 ∂PairedDensity.freeLaw P p A B D T) /
+    MeasureTheory.volume.real (PairedDensity.window F r)
+def PairedDensity.density.{u_1} : {F : Type} →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      {C : Type u_1} →
+        {ι : Type} →
+          GlobalSieve.Family (WeightFive.FourierCount.Axis F) C →
+            PairCondition.Frame ι C →
+              [DecidableEq ι] →
+                MainData.Coeff F →
+                  Finset ι → Finset ι → Finset ι → Finset ι → (ι → FreePairs.Vec F) → ((ι → FreePairs.Vec F) → ℝ) → ℝ :=
+fun {F} [Field F] [NumberField F] {C} {ι} P p [DecidableEq ι] d A B D T z ψ =>
+  limUnder (nhdsWithin 0 (Set.Ioi 0)) (PairedDensity.smallBall P p d A B D T z ψ)
+def PairedDensity.kappa : {F : Type} → [inst : Field F] → [inst_1 : NumberField F] → MainData.Coeff F → ℝ :=
+fun {F} [Field F] [NumberField F] d => ChartVolume.c F * (MainData.series d).re
+def PairedDensity.Uniform.{u_1} : {F : Type} →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      {C : Type u_1} →
+        GlobalSieve.Family (WeightFive.FourierCount.Axis F) C →
+          (ℕ → C → Finset (NumberField.RingOfIntegers F)) → (ℕ → C → NumberField.RingOfIntegers F → ℝ) → Prop :=
+fun {F} [Field F] [NumberField F] {C} P S w =>
+  ∀ (d : MainData.Coeff F) (N R : ℕ),
+    10 * N / 3 + 1 ≤ R →
+      ∀ (r q : ℝ),
+        0 ≤ r →
+          0 ≤ q →
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              PairedDensity.Comparison P (S n) (w n) d N R n (Real.exp (q * ↑n)) (Real.exp (-r * ↑n))
+def PairedDensity.Comparison.{u_1} : {F : Type} →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      {C : Type u_1} →
+        GlobalSieve.Family (WeightFive.FourierCount.Axis F) C →
+          (C → Finset (NumberField.RingOfIntegers F)) →
+            (C → NumberField.RingOfIntegers F → ℝ) → MainData.Coeff F → ℕ → ℕ → ℕ → ℝ → ℝ → Prop :=
+fun {F} [Field F] [NumberField F] {C} P S w d N R n M ε =>
+  ∀ {I : Type} [inst_2 : DecidableEq I] [inst_3 : Fintype I] (f : PairCondition.Frame I C) {A B D : Finset I},
+    PairedCount.Groups A B D R →
+      ∀ (T : Finset I),
+        T.card ≤ 2 * N →
+          ∀ (v : I → NumberField.RingOfIntegers F),
+            (∀ i ∈ T, v i ∈ f.values S i) →
+              0 < PairedCount.mass f S w T v ∧
+                ∑ z ∈ PairedCount.fibre f S T v, PairedCount.mass f S w Finset.univ z = PairedCount.mass f S w T v ∧
+                  ∀ (ψ : (I → FreePairs.Vec F) → ℝ),
+                    PairedCount.FullTest P f ψ M →
+                      Filter.Tendsto
+                          (PairedDensity.smallBall P f d A B D T (JointPaired.scale (TileScales.height n) v) ψ)
+                          (nhdsWithin 0 (Set.Ioi 0))
+                          (nhds (PairedDensity.density P f d A B D T (JointPaired.scale (TileScales.height n) v) ψ)) ∧
+                        |PairedCount.kernel f S w (TileScales.height n) R d A B D T v ψ -
+                              PairedDensity.kappa d *
+                                PairedDensity.density P f d A B D T (JointPaired.scale (TileScales.height n) v) ψ| ≤
+                          ε
+inductive GoncharovCut.Presentation.SourceAffine.Generator.{u_2} : (F : Type u_2) →
+  [Field F] → GoncharovCut.Presentation.Free F → Prop
+number of parameters: 2
+constructors:
+GoncharovCut.Presentation.SourceAffine.Generator.short : ∀ {F : Type u_2} [inst : Field F] (L : List F),
+  L.length ≤ 2 → GoncharovCut.Presentation.SourceAffine.Generator F (GoncharovCut.Presentation.symbol L)
+GoncharovCut.Presentation.SourceAffine.Generator.A1 : ∀ {F : Type u_2} [inst : Field F] (L : List F),
+  3 ≤ L.length →
+    GoncharovCut.Presentation.SourceAffine.Generator F
+      (GoncharovCut.Presentation.symbol (L.rotate 1) - GoncharovCut.Presentation.symbol L)
+GoncharovCut.Presentation.SourceAffine.Generator.A2 : ∀ {F : Type u_2} [inst : Field F] (L : List F),
+  3 ≤ L.length →
+    ∀ (b : F),
+      GoncharovCut.Presentation.SourceAffine.Generator F
+        (GoncharovCut.Presentation.symbol (List.map (fun x => x + b) L) - GoncharovCut.Presentation.symbol L)
+GoncharovCut.Presentation.SourceAffine.Generator.A4 : ∀ {F : Type u_2} [inst : Field F] (L : List F),
+  3 ≤ L.length →
+    ∀ (m : Fˣ),
+      GoncharovCut.Presentation.SourceAffine.Generator F
+        (GoncharovCut.Presentation.symbol (List.map (fun x => ↑m * x) L) - GoncharovCut.Presentation.symbol L)
+GoncharovCut.Presentation.SourceAffine.Generator.A5 : ∀ {F : Type u_2} [inst : Field F] (n : ℕ),
+  2 ≤ n →
+    GoncharovCut.Presentation.SourceAffine.Generator F (GoncharovCut.Presentation.symbol (List.replicate (n + 1) 0))
+GoncharovCut.Presentation.SourceAffine.Generator.A6 : ∀ {F : Type u_2} [inst : Field F] (n : ℕ),
+  2 ≤ n →
+    GoncharovCut.Presentation.SourceAffine.Generator F (GoncharovCut.Presentation.symbol (1 :: List.replicate n 0))
+inductive GoncharovCut.Presentation.SourceAffine.One.Relation.{u_2} : (F : Type u_2) →
+  [Field F] → GoncharovCut.Presentation.SourceAffine.One.Pairs F → Prop
+number of parameters: 2
+constructors:
+GoncharovCut.Presentation.SourceAffine.One.Relation.A1 : ∀ {F : Type u_2} [inst : Field F] (x y : F),
+  GoncharovCut.Presentation.SourceAffine.One.Relation F
+    (GoncharovCut.Presentation.SourceAffine.One.pair x y - GoncharovCut.Presentation.SourceAffine.One.pair y x)
+GoncharovCut.Presentation.SourceAffine.One.Relation.A2 : ∀ {F : Type u_2} [inst : Field F] (x y b : F),
+  GoncharovCut.Presentation.SourceAffine.One.Relation F
+    (GoncharovCut.Presentation.SourceAffine.One.pair (x + b) (y + b) -
+      GoncharovCut.Presentation.SourceAffine.One.pair x y)
+GoncharovCut.Presentation.SourceAffine.One.Relation.A3 : ∀ {F : Type u_2} [inst : Field F] (x y : F),
+  x ≠ 0 →
+    y ≠ 0 →
+      GoncharovCut.Presentation.SourceAffine.One.Relation F
+        (GoncharovCut.Presentation.SourceAffine.One.pair 0 x + GoncharovCut.Presentation.SourceAffine.One.pair 0 y -
+          GoncharovCut.Presentation.SourceAffine.One.pair 0 (x * y))
+GoncharovCut.Presentation.SourceAffine.One.Relation.A5 : ∀ {F : Type u_2} [inst : Field F],
+  GoncharovCut.Presentation.SourceAffine.One.Relation F (GoncharovCut.Presentation.SourceAffine.One.pair 0 0)
+GoncharovCut.Presentation.SourceAffine.One.Relation.A6 : ∀ {F : Type u_2} [inst : Field F],
+  GoncharovCut.Presentation.SourceAffine.One.Relation F (GoncharovCut.Presentation.SourceAffine.One.pair 1 0)
+def GoncharovCut.Presentation.SourceAffine.degree.{u_1} : (F : Type u_1) → [inst : Field F] → ℕ → Submodule ℚ (A F) :=
+fun F [Field F] x =>
+  match x with
+  | 0 => ⊥
+  | n.succ => Submodule.map (difference F) (prim (n + 1) (R n (RatFunc F)))
+def GoncharovCut.Presentation.SourceAffine.weightRelations.{u_1} : (F : Type u_1) →
+  [inst : Field F] → (n : ℕ) → Submodule ℚ ↥((GoncharovCut.Presentation.affine F).weights n) :=
+fun F [Field F] n =>
+  Submodule.comap ((GoncharovCut.Presentation.affine F).weights n).subtype
+    (GoncharovCut.Presentation.SourceAffine.degree F n)
+@[reducible] def GoncharovCut.Presentation.SourceAffine.Part.{u_1} : (F : Type u_1) → [Field F] → ℕ → Type u_1 :=
+fun F [Field F] n =>
+  ↥((GoncharovCut.Presentation.affine F).weights n) ⧸ GoncharovCut.Presentation.SourceAffine.weightRelations F n
+@[reducible] def GoncharovCut.Presentation.SourceAffine.Native.{u_1} : (F : Type u_1) → [Field F] → Type u_1 :=
+fun F [Field F] =>
+  (DirectSum ℕ fun n => GoncharovCut.Presentation.SourceAffine.Part F n) ×
+    GoncharovCut.Presentation.SourceAffine.One.Q F
+def GoncharovCut.Presentation.SourceAffine.word.{u_1} : (F : Type u_1) →
+  [inst : Field F] → List F → GoncharovCut.Presentation.SourceAffine.Native F :=
+fun F [Field F] x =>
+  match x with
+  | [] => 0
+  | [head] => 0
+  | [x, y] => (GoncharovCut.Presentation.SourceAffine.inOne F) (GoncharovCut.Presentation.SourceAffine.One.sym x y)
+  | x :: y :: z :: L =>
+    (GoncharovCut.Presentation.SourceAffine.inWeight F (L.length + 2))
+      (GoncharovCut.Presentation.SourceAffine.tupleClass F (L.length + 2) (x :: y :: z :: L) ⋯)
+def SourceCut.normalized : {F C : Type} →
+  [inst : AddCommGroup C] → [inst_1 : Module ℚ C] → ℚ → (List F → C) → List F → TensorProduct ℚ C C :=
+fun {F C} [AddCommGroup C] [Module ℚ C] s c L =>
+  ∑ j ∈ Finset.range L.length,
+    ∑ a ∈ Finset.Icc 1 (L.length - 2),
+      s •
+        (c (GoncharovCut.Presentation.first L j a) ⊗ₜ[ℚ] c (GoncharovCut.Presentation.second L j a) -
+          c (GoncharovCut.Presentation.second L j a) ⊗ₜ[ℚ] c (GoncharovCut.Presentation.first L j a))
+def SourceSpanning.terms : {F C : Type} →
+  [Field F] → (List F → C) → {n : ℕ} → (Fin (n + 1) → F) → (Fin (n + 1) → F) → Set C :=
+fun {F C} [Field F] c {n} x y =>
+  {v |
+    ∃ i j,
+      (∀ (a : Fin n), y (i a) ≠ y (j a)) ∧
+        (∀ (a b : Fin n), i a = i b ∧ j a = j b ∨ i a = j b ∧ j a = i b → a = b) ∧
+          c (0 :: List.ofFn fun a => (x (i a) - x (j a)) / (y (i a) - y (j a))) = v}
+def SourceSpanning.generated : {F C : Type} → [inst : AddCommGroup C] → [Module ℚ C] → (List F → C) → Prop :=
+fun {F C} [AddCommGroup C] [Module ℚ C] c =>
+  Submodule.span ℚ {v | ∃ n, 1 ≤ n ∧ ∃ y, (∃ i j, y i ≠ y j) ∧ c (List.ofFn y) = v} = ⊤
+def SourceSpanning.decomposition : {F C : Type} →
+  [Field F] → [inst : AddCommGroup C] → [Module ℚ C] → (List F → C) → Prop :=
+fun {F C} [Field F] [AddCommGroup C] [Module ℚ C] c =>
+  ∀ (n : ℕ),
+    1 ≤ n →
+      ∀ (y : Fin (n + 1) → F),
+        (∃ i j, y i ≠ y j) →
+          ∀ (x : Fin (n + 1) → F),
+            Function.Injective x → c (List.ofFn x) - c (List.ofFn y) ∈ Submodule.span ℚ (SourceSpanning.terms c x y)
+def NumberFieldReview.projectedIntegral : (F : Type) →
+  [inst : Field F] → [NumberField F] → List F → F → GoncharovCut.Presentation.Space (W F) :=
+fun F [Field F] [NumberField F] L a => (formal F).cor (L ++ [a]) - (formal F).cor (0 :: L)
+def NumberFieldReview.integralDepth : (F : Type) →
+  [inst : Field F] → [NumberField F] → ℕ → ℕ → Submodule ℚ (GoncharovCut.Presentation.Space (W F)) :=
+fun F [Field F] [NumberField F] n k =>
+  Submodule.span ℚ
+    {x |
+      ∃ L a,
+        L.length = n ∧
+          (List.filter (fun y => decide (y ≠ 0)) L).length ≤ k ∧ NumberFieldReview.projectedIntegral F L ↑a = x}
+def GoncharovPeriod.KRS.literal : ℕ → ℝ → ℂ → ℂ :=
+fun n a z => ↑a * (2 * ↑Real.pi * Complex.I) ^ (n - 1) * GoncharovPeriod.KRS.levin n z
+structure NumberFieldAudit.Arithmetic (F : Type) [Field F] : Type 1
+number of parameters: 2
+fields:
+  NumberFieldAudit.Arithmetic.C : Type
+  NumberFieldAudit.Arithmetic.add : AddCommGroup self.C
+  NumberFieldAudit.Arithmetic.mod : Module ℚ self.C
+  NumberFieldAudit.Arithmetic.c : List F → self.C
+  NumberFieldAudit.Arithmetic.δ : self.C →ₗ[ℚ] TensorProduct ℚ self.C self.C
+  NumberFieldAudit.Arithmetic.s : ℚ
+  NumberFieldAudit.Arithmetic.hs : self.s ≠ 0
+  NumberFieldAudit.Arithmetic.span : Submodule.span ℚ {x | ∃ L, 2 ≤ L.length ∧ L.Nodup ∧ self.c L = x} = ⊤
+  NumberFieldAudit.Arithmetic.onDistinct : ∀ (L : List F),
+      2 ≤ L.length → L.Nodup → self.δ (self.c L) = SourceCut.normalized self.s self.c L
+  NumberFieldAudit.Arithmetic.r : self.C →ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F)
+  NumberFieldAudit.Arithmetic.onWords : ∀ (L : List F),
+      2 ≤ L.length → self.r (self.c L) = GoncharovCut.Presentation.Full.fullCor (W F) L
+  NumberFieldAudit.Arithmetic.injective : Function.Injective ⇑self.r
+constructor:
+  NumberFieldAudit.Arithmetic.mk {F : Type} [Field F] (C : Type) [add : AddCommGroup C] [mod : Module ℚ C]
+    (c : List F → C) (δ : C →ₗ[ℚ] TensorProduct ℚ C C) (s : ℚ) (hs : s ≠ 0)
+    (span : Submodule.span ℚ {x | ∃ L, 2 ≤ L.length ∧ L.Nodup ∧ c L = x} = ⊤)
+    (onDistinct : ∀ (L : List F), 2 ≤ L.length → L.Nodup → δ (c L) = SourceCut.normalized s c L)
+    (r : C →ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F))
+    (onWords : ∀ (L : List F), 2 ≤ L.length → r (c L) = GoncharovCut.Presentation.Full.fullCor (W F) L)
+    (injective : Function.Injective ⇑r) : NumberFieldAudit.Arithmetic F
+def NumberFieldAudit.weight : (F : Type) →
+  {C : Type} → [inst : AddCommGroup C] → [inst_1 : Module ℚ C] → (List F → C) → ℕ → Submodule ℚ C :=
+fun F {C} [AddCommGroup C] [Module ℚ C] c n => Submodule.span ℚ {x | ∃ L, L.length = n + 1 ∧ c L = x}
+def NumberFieldAudit.Arithmetic.H1 : (F : Type) →
+  [inst : Field F] → (B : NumberFieldAudit.Arithmetic F) → ℕ → Submodule ℚ B.C :=
+fun F [Field F] B n => NumberFieldAudit.weight F B.c n ⊓ LinearMap.ker B.δ
+def NumberFieldAudit.Arithmetic.Identification : (F : Type) →
+  [inst : Field F] →
+    NumberFieldAudit.Arithmetic F →
+      (E : ℕ → Type) → [inst : (n : ℕ) → AddCommGroup (E n)] → [(n : ℕ) → Module ℚ (E n)] → Prop :=
+fun F [Field F] B E [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] =>
+  ∀ (n : ℕ), 2 ≤ n → Nonempty (E n ≃ₗ[ℚ] ↥(NumberFieldAudit.Arithmetic.H1 F B n))
+structure NumberFieldAudit.ComplexData (F : Type) [Field F] (B : NumberFieldAudit.Arithmetic F) : Type 1
+number of parameters: 3
+fields:
+  NumberFieldAudit.ComplexData.D : Type
+  NumberFieldAudit.ComplexData.add : AddCommGroup self.D
+  NumberFieldAudit.ComplexData.mod : Module ℚ self.D
+  NumberFieldAudit.ComplexData.c : List ℂ → self.D
+  NumberFieldAudit.ComplexData.applyEmbedding : (F →+* ℂ) → B.C →ₗ[ℚ] self.D
+  NumberFieldAudit.ComplexData.natural : ∀ (σ : F →+* ℂ) (L : List F),
+      3 ≤ L.length → (self.applyEmbedding σ) (B.c L) = self.c (List.map (⇑σ) L)
+  NumberFieldAudit.ComplexData.realPeriod : ℕ → self.D →ₗ[ℚ] ℝ
+  NumberFieldAudit.ComplexData.scalar : ℕ → ℝ
+  NumberFieldAudit.ComplexData.evaluation : ∀ (j : ℕ),
+      4 ≤ j + 2 →
+        self.scalar (j + 2) ≠ 0 ∧
+          ∀ (z : ℂ),
+            z ≠ 0 →
+              ‖z‖ < 1 →
+                ↑((self.realPeriod (j + 2)) (-self.c (classicalWord j z))) =
+                  GoncharovPeriod.KRS.literal (j + 2) (self.scalar (j + 2)) z
+constructor:
+  NumberFieldAudit.ComplexData.mk {F : Type} [Field F] {B : NumberFieldAudit.Arithmetic F} (D : Type)
+    [add : AddCommGroup D] [mod : Module ℚ D] (c : List ℂ → D) (applyEmbedding : (F →+* ℂ) → B.C →ₗ[ℚ] D)
+    (natural : ∀ (σ : F →+* ℂ) (L : List F), 3 ≤ L.length → (applyEmbedding σ) (B.c L) = c (List.map (⇑σ) L))
+    (realPeriod : ℕ → D →ₗ[ℚ] ℝ) (scalar : ℕ → ℝ)
+    (evaluation :
+      ∀ (j : ℕ),
+        4 ≤ j + 2 →
+          scalar (j + 2) ≠ 0 ∧
+            ∀ (z : ℂ),
+              z ≠ 0 →
+                ‖z‖ < 1 →
+                  ↑((realPeriod (j + 2)) (-c (classicalWord j z))) =
+                    GoncharovPeriod.KRS.literal (j + 2) (scalar (j + 2)) z) :
+    NumberFieldAudit.ComplexData F B
+def NumberFieldAudit.Zagier : (F : Type) →
+  [inst : Field F] →
+    [inst_1 : NumberField F] →
+      (A : ℕ → Type) →
+        [inst_2 : (n : ℕ) → AddCommGroup (A n)] → ((j : ℕ) → A (j + 2) →+ ↥(BBDR.Published.target F j)) → Prop :=
+fun F [Field F] [NumberField F] A [(n : ℕ) → AddCommGroup (A n)] r =>
+  ∀ (j : ℕ),
+    ∃! g,
+      BBDR.Published.Diagram F BBDR.Published.standard j (BBDR.Published.rationalRegulator F j (r j)) g ∧
+        g.range.FG ∧
+          Function.Injective ⇑g ∧
+            Module.finrank ℚ (TensorProduct ℤ ℚ ↥g.range) = BBDR.Published.count F j ∧
+              ∀ (η : ℝ), 0 < η → BBDR.Published.Result F BBDR.Published.standard j g η
+def NumberFieldAudit.Generation : (F : Type) → [inst : Field F] → [NumberField F] → Prop :=
+fun F [Field F] [NumberField F] => ∀ (η : ℝ), 0 < η → ∀ (i : ℕ), Submodule.span ℚ (Set.range ((formal F).symbols i)) = ⊤
+def NumberFieldAudit.ClassicalSpan : (F : Type) → [inst : Field F] → [NumberField F] → Prop :=
+fun F [Field F] [NumberField F] =>
+  ∀ (n : ℕ),
+    1 ≤ n →
+      ∀ (x : ↥((formal F).weights n)),
+        ↑x ∈
+            Submodule.span ℚ
+              (Set.range fun a => -NumberFieldReview.projectedIntegral F (1 :: List.replicate (n - 1) 0) ↑a) ↔
+          (formal F).d ↑x = 0
+def NumberFieldAudit.DepthCriterion : (F : Type) → [inst : Field F] → [NumberField F] → Prop :=
+fun F [Field F] [NumberField F] =>
+  ∀ (n : ℕ),
+    1 ≤ n →
+      ∀ (k : ℕ) (x : ↥((formal F).weights n)),
+        ↑x ∈ NumberFieldReview.integralDepth F n k ↔
+          (GoncharovCut.Coalgebra.lieCut (GoncharovCut.degree (n - 2)) n k (formal F) ⋯ ⋯ ⋯) x = 0
+def NumberFieldAudit.Graded : (F : Type) → [inst : Field F] → [NumberField F] → Prop :=
+fun F [Field F] [NumberField F] =>
+  ∀ (n : ℕ),
+    1 ≤ n →
+      ∀ (k : ℕ),
+        ∃! e,
+          ∀ (x : ↥((formal F).D n (k + 1))),
+            (GoncharovCut.Shuffle.evaluate (GoncharovCut.degree (n - 2)) n (k + 1) (formal F).firstLayer ⋯)
+                (e (Submodule.Quotient.mk x)) =
+              (GoncharovCut.Shuffle.evaluate (GoncharovCut.degree (n - 2)) n (k + 1) (formal F).weights ⋯)
+                ((GoncharovCut.Coalgebra.lieCut (GoncharovCut.degree (n - 2)) n k (formal F) ⋯ ⋯ ⋯) ↑x)
+BBDR.Published.Chart.integralBorel_iff {F : Type} [Field F] {i : ℕ} {ι : Type} (c : BBDR.Published.Chart F i ι)
+  [NumberField F] [Fintype ι] {A : Type} [AddCommGroup A] (r : A →+ ↥(BBDR.Published.target F i)) :
+  BBDR.Published.IntegralBorel F i r ↔
+    Module.rank ℚ (TensorProduct ℤ ℚ A) = ↑(Fintype.card ι) ∧
+      ∃ (x : DiscreteTopology ↥(c.image r)),
+        IsZLattice ℝ (c.image r) ∧
+          ∃ q,
+            q ≠ 0 ∧
+              NumberField.dedekindZeta F ↑(i + 2) * ↑√|↑(NumberField.discr F)| =
+                ↑(↑q * Real.pi ^ ((i + 2) * (Module.finrank ℚ F - Fintype.card ι)) *
+                    ZLattice.covolume (c.image r) MeasureTheory.volume)
+BBDR.Published.Chart.abs_det_reordered {F : Type} [Field F] {i : ℕ} {ι : Type} (c : BBDR.Published.Chart F i ι)
+  [NumberField F] [Fintype ι] [DecidableEq ι] (order : ι ≃ PeriodCriterion.Place F (i + 2))
+  (x : PeriodCriterion.Place F (i + 2) → ↥(BBDR.Published.target F i)) :
+  |(Matrix.of fun j k => PeriodCriterion.component (i + 2) (↑(x (order j)) (c.embedding k))).det| =
+    |(ZagierIntegral.basis F i).det fun j => (BBDR.Published.coordinates F i) (x j)|
+BBDR.Published.Chart.image_volume_eq {F : Type} [Field F] {i : ℕ} {ι : Type} (c : BBDR.Published.Chart F i ι)
+  [NumberField F] [Fintype ι] {A : Type} [AddCommGroup A] (r : A →+ ↥(BBDR.Published.target F i)) {κ : Type} [Fintype κ]
+  (d : BBDR.Published.Chart F i κ) [hd : DiscreteTopology ↥(c.image r)] [hL : IsZLattice ℝ (c.image r)] :
+  ZLattice.covolume (c.image r) MeasureTheory.volume = ZLattice.covolume (d.image r) MeasureTheory.volume
+BBDR.Published.diagram_unique (F : Type) [Field F] [NumberField F] (i : ℕ) {A : Type} [AddCommGroup A]
+  (ρ : A →+ ↥(BBDR.Published.target F i)) (hb : BBDR.Published.IntegralBorel F i ρ)
+  {f g : BBDR.Published.NativeQuot F BBDR.Published.standard i →+ TensorProduct ℤ ℚ A}
+  (hf : BBDR.Published.Diagram F BBDR.Published.standard i (BBDR.Published.rationalRegulator F i ρ) f)
+  (hg : BBDR.Published.Diagram F BBDR.Published.standard i (BBDR.Published.rationalRegulator F i ρ) g) : f = g
+BBDR.Published.source_zagier (F : Type) [Field F] [NumberField F] (K : ℕ → Type) [(n : ℕ) → AddCommGroup (K n)]
+  (ρ : (i : ℕ) → K (i + 2) →+ ↥(BBDR.Published.target F i)) (hb : ∀ (i : ℕ), BBDR.Published.IntegralBorel F i (ρ i))
+  (hc :
+    ∀ (i : ℕ), BBDR.Published.ComparisonExists F BBDR.Published.standard i (BBDR.Published.rationalRegulator F i (ρ i)))
+  (i : ℕ) :
+  ∃! g,
+    BBDR.Published.Diagram F BBDR.Published.standard i (BBDR.Published.rationalRegulator F i (ρ i)) g ∧
+      g.range.FG ∧
+        Function.Injective ⇑g ∧
+          Module.finrank ℚ (TensorProduct ℤ ℚ ↥g.range) = BBDR.Published.count F i ∧
+            ∀ (η : ℝ), 0 < η → BBDR.Published.Result F BBDR.Published.standard i g η
+GoncharovCut.Presentation.SourceAffine.relations_eq.{u_2} (F : Type u_2) [Field F] :
+  GoncharovCut.Presentation.SourceAffine.relations F = GoncharovCut.Presentation.Arel F
+GoncharovCut.Presentation.SourceAffine.One.equivalence_sym.{u_2} (F : Type u_2) [Field F] (x y : F) :
+  (GoncharovCut.Presentation.SourceAffine.One.equivalence F) (GoncharovCut.Presentation.SourceAffine.One.sym x y) =
+    GoncharovCut.Presentation.Full.log (y - x)
+GoncharovCut.Presentation.SourceAffine.recursive.{u_1} (F : Type u_1) [Field F] (n : ℕ) :
+  GoncharovCut.Presentation.SourceAffine.degree F (n + 1) =
+    Submodule.map (difference F)
+      (prim (n + 1) (⨆ j, ⨆ (_ : j ≤ n), GoncharovCut.Presentation.SourceAffine.degree (RatFunc F) j))
+GoncharovCut.Presentation.SourceAffine.kernel_weight.{u_1} (F : Type u_1) [Field F] (m : ℕ) :
+  LinearMap.ker (bar F) ⊓ (GoncharovCut.Presentation.affine F).weights m =
+    GoncharovCut.Presentation.SourceAffine.degree F m
+GoncharovCut.Presentation.SourceAffine.weightEquiv_cor.{u_1} (F : Type u_1) [Field F] [Infinite F] (n : ℕ) (L : List F)
+  (hL : L.length = n + 1) :
+  ↑((GoncharovCut.Presentation.SourceAffine.weightEquiv F n)
+        (Submodule.Quotient.mk
+          ⟨(GoncharovCut.Presentation.SourceAffine.affineEquiv F)
+              (GoncharovCut.Presentation.cor (GoncharovCut.Presentation.SourceAffine.relations F) L),
+            ⋯⟩)) =
+    GoncharovCut.Presentation.cor (W F) L
+GoncharovCut.Presentation.SourceAffine.toFull_word.{u_1} (F : Type u_1) [Field F] [Infinite F] (L : List F) :
+  (GoncharovCut.Presentation.SourceAffine.toFull F) (GoncharovCut.Presentation.SourceAffine.word F L) =
+    GoncharovCut.Presentation.Full.fullCor (W F) L
+SourceRatios.reverse.{u_1, u_2} {ι : Type u_1} {F : Type u_2} [Field F] (y x : ι → F) (i j : ι) :
+  (x j - x i) / (y j - y i) = (x i - x j) / (y i - y j)
+SourceRatios.generic.{u_1, u_2} {ι : Type u_1} {F : Type u_2} [Field F] [Finite ι] [Infinite F] (y : ι → F) :
+  ∃ x,
+    Function.Injective x ∧
+      ∀ (i j k l : ι),
+        y i ≠ y j → y k ≠ y l → (x i - x j) / (y i - y j) = (x k - x l) / (y k - y l) → i = k ∧ j = l ∨ i = l ∧ j = k
+SourceSpanning.distinct_span {F C : Type} [Field F] [Infinite F] [AddCommGroup C] [Module ℚ C] (c : List F → C)
+  (hg : SourceSpanning.generated c) (hd : SourceSpanning.decomposition c) :
+  Submodule.span ℚ {v | ∃ L, 2 ≤ L.length ∧ L.Nodup ∧ c L = v} = ⊤
+SourceCut.transport_distinct_half (F : Type) [Field F] {C : Type} [AddCommGroup C] [Module ℚ C] [NumberField F]
+  (c : List F → C) (ρ : C ≃ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F)) (δ : C →ₗ[ℚ] TensorProduct ℚ C C)
+  (hr : ∀ (L : List F), 2 ≤ L.length → ρ (c L) = GoncharovCut.Presentation.Full.fullCor (W F) L)
+  (hspan : Submodule.span ℚ {x | ∃ L, 2 ≤ L.length ∧ L.Nodup ∧ c L = x} = ⊤)
+  (hd : ∀ (L : List F), 2 ≤ L.length → L.Nodup → δ (c L) = SourceCut.normalized (1 / 2) c L) (x : C) :
+  (fullCut F) (ρ x).1 = 2 • (TensorProduct.congr ρ ρ) (δ x)
+SourceCut.transport_distinct_one (F : Type) [Field F] {C : Type} [AddCommGroup C] [Module ℚ C] [NumberField F]
+  (c : List F → C) (ρ : C ≃ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F)) (δ : C →ₗ[ℚ] TensorProduct ℚ C C)
+  (hr : ∀ (L : List F), 2 ≤ L.length → ρ (c L) = GoncharovCut.Presentation.Full.fullCor (W F) L)
+  (hspan : Submodule.span ℚ {x | ∃ L, 2 ≤ L.length ∧ L.Nodup ∧ c L = x} = ⊤)
+  (hd : ∀ (L : List F), 2 ≤ L.length → L.Nodup → δ (c L) = SourceCut.normalized 1 c L) (x : C) :
+  (fullCut F) (ρ x).1 = (TensorProduct.congr ρ ρ) (δ x)
+SourceCut.extend_distinct (F : Type) [Field F] [NumberField F] {C : Type} [AddCommGroup C] [Module ℚ C] (s : ℚ)
+  (hs : s ≠ 0) (c : List F → C) (ρ : C ≃ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F)) (δ : C →ₗ[ℚ] TensorProduct ℚ C C)
+  (hr : ∀ (L : List F), 2 ≤ L.length → ρ (c L) = GoncharovCut.Presentation.Full.fullCor (W F) L)
+  (hspan : Submodule.span ℚ {x | ∃ L, 2 ≤ L.length ∧ L.Nodup ∧ c L = x} = ⊤)
+  (hd : ∀ (L : List F), 2 ≤ L.length → L.Nodup → δ (c L) = SourceCut.normalized s c L) (L : List F)
+  (hL : 2 ≤ L.length) : δ (c L) = SourceCut.normalized s c L
+NumberFieldReview.integralDepth_eq (F : Type) [Field F] [NumberField F] (n k : ℕ) :
+  NumberFieldReview.integralDepth F n k =
+    Submodule.map ((formal F).weights n).subtype (NumberFieldReview.tupleDepth F n k)
+NumberFieldReview.cmrr42_integrals (F : Type) [Field F] [NumberField F] {η : ℝ} (h : DepthAtAllWeights F η) (n : ℕ)
+  (hn : 1 ≤ n) (x : ↥((formal F).weights n)) :
+  ↑x ∈ Submodule.span ℚ (Set.range fun a => -NumberFieldReview.projectedIntegral F (1 :: List.replicate (n - 1) 0) ↑a) ↔
+    (formal F).d ↑x = 0
+NumberFieldReview.cmrr44_integrals (F : Type) [Field F] [NumberField F] {η : ℝ} (h : DepthAtAllWeights F η) (n : ℕ)
+  (hn : 1 ≤ n) (k : ℕ) (x : ↥((formal F).weights n)) :
+  ↑x ∈ NumberFieldReview.integralDepth F n k ↔
+    (GoncharovCut.Coalgebra.lieCut (GoncharovCut.degree (n - 2)) n k (formal F) ⋯ ⋯ ⋯) x = 0
+NumberFieldReview.cmrr44_graded (F : Type) [Field F] [NumberField F] {η : ℝ} (h : DepthAtAllWeights F η) (n : ℕ)
+  (hn : 1 ≤ n) (k : ℕ) :
+  ∃! e,
+    ∀ (x : ↥((formal F).D n (k + 1))),
+      (GoncharovCut.Shuffle.evaluate (GoncharovCut.degree (n - 2)) n (k + 1) (formal F).firstLayer ⋯)
+          (e (Submodule.Quotient.mk x)) =
+        (GoncharovCut.Shuffle.evaluate (GoncharovCut.degree (n - 2)) n (k + 1) (formal F).weights ⋯)
+          ((GoncharovCut.Coalgebra.lieCut (GoncharovCut.degree (n - 2)) n k (formal F) ⋯ ⋯ ⋯) ↑x)
+NumberFieldAudit.map_weight (F : Type) [Field F] [NumberField F] {C : Type} [AddCommGroup C] [Module ℚ C]
+  (c : List F → C) (r : C →ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F))
+  (hr : ∀ (L : List F), 2 ≤ L.length → r (c L) = GoncharovCut.Presentation.Full.fullCor (W F) L) (n : ℕ) (hn : 2 ≤ n) :
+  Submodule.map r (NumberFieldAudit.weight F c n) = ((formal F).weights n).prod ⊥
+NumberFieldAudit.surjective (F : Type) [Field F] [NumberField F] {C : Type} [AddCommGroup C] [Module ℚ C]
+  (c : List F → C) (r : C →ₗ[ℚ] GoncharovCut.Presentation.Full.V (W F))
+  (hr : ∀ (L : List F), 2 ≤ L.length → r (c L) = GoncharovCut.Presentation.Full.fullCor (W F) L) :
+  Function.Surjective ⇑r
+NumberFieldAudit.Arithmetic.grade (F : Type) [Field F] [NumberField F] (B : NumberFieldAudit.Arithmetic F) (n : ℕ)
+  (hn : 2 ≤ n) : pulledWeight F (NumberFieldAudit.Arithmetic.realization F B) n = NumberFieldAudit.weight F B.c n
+NumberFieldAudit.Arithmetic.primitive_iff (F : Type) [Field F] [NumberField F] (B : NumberFieldAudit.Arithmetic F)
+  (n : ℕ) (hn : 2 ≤ n) (x : B.C) :
+  x ∈ NumberFieldAudit.Arithmetic.H1 F B n ↔
+    (B.r x).1 ∈ (formal F).weights n ∧ (B.r x).2 = 0 ∧ (fullCut F) (B.r x).1 = 0
+NumberFieldAudit.Arithmetic.inclusion_exact (F : Type) [Field F] [NumberField F] (B : NumberFieldAudit.Arithmetic F)
+  (E : ℕ → Type) [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)] (n : ℕ) (hn : 2 ≤ n)
+  (h : NumberFieldAudit.Arithmetic.Identification F B E) :
+  GoncharovCut.Cofree.EdgeExact B.δ (pulledWeight F (NumberFieldAudit.Arithmetic.realization F B) n)
+    (NumberFieldAudit.Arithmetic.inclusion F B E h n)
+NumberFieldAudit.window (F : Type) [Field F] [NumberField F] (B : NumberFieldAudit.Arithmetic F)
+  (P : NumberFieldAudit.ComplexData F B) (E : ℕ → Type) [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)]
+  (hk : NumberFieldAudit.Arithmetic.Identification F B E) :
+  NumberFieldReview.LocalPeriods F E (NumberFieldAudit.Arithmetic.model F B E hk) (NumberFieldAudit.pullback F B P E hk)
+    P.scalar
+NumberFieldAudit.depth (F : Type) [Field F] [NumberField F] (B : NumberFieldAudit.Arithmetic F)
+  (P : NumberFieldAudit.ComplexData F B) (E : ℕ → Type) [(n : ℕ) → AddCommGroup (E n)] [(n : ℕ) → Module ℚ (E n)]
+  (hk : NumberFieldAudit.Arithmetic.Identification F B E) (h : EdgeRealization.BorelRank F E) (η : ℝ) (hη : 0 < η) :
+  DepthAtAllWeights F η
+NumberFieldAudit.cmrr (F : Type) [Field F] [NumberField F] {η : ℝ} (h : DepthAtAllWeights F η) :
+  NumberFieldAudit.ClassicalSpan F ∧ NumberFieldAudit.DepthCriterion F ∧ NumberFieldAudit.Graded F
+NumberFieldAudit.goncharov (F : Type) [Field F] [NumberField F] (A : ℕ → Type) [(n : ℕ) → AddCommGroup (A n)]
+  (B : NumberFieldAudit.Arithmetic F) (P : NumberFieldAudit.ComplexData F B)
+  (hk : NumberFieldAudit.Arithmetic.Identification F B fun n => TensorProduct ℤ ℚ (A n))
+  (h : EdgeRealization.BorelRank F fun n => TensorProduct ℤ ℚ (A n)) :
+  NumberFieldAudit.Generation F ∧
+    NumberFieldAudit.ClassicalSpan F ∧ NumberFieldAudit.DepthCriterion F ∧ NumberFieldAudit.Graded F
+NumberFieldAudit.both (F : Type) [Field F] [NumberField F] (A : ℕ → Type) [(n : ℕ) → AddCommGroup (A n)]
+  (r : (j : ℕ) → A (j + 2) →+ ↥(BBDR.Published.target F j)) (B : NumberFieldAudit.Arithmetic F)
+  (P : NumberFieldAudit.ComplexData F B)
+  (hk : NumberFieldAudit.Arithmetic.Identification F B fun n => TensorProduct ℤ ℚ (A n))
+  (hb : ∀ (j : ℕ), BBDR.Published.IntegralBorel F j (r j))
+  (hc :
+    ∀ (j : ℕ),
+      BBDR.Published.ComparisonExists F BBDR.Published.standard j (BBDR.Published.rationalRegulator F j (r j))) :
+  NumberFieldAudit.Zagier F A r ∧
+    NumberFieldAudit.Generation F ∧
+      NumberFieldAudit.ClassicalSpan F ∧ NumberFieldAudit.DepthCriterion F ∧ NumberFieldAudit.Graded F
+def BBDR.Published.skewComparison : (F : Type) →
+  [inst : Field F] →
+    (i : ℕ) →
+      {E : Type} →
+        [inst_1 : AddCommGroup E] →
+          [inst_2 : Module ℚ E] →
+            (E →ₗ[ℚ] ↥(BBDR.Published.target F i)) →
+              {W : Type} → [inst_3 : AddCommGroup W] → (Additive Fˣ →ₗ[ℤ] Additive Fˣ →ₗ[ℤ] W) → Prop :=
+fun F [Field F] i {E} [AddCommGroup E] [Module ℚ E] r {W} [AddCommGroup W] p =>
+  ∃ g,
+    g.range.FG ∧
+      ∀ (x : ↥(BBDR.packet F p i).δ.ker),
+        (BBDR.Published.selected F i r) (g x) = ↑(i + 1).factorial • (BBDR.packet F p i).π ↑x
+BBDR.Published.comparison_primitive_iff (F : Type) [Field F] (i : ℕ) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (r : E →ₗ[ℚ] ↥(BBDR.Published.target F i)) :
+  BBDR.Published.ComparisonExists F BBDR.Published.standard i r ↔
+    ∃ ψ,
+      ψ.range.FG ∧
+        ∀ (z : ↥(ZagierReference.Primitives F (ZagierIntegral.globalValues F) i)),
+          (BBDR.Published.selected F i r) (ψ z) =
+            ↑(i + 1).factorial • (ZagierIntegral.π F (ZagierIntegral.globalValues F) i) ↑z
+BBDR.Published.comparison_of_skew (F : Type) [Field F] (i : ℕ) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (r : E →ₗ[ℚ] ↥(BBDR.Published.target F i)) {W : Type} [AddCommGroup W] (p : Additive Fˣ →ₗ[ℤ] Additive Fˣ →ₗ[ℤ] W)
+  (hs : ∀ (x y : Additive Fˣ), (p x) y + (p y) x = 0) (h : BBDR.Published.skewComparison F i r p) :
+  BBDR.Published.ComparisonExists F BBDR.Published.standard i r
+BBDR.Published.comparison_of_modified (F : Type) [Field F] (i : ℕ) {E : Type} [AddCommGroup E] [Module ℚ E]
+  (r : E →ₗ[ℚ] ↥(BBDR.Published.target F i)) {W : Type} [AddCommGroup W] (p : Additive Fˣ →ₗ[ℤ] Additive Fˣ →ₗ[ℤ] W)
+  (hm : ∀ (x : Fˣ), (p (Additive.ofMul (-x))) (Additive.ofMul x) = 0) (h : BBDR.Published.skewComparison F i r p) :
+  BBDR.Published.ComparisonExists F BBDR.Published.standard i r
+BBDR.Published.zagier_of_skew (F : Type) [Field F] {W : Type} [AddCommGroup W]
+  (p : Additive Fˣ →ₗ[ℤ] Additive Fˣ →ₗ[ℤ] W) [NumberField F] (A : ℕ → Type) [(n : ℕ) → AddCommGroup (A n)]
+  (ρ : (j : ℕ) → A (j + 2) →+ ↥(BBDR.Published.target F j)) (hs : ∀ (x y : Additive Fˣ), (p x) y + (p y) x = 0)
+  (hb : ∀ (j : ℕ), BBDR.Published.IntegralBorel F j (ρ j))
+  (hc : ∀ (j : ℕ), BBDR.Published.skewComparison F j (BBDR.Published.rationalRegulator F j (ρ j)) p) :
+  NumberFieldAudit.Zagier F A ρ
+NumberFieldAudit.aligned (F : Type) [Field F] [NumberField F] (A : ℕ → Type) [(n : ℕ) → AddCommGroup (A n)]
+  (r : (j : ℕ) → A (j + 2) →+ ↥(BBDR.Published.target F j)) (C : Type) [AddCommGroup C] [Module ℚ C] (c : List F → C)
+  (δ : C →ₗ[ℚ] TensorProduct ℚ C C) (s : ℚ) (ρ : C →ₗ[ℚ] GoncharovCut.Presentation.SourceAffine.Native F) (D : Type)
+  [AddCommGroup D] [Module ℚ D] (d : List ℂ → D) (σmap : (F →+* ℂ) → C →ₗ[ℚ] D) (p : ℕ → D →ₗ[ℚ] ℝ) (a : ℕ → ℝ)
+  (hb : ∀ (j : ℕ), BBDR.Published.IntegralBorel F j (r j))
+  (hc :
+    ∀ (j : ℕ), BBDR.Published.ComparisonExists F BBDR.Published.standard j (BBDR.Published.rationalRegulator F j (r j)))
+  (hspan : Submodule.span ℚ {x | ∃ L, 2 ≤ L.length ∧ L.Nodup ∧ c L = x} = ⊤) (hs : s ≠ 0)
+  (hcut : ∀ (L : List F), 2 ≤ L.length → L.Nodup → δ (c L) = SourceCut.normalized s c L)
+  (hword : ∀ (L : List F), 2 ≤ L.length → ρ (c L) = GoncharovCut.Presentation.SourceAffine.word F L)
+  (hinj : Function.Injective ⇑ρ)
+  (hk : ∀ (n : ℕ), 2 ≤ n → Nonempty (TensorProduct ℤ ℚ (A n) ≃ₗ[ℚ] ↥(NumberFieldAudit.weight F c n ⊓ LinearMap.ker δ)))
+  (hσ : ∀ (σ : F →+* ℂ) (L : List F), 3 ≤ L.length → (σmap σ) (c L) = d (List.map (⇑σ) L))
+  (hp :
+    ∀ (j : ℕ),
+      4 ≤ j + 2 →
+        a (j + 2) ≠ 0 ∧
+          ∀ (z : ℂ),
+            z ≠ 0 →
+              ‖z‖ < 1 → ↑((p (j + 2)) (-d (classicalWord j z))) = GoncharovPeriod.KRS.literal (j + 2) (a (j + 2)) z) :
+  NumberFieldAudit.Zagier F A r ∧
+    NumberFieldAudit.Generation F ∧
+      NumberFieldAudit.ClassicalSpan F ∧ NumberFieldAudit.DepthCriterion F ∧ NumberFieldAudit.Graded F
+NumberFieldAudit.from_decomposition (F : Type) [Field F] [NumberField F] (A : ℕ → Type) [(n : ℕ) → AddCommGroup (A n)]
+  (r : (j : ℕ) → A (j + 2) →+ ↥(BBDR.Published.target F j)) (C : Type) [AddCommGroup C] [Module ℚ C] (c : List F → C)
+  (δ : C →ₗ[ℚ] TensorProduct ℚ C C) (s : ℚ) (ρ : C →ₗ[ℚ] GoncharovCut.Presentation.SourceAffine.Native F) (D : Type)
+  [AddCommGroup D] [Module ℚ D] (d : List ℂ → D) (σmap : (F →+* ℂ) → C →ₗ[ℚ] D) (p : ℕ → D →ₗ[ℚ] ℝ) (a : ℕ → ℝ)
+  (hb : ∀ (j : ℕ), BBDR.Published.IntegralBorel F j (r j))
+  (hc :
+    ∀ (j : ℕ), BBDR.Published.ComparisonExists F BBDR.Published.standard j (BBDR.Published.rationalRegulator F j (r j)))
+  (hg : SourceSpanning.generated c) (hd : SourceSpanning.decomposition c) (hs : s ≠ 0)
+  (hcut : ∀ (L : List F), 2 ≤ L.length → L.Nodup → δ (c L) = SourceCut.normalized s c L)
+  (hword : ∀ (L : List F), 2 ≤ L.length → ρ (c L) = GoncharovCut.Presentation.SourceAffine.word F L)
+  (hinj : Function.Injective ⇑ρ)
+  (hk : ∀ (n : ℕ), 2 ≤ n → Nonempty (TensorProduct ℤ ℚ (A n) ≃ₗ[ℚ] ↥(NumberFieldAudit.weight F c n ⊓ LinearMap.ker δ)))
+  (hσ : ∀ (σ : F →+* ℂ) (L : List F), 3 ≤ L.length → (σmap σ) (c L) = d (List.map (⇑σ) L))
+  (hp :
+    ∀ (j : ℕ),
+      4 ≤ j + 2 →
+        a (j + 2) ≠ 0 ∧
+          ∀ (z : ℂ),
+            z ≠ 0 →
+              ‖z‖ < 1 → ↑((p (j + 2)) (-d (classicalWord j z))) = GoncharovPeriod.KRS.literal (j + 2) (a (j + 2)) z) :
+  NumberFieldAudit.Zagier F A r ∧
+    NumberFieldAudit.Generation F ∧
+      NumberFieldAudit.ClassicalSpan F ∧ NumberFieldAudit.DepthCriterion F ∧ NumberFieldAudit.Graded F
+def NumberFieldAudit.fullWeight : (F : Type) →
+  [inst : Field F] → ℕ → Submodule ℚ (GoncharovCut.Presentation.SourceAffine.Native F) :=
+fun F [Field F] n =>
+  if n = 1 then LinearMap.range (GoncharovCut.Presentation.SourceAffine.inOne F)
+  else LinearMap.range (GoncharovCut.Presentation.SourceAffine.inWeight F n)
+def NumberFieldAudit.fullLi : (F : Type) →
+  [inst : Field F] → ℕ → Fˣ → GoncharovCut.Presentation.SourceAffine.Native F :=
+fun F [Field F] n a =>
+  have M := 1 :: List.replicate (n - 1) 0;
+  -(GoncharovCut.Presentation.SourceAffine.word F (M ++ [↑a]) - GoncharovCut.Presentation.SourceAffine.word F (0 :: M))
+def NumberFieldAudit.FullClassicalSpan : (F : Type) → [inst : Field F] → [NumberField F] → Prop :=
+fun F [Field F] [NumberField F] =>
+  ∀ (n : ℕ),
+    1 ≤ n →
+      ∀ (x : ↥(NumberFieldAudit.fullWeight F n)),
+        ↑x ∈ Submodule.span ℚ (Set.range (NumberFieldAudit.fullLi F n)) ↔
+          (formal F).d ((GoncharovCut.Presentation.SourceAffine.toFull F) ↑x).1 = 0
+@[reducible] def NumberFieldAudit.Layers : (F : Type) → [inst : Field F] → [NumberField F] → ℕ → ℕ → Type :=
+fun F [Field F] [NumberField F] k i => (formal F).gr (i + 1) k
+@[reducible] def NumberFieldAudit.Words : (F : Type) → [inst : Field F] → [NumberField F] → ℕ → ℕ → Type :=
+fun F [Field F] [NumberField F] k i =>
+  GoncharovCut.Shuffle.model (GoncharovCut.degree (i + 1 - 2)) (i + 1) (k + 1) (formal F).firstLayer
+def NumberFieldAudit.AssembledGraded : (F : Type) → [inst : Field F] → [NumberField F] → Prop :=
+fun F [Field F] [NumberField F] =>
+  ∀ (k : ℕ),
+    ∃ E,
+      ∀ (i : ℕ),
+        ∃ e,
+          (∀ (z : NumberFieldAudit.Layers F k i),
+              E ((DirectSum.lof ℚ ℕ (NumberFieldAudit.Layers F k) i) z) =
+                (DirectSum.lof ℚ ℕ (NumberFieldAudit.Words F k) i) (e z)) ∧
+            ∀ (x : ↥((formal F).D (i + 1) (k + 1))),
+              (GoncharovCut.Shuffle.evaluate (GoncharovCut.degree (i + 1 - 2)) (i + 1) (k + 1) (formal F).firstLayer ⋯)
+                  (e (Submodule.Quotient.mk x)) =
+                (GoncharovCut.Shuffle.evaluate (GoncharovCut.degree (i + 1 - 2)) (i + 1) (k + 1) (formal F).weights ⋯)
+                  ((GoncharovCut.Coalgebra.lieCut (GoncharovCut.degree (i + 1 - 2)) (i + 1) k (formal F) ⋯ ⋯ ⋯) ↑x)
+NumberFieldAudit.fullLi_one (F : Type) [Field F] [Infinite F] (a : Fˣ) :
+  (GoncharovCut.Presentation.SourceAffine.toFull F) (NumberFieldAudit.fullLi F 1 a) =
+    (0, -GoncharovCut.Presentation.Full.log (1 - ↑a))
+NumberFieldAudit.one_span (F : Type) [Field F] [Infinite F] (x : GoncharovCut.Presentation.Full.G F) :
+  (0, x) ∈
+    Submodule.span ℚ
+      (Set.range fun a => (GoncharovCut.Presentation.SourceAffine.toFull F) (NumberFieldAudit.fullLi F 1 a))
+NumberFieldAudit.one_whole (F : Type) [Field F] [Infinite F] (x : GoncharovCut.Presentation.SourceAffine.Native F)
+  (hx : x ∈ NumberFieldAudit.fullWeight F 1) :
+  x ∈ Submodule.span ℚ (Set.range (NumberFieldAudit.fullLi F 1)) ∧
+    ((GoncharovCut.Presentation.SourceAffine.toFull F) x).1 = 0
+NumberFieldAudit.fullLi_high (F : Type) [Field F] [NumberField F] (n : ℕ) (hn : 2 ≤ n) (a : Fˣ) :
+  (GoncharovCut.Presentation.SourceAffine.toFull F) (NumberFieldAudit.fullLi F n a) =
+    (-NumberFieldReview.projectedIntegral F (1 :: List.replicate (n - 1) 0) ↑a, 0)
+NumberFieldAudit.span_iff_image {X Y : Type} [AddCommGroup X] [Module ℚ X] [AddCommGroup Y] [Module ℚ Y] {ι : Type}
+  (f : X →ₗ[ℚ] Y) (hf : Function.Injective ⇑f) (g : ι → X) (x : X) :
+  x ∈ Submodule.span ℚ (Set.range g) ↔ f x ∈ Submodule.span ℚ (Set.range fun a => f (g a))
+NumberFieldAudit.higher_span_iff (F : Type) [Field F] [NumberField F] (n : ℕ) (hn : 2 ≤ n)
+  (y : GoncharovCut.Presentation.SourceAffine.Part F n) :
+  (GoncharovCut.Presentation.SourceAffine.inWeight F n) y ∈ Submodule.span ℚ (Set.range (NumberFieldAudit.fullLi F n)) ↔
+    ↑((GoncharovCut.Presentation.SourceAffine.weightEquiv F n) y) ∈
+      Submodule.span ℚ (Set.range fun a => -NumberFieldReview.projectedIntegral F (1 :: List.replicate (n - 1) 0) ↑a)
+NumberFieldAudit.full_classical (F : Type) [Field F] [NumberField F] (h : NumberFieldAudit.ClassicalSpan F) :
+  NumberFieldAudit.FullClassicalSpan F
+NumberFieldAudit.assemble_graded (F : Type) [Field F] [NumberField F] (h : NumberFieldAudit.Graded F) :
+  NumberFieldAudit.AssembledGraded F
+NumberFieldAudit.full_results (F : Type) [Field F] [NumberField F] (A : ℕ → Type) [(n : ℕ) → AddCommGroup (A n)]
+  (r : (j : ℕ) → A (j + 2) →+ ↥(BBDR.Published.target F j)) (C : Type) [AddCommGroup C] [Module ℚ C] (c : List F → C)
+  (δ : C →ₗ[ℚ] TensorProduct ℚ C C) (s : ℚ) (ρ : C →ₗ[ℚ] GoncharovCut.Presentation.SourceAffine.Native F) (D : Type)
+  [AddCommGroup D] [Module ℚ D] (d : List ℂ → D) (σmap : (F →+* ℂ) → C →ₗ[ℚ] D) (p : ℕ → D →ₗ[ℚ] ℝ) (a : ℕ → ℝ)
+  (hb : ∀ (j : ℕ), BBDR.Published.IntegralBorel F j (r j))
+  (hc :
+    ∀ (j : ℕ), BBDR.Published.ComparisonExists F BBDR.Published.standard j (BBDR.Published.rationalRegulator F j (r j)))
+  (hg : SourceSpanning.generated c) (hd : SourceSpanning.decomposition c) (hs : s ≠ 0)
+  (hcut : ∀ (L : List F), 2 ≤ L.length → L.Nodup → δ (c L) = SourceCut.normalized s c L)
+  (hword : ∀ (L : List F), 2 ≤ L.length → ρ (c L) = GoncharovCut.Presentation.SourceAffine.word F L)
+  (hinj : Function.Injective ⇑ρ)
+  (hk : ∀ (n : ℕ), 2 ≤ n → Nonempty (TensorProduct ℤ ℚ (A n) ≃ₗ[ℚ] ↥(NumberFieldAudit.weight F c n ⊓ LinearMap.ker δ)))
+  (hσ : ∀ (σ : F →+* ℂ) (L : List F), 3 ≤ L.length → (σmap σ) (c L) = d (List.map (⇑σ) L))
+  (hp :
+    ∀ (j : ℕ),
+      4 ≤ j + 2 →
+        a (j + 2) ≠ 0 ∧
+          ∀ (z : ℂ),
+            z ≠ 0 →
+              ‖z‖ < 1 → ↑((p (j + 2)) (-d (classicalWord j z))) = GoncharovPeriod.KRS.literal (j + 2) (a (j + 2)) z) :
+  NumberFieldAudit.Zagier F A r ∧
+    NumberFieldAudit.Generation F ∧
+      NumberFieldAudit.FullClassicalSpan F ∧
+        NumberFieldAudit.DepthCriterion F ∧ NumberFieldAudit.Graded F ∧ NumberFieldAudit.AssembledGraded F

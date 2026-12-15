@@ -1,0 +1,11 @@
+Zagier passed | 4,649 project constants | 4 required and 6 excluded names
+Goncharov passed | 6,905 project constants | 3 required and 6 excluded names
+Joint passed | 7,528 project constants | 6 required and 5 excluded names
+Paired passed | 2,953 project constants | 5 required and 4 excluded names
+Regulator passed | 4,662 project constants | 5 required and 6 excluded names
+Depth passed | 7,042 project constants | 9 required and 7 excluded names
+Aligned passed | 7,759 project constants | 15 required and 7 excluded names
+Decomposition passed | 7,771 project constants | 18 required and 4 excluded names
+Skew passed | 4,699 project constants | 9 required and 6 excluded names
+Full passed | 7,802 project constants | 28 required and 5 excluded names
+This tests named dependencies of compiled terms. It cannot identify definitions with external mathematics.
