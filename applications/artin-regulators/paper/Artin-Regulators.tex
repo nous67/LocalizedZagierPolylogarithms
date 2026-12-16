@@ -1,0 +1,1611 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,top=1.01in,bottom=.95in,left=1.04in,right=1.04in,headheight=17pt,headsep=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{183753}
+\definecolor{teal}{HTML}{006560}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Artin L-values from one Galois orbit}]{hyperref}
+\makeatletter
+\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{teal}\bfseries ARTIN L-VALUES\hfil\mdseries\color{navy}AI-assisted research draft\quad / \quad 16 December 2026}\vspace{4pt}\color{teal}\hrule height .4pt}}
+\def\@oddfoot{\footnotesize\sffamily\color{navy}One Galois orbit of polylogarithm symbols\hfil\thepage}
+\let\@evenhead\@oddhead \let\@evenfoot\@oddfoot
+\makeatother
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\Li}{\operatorname{Li}}\newcommand{\Lu}{\operatorname{Li}^{\mathfrak u}}
+\newcommand{\g}{\mathfrak g}\newcommand{\D}{\mathcal D}
+\newcommand{\hd}[1]{\par\smallskip\noindent\textbf{\color{navy}#1.}\enspace}
+\newcommand{\ol}{\overline}\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}\newcommand{\e}{\mathrm e}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\setlength{\parskip}{2pt plus 0.6pt minus 0.5pt}
+\setlength{\parindent}{1.05em}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+
+\newcommand{\OO}{\mathcal O_F}
+\newcommand{\A}{\mathcal A}\newcommand{\GG}{\mathcal G}\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\reg}{\operatorname{reg}}\newcommand{\Gal}{\operatorname{Gal}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\frq}{\mathfrak q}\newcommand{\frd}{\mathfrak d}
+\newcommand{\frp}{\mathfrak p}\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}[2]{K_{2#1-1}(#2)_{\Q}}
+\newcommand{\SX}{S_X}
+\newcommand{\VX}{V_X}
+\newcommand{\II}{\mathcal I_X}
+\newcommand{\hgt}{H_{\rm abs}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Xset}{\mathcal X}
+\newcommand{\pv}{\boldsymbol p}
+\newcommand{\qv}{\boldsymbol q}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Perm}{\operatorname{Perm}}
+\newcommand{\Abar}{\overline{\Q}}
+\newcommand{\simq}{\mathrel{\sim_{\Q}}}
+\newcommand{\sima}{\mathrel{\sim_{\Abar}}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\vct}{\boldsymbol}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} Artin $L$-values from one Galois orbit\par}
+\vspace{6pt}
+{\sffamily\small Localized polylogarithms, symmetric groups and a quintic calculation}
+\end{center}
+\begin{abstract}
+We give a determinant construction for the strengthened polylogarithm
+question of Zagier and Gangl. For an $S_d$-extension of $\Q$, one rational
+sum with the same arguments and coefficients gives all positive-rank
+irreducible determinants simultaneously in weights two, three and four.
+The key step is to generate the rational pre-Bloch group by squares.
+We also compute the obstruction to moving integral dilogarithm symbols
+into an arbitrary archimedean open set. With multiple polylogarithms
+and the comparison of Kupers, Rudenko and Sierra, we obtain localized
+determinants in every weight. A common localized classical sum in an
+arbitrary finite range remains conditional on a separate manuscript.
+\end{abstract}
+
+\section{The question and a concrete answer}\label{sec:start}
+Zagier and Gangl \cite[\S5]{ZG} ask for Artin $L$-values at integers
+$n\ge2$ as determinants of polylogarithms up to algebraic factors and
+powers of $\pi$. The arithmetic difficulty is that a formula for a product
+of $L$-values need not give formulas for its individual factors. We use
+permutation characters to separate factors when possible. The further
+question is how few different polylogarithm sums one needs.
+
+Let $E/\Q$ be finite Galois with group $G$. Fix $\iota:E\hookrightarrow\C$
+and $c\in G$ with $\iota c=\bar\iota$. For a representation $W$ with
+character $\chi$, write $f_\chi$ for the positive Artin conductor, and set
+\[
+ s_n=(-1)^{n-1},\quad b=\dim W,\qquad
+ a=\dim W^{c=s_n}=\frac{b+s_n\chi(c)}2,\qquad
+ T_n(\chi)=\frac{\sqrt{f_\chi}\,L(n,\chi)}{\pi^{n(b-a)}} .
+\]
+We take full finite Euler products with arithmetic Frobenius.
+Write $u\simq v$ or $u\sima v$ when the quotient is a nonzero rational
+or algebraic number, respectively. Empty determinants are one.
+
+For a function $p:G\to\C$ choose a basis $w_1,\dots,w_a$ of $W^{c=s_n}$
+and extend its dual basis $\ell_1,\dots,\ell_a$ by zero on the other
+eigenspace. Form the matrix
+\begin{equation}\label{eq:block}
+ M_n(W,p)_{ij}=\sum_{g\in G}\ell_j(g^{-1}w_i)\,p(g).
+\end{equation}
+This is the transpose in these coordinates of a projected group algebra
+operator. Its determinant is basis independent. For rational $W$ take
+rational bases. Thus if $p(g)$ is the regulator of a symbol sum translated
+by $g$, each entry is itself the regulator of a rational sum.
+
+\begin{theorem}[Symmetric groups]\label{thm:start}
+Suppose $G=S_d$. There exists one finite rational sum
+$\xi=\sum_x q_x[x]$ on $E\setminus\{0,1\}$ satisfying the cycle
+conditions of \S\ref{sec:cycles} in weights $2,3,4$ such that,
+simultaneously for all three weights and every irreducible $W$ of $S_d$,
+\begin{equation}\label{eq:first}
+ p(g)=\sum_x q_x P_n(\iota g x),\qquad
+ T_n(\chi)\simq\det M_n(W,p)\ne0 .
+\end{equation}
+Here $P_n$ is the single-valued classical polylogarithm in real coordinates.
+One may arrange equality $T_n(\chi)=\det M_n(W,p)$ for all $a>0$
+simultaneously. For weight two alone, one can also require every $x$ to
+satisfy $|\sigma x-1/2|<\eta$ for every embedding $\sigma$ and any given
+$\eta>0$.
+\end{theorem}
+
+For $a=0$ the assertion is $T_n(\chi)\in\Q^\times$. The exact normalization
+for $a>0$ is existential, since it uses unknown rational factors in
+choosing the sum. It does not evaluate the index of any specified cycle
+basis. Section~\ref{sec:quintic} illustrates this distinction.
+
+\hd{Scope}
+Section~\ref{sec:reg} proves the regulator identity for all weights and
+all integral combinations of permutation characters which are actual
+characters. This part is standard Artin formalism, closely related to
+\cite[Theorem 3.14]{Nickel}. Section~\ref{sec:cycles} proves the
+single-orbit assertion and identifies the exact extra hypothesis for a
+common classical sum across weights. Sections~\ref{sec:moving}
+through~\ref{sec:realletters} give separate ways to move symbols. The general
+case of individual complex characters and classical polylogarithms in
+every weight remains outside the results here.
+
+\hd{Two localization statements}
+For any number field $F$ we obtain the following conclusions.
+\begin{itemize}
+\item A finite integral sum with $\sum_x m_x\,x\wedge(1-x)=0$
+can be moved into any nonempty open subset of $F\otimes_\Q\R$
+by integral five-term relations. Theorem~\ref{thm:integralmove} computes
+the quotient for all sums, including those of nonzero boundary.
+\item In every weight $n\ge2$ a prescribed class of the Goncharov
+Lie coalgebra can be expressed by multiple polylogarithms with all
+suffix products within $O(X^{-1/(2[F:\Q])})$ of a prescribed field
+element other than $0,1$, simultaneously in every embedding. The
+prime restrictions and precise heights are in
+Theorems~\ref{thm:letters} and~\ref{thm:realletters}.
+\end{itemize}
+The second argument works directly in the formal Lie coalgebra of
+\cite{CMRR}. The comparison in \cite{KRS} transfers it to the
+Goncharov Lie coalgebra and supplies the regulator input for the Artin
+conclusion in Theorem~\ref{thm:artinletters} and a localized Dedekind
+zeta determinant in Corollary~\ref{cor:allfields}.
+\section{Separating individual Artin factors}\label{sec:reg}
+
+For any number field $F$ let
+\[
+ V_n(F)=K_{2n-1}(F)\otimes_\Z\Q,\qquad
+ Y_n(F)=\{y\in\Q^{\operatorname{Emb}(F,\C)}:y_{\bar\sigma}=s_n y_\sigma\}.
+\]
+Use the Beilinson regulator $r_n:V_n(F)\to Y_n(F)\otimes\R$, taking
+the real part in odd weights and the imaginary part in even weights.
+A basis of coordinates selects one embedding per complex pair and,
+in odd weights, all the real ones. Write $m=\dim Y_n(F)$.
+Borel's theorem in these coordinates \cite[Theorem 2.2]{BBDR}
+gives an isomorphism after extending scalars to $\R$, and in rational bases
+\begin{equation}\label{eq:borel}
+ \sqrt{|D_F|}\,\zeta_F(n)\simq
+ \pi^{n([F:\Q]-m)}\det r_n .
+\end{equation}
+Here $D_F$ is the field discriminant. Changing from a lattice basis to
+a rational basis only changes the determinant by a rational factor.
+
+Return to $E/\Q$ and abbreviate $V=V_n(E)$ and $Y=Y_n(E)$.
+Writing $y(g)=y_{\iota g}$, the action on $Y$ is
+$(h\cdot y)(g)=y(gh)$ and $y(cg)=s_n y(g)$. The regulator is equivariant.
+Choose a rational $G$-isomorphism
+\[
+ J:Y\longrightarrow V.
+\]
+Indeed $\Hom_G(Y,V)$ is cut out by rational linear equations. On this
+space the determinant polynomial is nonzero at the real inverse regulator,
+so it is nonzero at some rational point. Put $A=r_n J$ on $Y_\R$.
+For every complex representation $W$ define the actual scalar
+\[
+ D_n(W,J)=\det\bigl(A_*\mid\Hom_G(W,Y_\C)\bigr),\qquad
+ A_*(u)=A_\C\circ u .
+\]
+It is nonzero, depends only on the isomorphism class for fixed $J$, and
+is multiplicative under direct sums.
+
+\begin{lemma}[One orbit]\label{lem:one}
+Define $e\in Y$ by $e(g)=(\delta_{g,1}+s_n\delta_{g,c})/2$ and take
+$p(g)=(Ae)(g)$. Then $D_n(W,J)=\det M_n(W,p)$ for all $W$.
+\end{lemma}
+\begin{proof}
+Evaluation at the identity identifies $\Hom_G(W,Y_\C)$ with the
+space of linear forms $\ell$ on $W$ satisfying $\ell(cw)=s_n\ell(w)$.
+The inverse sends $\ell$ to $u_\ell(w)(g)=\ell(gw)$. Direct substitution
+of the two deltas gives
+\[
+ u_{\ell_j}(w)=\sum_{g\in G}\ell_j(g^{-1}w)\,g\cdot e .
+\]
+Applying $A$ and evaluating at the identity gives the $j$th column
+of \eqref{eq:block} on $w_i$. This includes $c=1$, when either
+$e=\delta_1$ or $Y=0$.
+\end{proof}
+
+\begin{theorem}[Permutation characters and their span]\label{thm:det}
+Write $\Perm(G)$ for the integral span of the characters of $\Q[G/H]$.
+For an actual complex character $\chi$ of $W$ set
+$\Delta(\chi)=T_n(\chi)/D_n(W,J)$.
+\begin{enumerate}
+\item If $\chi\in\Perm(G)$ then $\Delta(\chi)\in\Q^\times$.
+\item If $\chi$ is rational-valued then $\Delta(\chi)^{|G|}\in\Q^\times$.
+In particular $\Delta(\chi)\in\Abar^\times$.
+\item For arbitrary $\chi$, the product of $\Delta$ over the distinct
+Galois conjugates of $\chi$ has $|G|$th power in $\Q^\times$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $\Q[G/H]$ put $F=E^H$. Evaluation on the coset $H$ identifies
+the multiplicity space with $Y_\C^H$. Restricting embeddings identifies
+$Y_n(F)$ with $Y^H$ by pullback, and restriction identifies
+$V_n(F)$ with $V^H$. The latter follows by extending scalars to $\R$,
+using naturality of the regulator and the former identification,
+then descending the isomorphism. In particular $a=m$.
+The restriction of $J$ is a rational isomorphism between these spaces.
+The Artin $L$-function is $\zeta_F$ and the conductor is $|D_F|$
+by induction and the conductor--discriminant formula
+\cite[pp.~14--15]{Cog}. Thus \eqref{eq:borel} gives the first assertion
+on each generator. All factors are multiplicative, using additivity of
+$a,b$ and multiplicativity of conductors. Moving negative summands to
+the other side proves the assertion for an actual character in the span.
+
+For clarity, the following explicit Artin induction identity suffices
+when $\chi$ is rational-valued. For each cyclic subgroup $C$ choose a
+generator $c_C$. Then
+\[
+ |G|\chi=\sum_{C\ \mathrm{cyclic}}\chi(c_C)
+       \sum_{D\le C}|D|\,\mu([C:D])\,\Ind_D^G\one .
+\]
+At $g$ the inner sum counts those $x\in G$ for which $x^{-1}gx$
+generates $C$, by M\"obius inversion. The values on all generators of
+$C$ are equal rational algebraic integers. This proves the second claim.
+The sum over a Galois orbit is rational-valued, proving the third.
+No rational model for an individual complex representation was assumed.
+\end{proof}
+
+\hd{Examples}
+Young's rule \cite[(1)]{Val} expresses the characters induced from trivial
+characters of Young subgroups of $S_d$ by a unitriangular integral
+Kostka matrix in the irreducible basis. Its inverse is integral. Thus
+every irreducible belongs to $\Perm(S_d)$. More generally the
+rational-valued characters of $\mathrm{GL}_2(\mathbb F_q)$,
+$\mathrm{PGL}_2(\mathbb F_q)$ and $\mathrm{PSL}_2(\mathbb F_q)$ belong
+to $\Perm(G)$ by \cite[Theorem 5.1 and Remark 5.2]{Bartel}.
+For general groups the permutation character lattice can have nontrivial
+index, so taking roots does not prove rationality.
+
+\begin{cor}[Simultaneous normalization]\label{cor:exact}
+For $G=S_d$ there is a single rational $J$ for which
+$T_n(\chi)=D_n(W,J)$ for every irreducible $W$ with $a>0$.
+\end{cor}
+\begin{proof}
+Start with any $J$. The Specht modules $W_\lambda$ are absolutely
+irreducible over $\Q$. Equivalently, rational models here follow from
+the integral permutation expressions by cancellation. Indeed any
+inclusion between the negative and positive permutation modules over
+$\C$ descends to some rational inclusion by the nonvanishing of a
+maximal minor in the rational space of intertwining maps.
+Write
+\[
+ Y\simeq\bigoplus_\lambda W_\lambda\otimes_\Q U_\lambda,\qquad
+ U_\lambda=\Hom_G(W_\lambda,Y).
+\]
+For every nonzero $U_\lambda$ choose an automorphism with determinant
+$\Delta(\chi_\lambda)\in\Q^\times$ in a rational basis. Precompose $J$
+with the direct sum of these automorphisms on the multiplicity factors
+and the identities on the $W_\lambda$. Each determinant changes by its
+prescribed factor independently.
+\end{proof}
+
+\subsection{Subfields and complex characters}
+If $K=E^H$ and $\psi$ is any actual character of $H$, apply the construction
+to $\chi=\Ind_H^G\psi$. Artin induction of $L$-functions gives
+$L(n,\chi)=L_K(n,\psi)$. The parameters are
+\[
+ \begin{split}
+ b&=[K:\Q]\psi(1),\qquad
+ f_\chi=|D_K|^{\psi(1)}\Nm_{K/\Q}\mathfrak f_K(\psi),\\
+ a&=r_2(K)\psi(1)+\sum_{v\text{ real}}\dim W_\psi^{c_v=s_n}.
+ \end{split}
+\]
+The conductor formula is the inductivity formula of \cite{Cog}.
+The last equality follows by pairing the nonreal embeddings of $K$
+and using the involution $c_v$ at each real embedding. Frobenius
+reciprocity identifies the determinant with the one on
+$\Hom_H(W_\psi,Y_\C)$. Consequently if $G=S_d$, the very same $p$
+works for \emph{every} subgroup and every character, even if $\psi$
+has nonrational values. The rational proportionality pertains to the
+induced determinant. The symbols live in $E$.
+
+\hd{A further family}
+Here is the precise link to Gross rationality. If the conjecture of
+\cite[Conjecture 3.12]{Nickel} holds for $\chi^\vee$, then
+$T_n(\chi)\sima D_n(W,J)$. Indeed, set $j=1-n$. The determinant paired
+with the leading coefficient $L^*(j,\chi^\vee)$ there is on
+$\Hom_G(W,Y_\C)$ because their convention takes the dual. It uses the
+regulator expressed in the Tate basis, multiplying the raw regulator by
+$(2\pi i)^{1-n}$ up to algebraic factors, including the choice of real
+or imaginary coordinate \cite[(2.9), \S3.3]{BDG}. Consequently
+\[
+ L^*(j,\chi^\vee)\sima\pi^{(1-n)a}D_n(W,J).
+\]
+Omitting finitely many Euler factors at $j<0$ changes only an algebraic
+factor. For the functional equation write
+$\Gamma_\R(t)=\pi^{-t/2}\Gamma(t/2)$. The leading coefficient of this
+factor at any integer $t$ is algebraically proportional to
+$\pi^{-\lfloor t/2\rfloor}$. For a $c$-eigenvalue $(-1)^\delta$ the
+ratio of the leading gamma factor at $j+\delta$ to that at $n+\delta$
+therefore contributes $\pi^{n-1}$ if $(-1)^\delta=s_n$ and $\pi^n$
+otherwise. There are $a$ gamma poles at $j$ and $L(n,\chi)\ne0$.
+The conductor powers and root number are algebraic, the latter by
+Brauer induction and the Gauss sum formula in degree one. Thus
+$L(n,\chi)\sima\pi^{nb-a} L^*(j,\chi^\vee)$, giving the claim.
+
+This applies to linear characters over $\Q$
+\cite[Theorem 3.14(i)]{Nickel} and to characters induced from linear
+characters over imaginary quadratic fields, by Deninger
+\cite[Theorem 3.1]{Den}, as identified in \cite[after Remark 1.5]{BDG},
+and induction compatibility. In particular if $G$ has an abelian
+index-two subgroup fixing an imaginary quadratic field, every irreducible
+is covered. Indeed a character of the subgroup either has two conjugates
+and induces irreducibly, or is invariant and extends by choosing a square
+root of its value on the square of a coset representative. This accounts
+for all irreducibles by restriction and reciprocity. In these cases
+\eqref{eq:block} may use algebraic coefficients.
+\section{Putting polylogarithms in the matrix}\label{sec:cycles}
+
+\subsection{The classical comparison}
+We use the following normalization of the single-valued function
+\cite[\S2]{ZG}, \cite[(4.2)]{BBDR},
+\[
+ P_n(z)=\pr_n\sum_{j=0}^{n-1}
+       \frac{B_j}{j!}\,(2\log|z|)^j\Li_{n-j}(z),\qquad
+ \frac{t}{e^t-1}=\sum_{j\ge0}B_j t^j/j!,
+\]
+where $\pr_n$ takes the real part for odd $n$ and the imaginary part for
+even $n$. Use continuation of the single-valued combination off $0,1$.
+In particular $P_2$ is the Bloch--Wigner dilogarithm. Write
+$S(F)=\Q[F\setminus\{0,1\}]$, $U=F^\times\otimes_\Z\Q$ and
+$\mathbf P_n[x]=(P_n(\sigma x))_\sigma$, extended linearly. Following
+\cite[p.~399]{BBDR}, define recursively
+\[
+ \begin{split}
+ d_2[x]&=(1-x)\wedge x\in\textstyle\bigwedge^2 U,\\
+ d_n[x]&=[x]_{n-1}\otimes x\in B_{n-1}(F)\otimes_\Q U\qquad(n>2),\\
+ Z_n(F)&=\ker d_n,\qquad
+ B_n(F)=S(F)/(Z_n(F)\cap\ker\mathbf P_n).
+ \end{split}
+\]
+The notation $[x]_n$ denotes the class of $[x]$. A cycle in weight $n$
+is an element of $Z_n(F)$. The comparison theorem
+\cite[Theorem 4.7 and Remarks 4.8--4.9]{BBDR} gives natural maps
+\begin{equation}\label{eq:cmp}
+ \Psi_n:Z_n(F)\longrightarrow V_n(F),\qquad
+ r_n\Psi_n=(n-1)!\,\mathbf P_n ,
+\end{equation}
+injective on the quotient by cycles with zero periods. Its general
+statement alone gives no surjectivity.
+
+\begin{lemma}\label{lem:low}
+The map $\Psi_n$ is onto for $n=2,3,4$.
+\end{lemma}
+\begin{proof}
+For $n=2,3$ this is the full-rank assertion recalled in
+\cite[Remark 4.8]{BBDR}. In weight four use the cycles in
+\cite[Theorem 1.2]{GR}. We spell out why their definition suffices.
+The specialization relations of \cite[pp.~4--5]{GR} have zero boundary
+in the preceding quotient and have zero single-valued period at every
+embedding. Inductively the symbol map therefore descends to our
+quotient, starting with the same wedge in weight two. Send $0,\infty$
+to zero and $1$ to zero in even weights and to
+$(2^{1-n}-1)^{-1}[-1]_n$ in odd weights. These choices have zero
+boundary and the required limiting periods by the Dirichlet eta series.
+Thus the weight-four cycles map to cycles with the same periods.
+Their determinant is nonzero by the cited theorem. By \eqref{eq:cmp}
+and Borel's dimension formula their images are a rational basis,
+including the vacuous case of rank zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:start}]
+For each $n=2,3,4$ choose $J_n$ as in Corollary~\ref{cor:exact}
+and $e_n$ as in Lemma~\ref{lem:one}. By Lemma~\ref{lem:low} lift
+$(n-1)!\,J_ne_n$ to some $\xi_n\in Z_n(E)$. By
+Proposition~\ref{prop:simultaneous-four} below, one sum $\xi$
+has the same class as $\xi_n$ in each $B_n(E)$. It therefore has all
+three boundaries zero, and $P_n(\iota g\xi)=(r_n J_ne_n)(g)$
+by \eqref{eq:cmp}.
+Lemma~\ref{lem:one} and Theorem~\ref{thm:det} give the asserted
+determinants. For weight two alone Theorem~\ref{thm:moving} below replaces
+$\xi_2$ by a sum supported in the prescribed open set without changing
+its boundary or any period. The set centered at $1/2$ is $G$-stable.
+\end{proof}
+
+\hd{Arbitrary groups}
+For any $G$ and $n=2,3,4$ the same argument, starting from an arbitrary
+$J_n$ in each weight, gives a common $\xi$ for every case of Theorem~\ref{thm:det} and
+the additional families in \S\ref{sec:reg}, with the proportionalities
+proved there. The representation matrices may be taken over $\Abar$.
+The following distinction is important. The orbit of one rational
+\emph{sum} suffices. Its individual points need not form a single orbit.
+
+\subsection{The separate all-weight input}
+Fix $N\ge2$ and $0<\eta<1/4$. Let $\mathcal X_X$ consist of the $x\in E$
+satisfying, with a constant $C>0$,
+\[
+ \max_\sigma|\sigma x-1/2|<\eta,\qquad
+ x,1-x\in\mathcal O_{E,S_X}^{\times},\qquad
+ H_{\rm abs}(x)\le X^C,\qquad
+ S_X=\{\mathfrak p:\Nm\mathfrak p\le X\}.
+\]
+Here $H_{\rm abs}$ is the multiplicative Weil height. The proposed
+Theorem 10.3 of the companion manuscript \cite{AL} asserts in particular
+that, for some $C=C(E,N)$ and all sufficiently large $X$, the map
+\begin{equation}\label{eq:input}
+ \Q[\mathcal X_X]\cap\bigcap_{n=2}^N Z_n(E)
+ \longrightarrow\bigoplus_{n=2}^N V_n(E),\qquad
+ \xi\longmapsto(\Psi_n\xi)_n
+\end{equation}
+is onto. We treat this as an explicit hypothesis. None of the arguments
+for the individual low weights uses it.
+
+\begin{cor}[Conditional common classical sum]\label{cor:common}
+Assume \eqref{eq:input} is onto. For every $G$, one sum $\xi$ supported
+on $\mathcal X_X$ realizes every determinant in \S\ref{sec:reg}
+for $2\le n\le N$ via $p_n(g)=P_n(\iota g\xi)$, with the stated
+proportionalities. For $G=S_d$ it can be chosen to give equality for
+every positive-rank irreducible block in every such weight.
+\end{cor}
+\begin{proof}
+Choose the maps $J_n$ independently, with the normalization of
+Corollary~\ref{cor:exact} when applicable. Use \eqref{eq:input} once
+with targets $((n-1)!\,J_n e_n)_n$, writing $e_n$ for the vector of
+Lemma~\ref{lem:one}. Apply that lemma in each weight. The support
+conditions persist under every field automorphism.
+\end{proof}
+
+For the range $2\le n\le4$ we also give a direct simultaneous construction
+without the support conditions in \S\ref{sec:squares}. A fixed finite sum
+automatically satisfies the prime and height bounds eventually. Such an
+observation supplies no rate for how far the window may shrink.
+\section{Moving dilogarithm symbols}\label{sec:moving}
+
+Let $F$ be a number field. Choose one embedding in each complex pair
+and write $F_\infty=\R^{r_1}\times\C^{r_2}$, with the sup norm.
+The diagonal copy of $F$ is dense in $F_\infty$.
+
+Write $\mathcal P(F)$ for the abelian group on $[x]$,
+$x\in F\setminus\{0,1\}$, modulo the five-term relations. Thus a map
+$[x]\mapsto f(x)$ into an abelian group factors through $\mathcal P(F)$
+if and only if, for distinct $x,y\in F\setminus\{0,1\}$,
+\begin{equation}\label{eq:movefive}
+ f(x)-f(y)+f(p)-f(pq)+f(q)=0,\qquad
+ p=\frac yx,\quad q=\frac{1-x}{1-y}.
+\end{equation}
+The boundary $(1-x)\wedge x$ and the Bloch--Wigner dilogarithm
+at each embedding satisfy this relation
+\cite[\S 2]{ZG}, \cite[\S 4]{BBDR}. Thus
+$\mathcal P(F)\otimes\Q$ maps onto the quotient $B_2(F)$ by the
+joint kernel of the boundary and the periods.
+
+\begin{lemma}\label{lem:movesym}
+If $f$ satisfies \eqref{eq:movefive} in an abelian group,
+$2f(1/x)=-2f(x)$ and $2f(x)+2f(1-x)$ is independent of $x$.
+With values in a $\Q$-vector space one has
+\begin{equation}\label{eq:movesym}
+ f(1/x)=f(1-x)=-f(x),\qquad
+ f(x^2)=2f(x)+2f(-x)
+\end{equation}
+whenever the arguments are defined.
+\end{lemma}
+\begin{proof}
+Adding the relation for $(1/x,1/y)$ gives
+$h(x)-h(y)+h(y/x)=0$ for $h(x)=f(x)+f(1/x)$.
+Interchanging $x,y$ gives $2h(y/x)=0$, hence $2h=0$.
+For $g=2f$, adding the relations for $(x,y)$ and $(1-x,1-y)$
+now shows $g(x)+g(1-x)$ is constant.
+Over $\Q$ the same holds for $f$, with constant $C$.
+Since $f(-1)=0$ we have $C=f(2)=-f(1/2)=-C/2$, so $C=0$.
+Taking $y=x^2$ in \eqref{eq:movefive} gives the duplication identity.
+\end{proof}
+
+\begin{theorem}\label{thm:moving}
+For every nonempty open set $\Omega\subset F_\infty$, the symbols
+$[x]_2$ with $x\in F\cap\Omega$, $x\ne 0,1$, span $B_2(F)$ over $\Q$.
+This holds already in $\mathcal P(F)\otimes\Q$.
+\end{theorem}
+
+We prove the following stronger integral statement. Put
+\[
+ \mathcal P_\Omega(F)
+ =\mathcal P(F)\big/\langle [x]:x\in F\cap\Omega,\ x\ne0,1\rangle.
+\]
+\begin{prop}\label{prop:moveintegral}
+The exponent of $\mathcal P_\Omega(F)$ divides
+\[
+ e(r_1)=
+ \begin{cases}
+ 1 & r_1=0,\\
+ 2 & r_1=1,2,\\
+ 4 & r_1\ge3 .
+ \end{cases}
+\]
+For each $F$ this bound is attained when $\Omega$ is a sufficiently
+small ball about $1/2$.
+\end{prop}
+
+\begin{proof}
+Let $f(x)$ be the image of $[x]$ in $\mathcal P_\Omega(F)$.
+We first show that $2f$ vanishes near $1$.
+
+\hd{A local multiplicative relation}
+For $0<r<1$ put
+\[
+ U_r=\{u\in F_\infty:\|1-u\|<r\},\qquad
+ U_r^\circ=\{u\in U_r:u_v\ne 1\text{ for every }v\mid\infty\}.
+\]
+The connected components of $U_r^\circ$ are indexed by the signs
+$\alpha$ of $1-u_v$ at the real places, since a punctured complex
+disc is connected. Write $+$ for all positive signs, including the
+empty pattern if $r_1=0$. Multiply patterns componentwise.
+
+Choose $z\in\Omega$ with every coordinate different from $0,1$.
+For $d\in F_\infty$ small with no zero coordinate, set
+\[
+ u_0=1-(1-z)d,\qquad v_0=1-zd.
+\]
+For $u,v$ near this pair, set
+\[
+ x=\frac{1-v}{1-uv},\qquad y=ux.
+\]
+At the center, $x=z/(1-z(1-z)d)$ and $y=u_0x$, so both approach
+$z$ as $d$ tends to zero. Thus we can choose open balls $V$ about
+$u_0$ and $W$ about $v_0$ such that for all $u\in V\cap F$,
+$v\in W\cap F$, the pair $x,y$ is admissible and lies in $\Omega$.
+As $p=u$ and $q=v$ in \eqref{eq:movefive}, this gives
+\begin{equation}\label{eq:moveadd}
+ f(uv)=f(u)+f(v)\qquad(u\in V\cap F,\ v\in W\cap F).
+\end{equation}
+Fix $r$ small enough that every $u_0\in U_r^\circ$ can be treated
+this way by taking $d=(1-u_0)/(1-z)$. Take $V\subset U_r^\circ$.
+
+\hd{Passing from balls to components}
+For some $0<\delta<r$ we claim that on each component $\alpha$
+there are a constant $C_\alpha$ and a map $L_\alpha$ on
+$U_\delta\cap F$ such that
+\begin{align*}
+ L_\alpha(hk)&=L_\alpha(h)+L_\alpha(k)
+   &&(h,k,hk\in U_\delta\cap F),\\
+ f(u)&=L_\alpha(u)+C_\alpha
+   &&(u\in U_\delta^\circ\cap F\text{ in component }\alpha).
+\end{align*}
+Shrink $V,W$ to concentric balls $V',W'$ with closures in $V,W$.
+For all $h\in F$ sufficiently close to $1$ one has $hV'\subset V$
+and $hW'\subset W$. For any $u\in V'\cap F$, $v\in W'\cap F$,
+expanding $f(uvh)$ by \eqref{eq:moveadd} in two ways gives
+\[
+ f(uh)-f(u)=f(vh)-f(v).
+\]
+Fixing $v$ shows that the left side is independent of $u$.
+Denote the common difference by $L_{V'}(h)$. Fix $u\in V'\cap F$.
+For small enough $h-1$ we still have $uh\in V'$, so telescoping the
+differences at $u$ and $uh$ proves the multiplicative relation for
+$L_{V'}$ whenever $h,k,hk$ belong to a sufficiently small neighborhood
+of $1$ in $F$.
+
+Overlapping balls $V'$ give the same map near $1$, since their
+intersection meets $F$. Consequently all these maps in one component
+agree as germs at $1$, by connectedness. Choose one representative
+$L_\alpha$ in each component and a common radius $\delta$ on which
+these finitely many maps satisfy the first identity above.
+On $U_\delta^\circ$ in component $\alpha$, $f-L_\alpha$ is constant
+on the $F$-points of a neighborhood of each archimedean point.
+Indeed, inside a ball $V'$ about that point take a smaller neighborhood
+such that any two of its $F$-points have quotient $h$ close enough to
+$1$ for $L_{V'}(h)=L_\alpha(h)$. The two differences then agree.
+These constants coincide on overlaps by density, hence on the component
+by connectedness. This proves the claim without assuming continuity of $f$.
+
+\hd{The exponent near one}
+Fix $x\in U_\delta^\circ\cap F$ of pattern $\alpha$.
+For any $p\in F$ sufficiently close to $1$, $p\ne1$, put $y=xp$
+and let $\beta$ be the pattern of $p$. Then $y$ is still of pattern
+$\alpha$ and $q,pq$ in \eqref{eq:movefive} are close to $1$, both of
+pattern $\alpha\beta$. Indeed,
+\[
+ 1-q=\frac{x(1-p)}{1-xp},\qquad 1-pq=\frac{1-p}{1-xp},
+\]
+and $x$ is positive at every real place. Substitution yields
+\begin{equation}\label{eq:movegerms}
+ L_\alpha(p)=L_\beta(p)-L_{\alpha\beta}(p)+C_\beta.
+\end{equation}
+Take $p$ of any prescribed pattern so close to $1$ that the same
+argument applies to $p^2$, which has the same pattern.
+Comparing the two identities gives $C_\beta=0$.
+For fixed $\alpha,\beta$ the remaining identity holds in fact as an
+identity of germs at $1$ on $F$. Fix one such $p$ and subtract its
+identity from that for $ph$ with $h\in F$ sufficiently close to $1$.
+The resulting identity holds at $h$ with no restriction on its signs.
+Taking $\alpha=+$ gives $L_+=0$ near $1$, and taking $\beta=+$ then
+gives $2L_\alpha=0$ there. Thus $2f$ vanishes near $1$, and $f$ itself
+vanishes there if $r_1=0$.
+
+\hd{The real chambers}
+Put $g=2f$ for $r_1>0$ and $g=f$ for $r_1=0$.
+For $x,y\in F$ close to the same point of
+$(\R\setminus\{0,1\})^{r_1}\times(\C\setminus\{0,1\})^{r_2}$,
+the three arguments $p,pq,q$ in \eqref{eq:movefive} are close to $1$.
+Hence $g(x)=g(y)$. By density and connectedness as above, $g$ is
+constant on the $F$-points of each chamber. This proves the assertion
+if $r_1=0$.
+
+Otherwise label each real coordinate by $I=(-\infty,0)$, $J=(0,1)$
+or $K=(1,\infty)$. A chamber omitting $I$ contains points arbitrarily
+close to $1$, so its constant vanishes. In particular $g(1/2)=0$.
+The integral part of Lemma~\ref{lem:movesym} gives
+$g(1/x)=g(1-x)=-g(x)$. These transformations permute the labels as
+the full symmetric group, so every chamber omitting a label has zero
+constant. This suffices when $r_1\le2$.
+
+In a remaining chamber choose $x,y$ by weak approximation, close to
+the following real pairs at the indicated places. The last three
+columns give the resulting labels.
+\[
+\begin{array}{c|rr|ccc}
+ \text{label of }x & x_v & y_v & p & pq & q\\ \hline
+ I & -1 & -2 & K & K & J\\
+ J & 1/2 & -2 & I & I & J\\
+ K & 2 & 1/4 & J & I & I
+\end{array}
+\]
+The chambers of $y,pq,q$ omit a label. The chamber of $p$ equals
+that of $1-1/x$, so $g(p)=g(1-1/x)=g(x)$. Equation
+\eqref{eq:movefive} gives $2g(x)=0$, as required.
+
+\hd{Sharpness}
+Take $\Omega$ so small that every real coordinate belongs to $J$.
+For any homomorphisms $a,b$ of $F^\times$ into the additive group of
+a commutative ring, the function
+\[
+ x\longmapsto a(x)b(1-x)-b(x)a(1-x)
+\]
+satisfies \eqref{eq:movefive}, by the exterior square boundary.
+Indeed the wedge identity holds integrally by expanding with
+$1-p=(x-y)/x$, $1-q=(x-y)/(1-y)$ and $1-pq=(x-y)/(x(1-y))$.
+At a real place write $\epsilon_j(x)$ for the sign in
+$\mathbb Z/2$, with negative sign encoded by $1$.
+For $r_1=1,2$ take $a=\epsilon_1$ and $b$ a prime ideal valuation
+modulo $2$ above an unramified rational prime $\ell$. The function
+vanishes on $\Omega$ but takes value $1$ at $1-\ell$.
+
+For $r_1\ge3$ lift $\epsilon_1+\epsilon_2$ and
+$\epsilon_2+\epsilon_3$ to homomorphisms $a,b:F^\times\to\mathbb Z$.
+Indeed the two characters kill the roots of unity, and the quotient of
+$F^\times$ by its roots of unity is free abelian. This follows from
+Dirichlet's unit theorem and the freeness of the group of principal
+fractional ideals as a subgroup of the free abelian group of fractional ideals.
+Reduce the displayed function modulo $4$. On $\Omega$ all four factors
+are even, so it vanishes. For $x$ with respective labels $I,J,K$ at
+the three places, the pairs $(a(x),b(x))$ and $(a(1-x),b(1-x))$
+are $(1,0)$ and $(0,1)$ modulo $2$. The value is therefore odd,
+so the quotient has exponent $4$.
+\end{proof}
+
+Tensoring Proposition~\ref{prop:moveintegral} with $\Q$ proves
+Theorem~\ref{thm:moving}.
+\subsection{The integral obstruction is entirely in the boundary}
+\label{sec:integral}
+
+Let $U=F^\times$, let $H=F_+^\times$ be the subgroup of elements positive
+at every real place, and put
+\[
+ D=\bigwedge\nolimits^2_{\mathbb Z}U
+       \big/\operatorname{im}\bigl(\bigwedge\nolimits^2_{\mathbb Z}H\bigr),
+ \qquad b(x)=x\wedge(1-x)\in D .
+\]
+We have reversed the order of the two factors of the boundary for convenience.
+
+\begin{theorem}\label{thm:integralmove}
+For every nonempty open $\Omega\subset F_\infty$ the boundary induces an
+isomorphism
+\[
+ \mathcal P_\Omega(F)\ \xrightarrow{\ \sim\ }\
+ D\big/\langle b(x):x\in F\cap\Omega,\ x\ne0,1\rangle .
+\]
+In particular, every integral sum with zero exterior square boundary
+is congruent modulo integral five-term relations to a sum supported in
+$\Omega$ with the same boundary. If every real coordinate of $\Omega$
+lies in $(0,1)$, the group on the right is $D$.
+\end{theorem}
+
+\begin{proof}
+If $r_1=0$, both sides vanish by Proposition~\ref{prop:moveintegral}
+and $U=H$. Assume $r_1>0$. Write $M=\mathcal P_\Omega(F)$ and
+$f(x)\in M$ for the symbol. Use additive notation for sign patterns,
+writing $s:U\to(\mathbb Z/2)^{r_1}$ for the signs, with negative signs
+encoded by ones. The map $s$ is onto by weak approximation, with kernel
+$H$. Identify patterns with subsets of the real places when convenient.
+For an argument $x$ put $\sigma=s(x)$ and $\tau=s(1-x)$. These sets
+are disjoint and describe the chamber of $x$.
+
+\hd{Local variation}
+The paragraph following \eqref{eq:movegerms} in the proof of
+Proposition~\ref{prop:moveintegral} gives maps $L_\alpha$ near $1$ on $F^\times$
+such that
+\[
+ f(u)=L_{s(1-u)}(u),\quad L_\alpha(uv)=L_\alpha(u)+L_\alpha(v),
+ \quad 2L_\alpha=0,\quad L_{\alpha+\beta}=L_\alpha+L_\beta .
+\]
+Here all arguments of the local maps lie in a common neighborhood of
+$1$, and $u\ne 1$ in the first identity. For distinct $x,y$ close to
+the same archimedean point of a chamber $(\sigma,\tau)$ put
+$\gamma=s(x-y)$. In \eqref{eq:movefive}, the signs of
+$1-p,1-q,1-pq$ are $\gamma+\sigma,\gamma+\tau,\gamma+\sigma+\tau$.
+The preceding identities therefore give
+\begin{equation}\label{eq:variation}
+ f(y)-f(x)=L_\tau(y/x)+L_\sigma\bigl((1-y)/(1-x)\bigr).
+\end{equation}
+In particular $f$ is constant on the chamber $(0,0)$, by the same
+density and connectedness argument as before. This constant is zero
+by taking $x$ near $1$ and using $L_0=0$.
+
+We will also use $f(1-x)=-f(x)$ integrally. Indeed,
+$h(x)=f(x)+f(1/x)$ satisfies $h(pq)=h(p)+h(q)$ for $p,q,pq\ne0,1$
+by the first calculation in Lemma~\ref{lem:movesym}. Adding the two
+relations \eqref{eq:movefive} for $(x,y)$ and $(1-x,1-y)$ now gives
+$f(x)+f(1-x)=f(y)+f(1-y)$, and $f(1/2)=0$.
+
+\hd{Global variation on positive elements}
+Fix $\alpha$ and $a\in H$. Choose $t\in H$ with
+$s(1-t)=s(1-at)=\alpha$ and put
+\[
+ T_\alpha(a)=f(1-at)-f(1-t).
+\]
+At each real place take $t_v>\max(1,1/a_v)$ in $\alpha$, and
+$0<t_v<\min(1,1/a_v)$ elsewhere. At complex places avoid $0,1,1/a_v$.
+This region is connected and meets $F$ by weak approximation.
+For $t,t'$ sufficiently close to the same point of the region,
+\eqref{eq:variation} gives the same difference $L_\alpha(t'/t)$ for
+the two terms. Hence the definition is independent of $t$.
+Given $a,b\in H$, one can likewise choose $t,bt,abt$ with all three
+complements of pattern $\alpha$. Telescoping proves that $T_\alpha$
+is a homomorphism on $H$. By \eqref{eq:variation} it agrees with
+$L_\alpha$ near $1$.
+
+Any neighborhood of $1$ in $H$ generates $H$. Indeed $H$ is dense in
+the connected group $(\R_{>0})^{r_1}\times(\C^\times)^{r_2}$,
+and a path from $1$ to any $a\in H$ can be subdivided and its
+intermediate points approximated in $H$ so that successive quotients
+lie in the neighborhood. Consequently $2T_\alpha=0$ and
+$T_{\alpha+\beta}=T_\alpha+T_\beta$ globally. For $t\in H$ with
+$s(1-t)=\alpha$ we have $f(1-t)=T_\alpha(t)$. This first holds
+near $1$ by $f(1-t)=-f(t)$ and then everywhere by the definition
+of $T_\alpha$. We have proved
+\begin{equation}\label{eq:oneside}
+ f(x)=T_\sigma(1-x)\quad(\tau=0),\qquad
+ f(x)=T_\tau(x)\quad(\sigma=0).
+\end{equation}
+
+\hd{Extending the pairing}
+For each pattern $\alpha$ choose $u$ with $u_v<-1$ on $\alpha$ and
+$0<u_v<1$ at the remaining real places. In \eqref{eq:movefive} take
+$x=1/(1+u)$ and $y=u/(1+u)$, so $p=q=u$.
+The values $f(u),f(x)$ are killed by $2$ by \eqref{eq:oneside},
+and $f(y)=-f(x)$. Thus $0=f(u^2)=T_\alpha(u^2)$.
+Since $2T_\alpha=0$ this last equality holds for every $u$ with
+$s(u)=\alpha$. Applying it to a product gives
+\begin{equation}\label{eq:symmetric}
+ T_{s(u)}(v^2)=T_{s(v)}(u^2)\qquad(u,v\in U).
+\end{equation}
+
+Choose lifts $a_i\in U$ of the individual sign vectors $e_i$.
+Embed $M$ in an abelian group $M'$ by adjoining a generator $z_{ij}$
+for each $i<j$ with sole relations $2z_{ij}=T_{e_i}(a_j^2)$.
+The embedding is injective by comparing the coefficients of the new
+generators in the free summand before imposing these relations.
+There is an alternating bilinear pairing $B:U\times U\to M'$ given by
+\[
+ B(H,H)=0,\qquad B(a_i,t)=T_{e_i}(t)\ (t\in H),\qquad
+ B(a_i,a_j)=z_{ij}\ (i<j).
+\]
+Indeed $U$ is generated over $H$ by the $a_i$, with only the relations
+specifying their squares in $H$, as is seen by reducing exponents
+modulo $2$. Compatibility with these relations follows from
+$2T_{e_i}=0$, $T_{e_i}(a_i^2)=0$ and \eqref{eq:symmetric}.
+
+\hd{The remaining chamber values}
+Set $g(x)=f(x)-B(x,1-x)$ in $M'$. This satisfies \eqref{eq:movefive}
+by the exterior square identity. For nearby $x,y$ as in
+\eqref{eq:variation} the two quotients there lie in $H$. Expanding
+the pairing and using $B(H,H)=0$ shows that its difference is exactly
+the right hand side of \eqref{eq:variation}. Hence $g$ depends only
+on the chamber. Write $R(A,C)$ for this value when the negative
+places are $A$ and the places with $x_v>1$ are $C$.
+By \eqref{eq:oneside} it vanishes if either set is empty.
+
+For pairwise disjoint subsets $A,B_0,C$ choose $x,y$ close to the
+following pairs. The labels $I,J,K$ are as in the preceding proof.
+\[
+\begin{array}{c|rr|ccc}
+ \text{place} & x_v & y_v & p & pq & q\\ \hline
+ A & -1 & 3 & I & K & I\\
+ B_0 & -1 & -1/2 & J & J & K\\
+ C & -1 & -2 & K & K & J\\
+ \text{elsewhere} & 1/2 & 1/4 & J & J & J
+\end{array}
+\]
+Thus $g(x)=g(pq)=0$, and \eqref{eq:movefive} reads
+\[
+ R(B_0\cup C,A)=R(A,C)+R(A,B_0).
+\]
+Taking $B_0$ empty proves symmetry. Since $g(1-x)=-g(x)$, the values
+are killed by $2$. The displayed identity now gives additivity for
+disjoint unions in each variable. Hence $R(A,C)$ is the sum of the
+values $R(\{i\},\{j\})$ over $i\in A$, $j\in C$. These values define
+an alternating bilinear pairing on the sign group by setting the
+diagonal to zero. Adding its pullback along $s$ to $B$ gives a pairing
+$B'$ with $B'(H,H)=0$ and $B'(x,1-x)=f(x)$ for every $x$.
+
+\hd{Conclusion}
+The map $D\to M'$ induced by $B'$ kills all $b(x)$ for $x\in\Omega$
+in the domain of the symbol. Its composite with the boundary from
+$M$ is the embedding $M\hookrightarrow M'$, so the boundary is injective.
+To see surjectivity it suffices to generate $D$ by the $b(x)$.
+For $a\in H$ choose $t$ as in the construction of $T_{e_i}(a)$.
+Then $b(1-at)-b(1-t)=a_i\wedge a$ in $D$.
+For $i\ne j$, take $x$ in the chamber $(e_i,e_j)$.
+Modulo the terms just obtained, $b(x)=a_i\wedge a_j$.
+These elements generate $D$, proving the isomorphism.
+\end{proof}
+
+\hd{Positive windows}
+For $r=r_1>0$ and all real coordinates in $(0,1)$, this description gives
+the following abstract group, with a countable direct sum in the first term.
+\[
+ \mathcal P_\Omega(F)\simeq
+ \bigoplus_{j\ge1}\mathbb Z/2\ \oplus (\mathbb Z/4)^{\binom{r-1}{2}} .
+\]
+Indeed choose a free basis of $F^\times/\{\pm1\}$ and select
+$r-1$ basis elements whose signs are independent modulo the signs of
+$-1$. Modify lifts of the remaining basis elements by products of
+the selected ones and $-1$ to make them totally positive. In additive
+notation this gives $U=\langle-1\rangle\oplus A\oplus K$ and
+$H=2A\oplus K$, with $A$ free of rank $r-1$ and $K$ free of countably
+infinite rank. The latter rank follows already from the rational primes.
+In $D$, the wedges within $A$ then give independent factors of order
+four. Wedges between $A$ and $K$ and those involving $-1$ give the
+factors of order two, and wedges within $K$ vanish. This concerns the
+integral five-term presentation and does not assert a comparison with
+integral $K$-theory.
+\subsection{One classical sum in weights two through four}\label{sec:squares}
+
+We separate the two even weights by the duplication formula. For this
+we first show that squares suffice as arguments in the rational
+dilogarithm symbol space. The proof uses algebraicity of each argument
+to close an odd number of fractional linear steps.
+
+\begin{lemma}\label{lem:continuant}
+Let $P\in\Q[z]$ have degree $d\ge1$, no repeated roots and $P(0)=1$.
+Put $N=2d+1$. There exist $c_3,\dots,c_N\in\Q^\times$ such that
+\[
+ P_1=P_2=1,\qquad P_j=P_{j-1}+c_j z P_{j-2}\quad(3\le j\le N),
+ \qquad P_N=P .
+\]
+\end{lemma}
+\begin{proof}
+For a series $H(z)=\sum_{m\ge0}h_m z^m$ with $h_0=1$, let
+\[
+ \Delta_k^e(H)=\det(h_{a+b+e})_{0\le a,b<k}
+ \quad(e=0,1),\qquad \Delta_0^e(H)=1 .
+\]
+Choose $Q\in\Q[z]$ with $Q(0)=1$, $\deg Q\le d-1$, such that both
+determinants for $H=Q/P$ are nonzero for every $1\le k\le d$.
+To see existence, factor $P=\prod_{\ell=1}^d(1-\lambda_\ell z)$
+over $\C$, with the $\lambda_\ell$ distinct and nonzero. For any
+particular $k$ take
+\[
+ H(z)=\frac1k\sum_{\ell=1}^k\frac1{1-\lambda_\ell z}.
+\]
+Here $Q=PH$ is a polynomial over $\C$ with the required degree
+and constant coefficient. The two matrices are $V\operatorname{diag}(\lambda_\ell^e/k)V^t$,
+where $V=(\lambda_\ell^a)_{0\le a<k,\,1\le\ell\le k}$ is invertible.
+Thus each determinant is a nonzero polynomial in the free coefficients
+of $Q$. Their product is nonzero at some rational choice.
+
+If $u=h_1\ne0$, define $H'=(1-1/H)/(uz)$, so $H'(0)=1$. Here the
+prime denotes the next series. For $k\ge1$ one has
+\begin{equation}\label{eq:hankel-step}
+ \Delta_k^1(H)=u^k\Delta_k^0(H'),\qquad
+ \Delta_k^0(H)=u^{k-1}\Delta_{k-1}^1(H').
+\end{equation}
+Indeed the generating series of the two matrices on the left are
+\begin{align*}
+ \frac{H(x)-H(y)}{x-y}
+ &=uH(x)H(y)\frac{xH'(x)-yH'(y)}{x-y},\\
+ \frac{xH(x)-yH(y)}{x-y}
+ &=H(x)H(y)\left(1+uxy\,\frac{H'(x)-H'(y)}{x-y}\right).
+\end{align*}
+Multiplication by $H(x)H(y)$ acts on each leading square block by
+unit triangular matrices on the left and right, proving the formulas.
+Consequently, in the ordered list
+\[
+ \Delta_1^0,\ \Delta_1^1,\ \Delta_2^0,\ \Delta_2^1,\ \ldots ,
+\]
+each step discards the first entry and rescales the others by nonzero
+factors. The initial $2d$ nonzero entries allow $2d-1$ successive steps,
+since $u=\Delta_1^1$.
+
+Set $P_N=P$, $P_{N-1}=Q$ and work backwards from $j=N$ down to $3$.
+At $H=P_{j-1}/P_j$ set $c_j=-u$ and
+$P_{j-2}=(P_j-P_{j-1})/(c_j z)$. This is a polynomial with constant
+coefficient one, and $H'=P_{j-2}/P_{j-1}$. The bounds
+$\deg P_j\le\lfloor(j-1)/2\rfloor$ hold by descending induction.
+Hence $P_1=P_2=1$, as required.
+\end{proof}
+
+\begin{lemma}\label{lem:squares}
+For every number field $F$, the symbols $[u^2]_2$ with $u\in F^\times$,
+$u^2\ne 1$, span $B_2(F)$ over $\Q$. The same holds in the rational
+symbol space modulo the five-term relations alone.
+\end{lemma}
+\begin{proof}
+In the latter space quotient further by the indicated symbols and write
+$f(x)$ for the class of $[x]$. Set $f(0)=f(1)=f(\infty)=0$.
+The identities \eqref{eq:movefive}--\eqref{eq:movesym} give
+\[
+ f(-x)=f(1-x)=f(1/x)=-f(x),\qquad f(x+1)=f(x).
+\]
+These hold on $\mathbf P^1(F)$ with the assigned values. In particular
+$f$ vanishes at all integers.
+
+\hd{Rational scaling}
+Suppose $k\ge1$ is an integer and $f(kx)=f(x)$ for all $x$. In
+\eqref{eq:movefive} take $y=-kx$. Then $p=-k$, $q=(1-x)/(1+kx)$
+and the relation becomes $2f(x)+2f(q)=0$. This also holds at
+$x=0,1,\infty,-1/k$ since $q$ permutes that set and $f$ vanishes
+on it. Using $kq=(k+1)/(1+kx)-1$ we obtain
+\[
+ f(x)=-f(q)=-f(kq)=f\big((1+kx)/(k+1)\big).
+\]
+But $f(1+kx)=f(x)$ and $1+kx$ runs through the projective line.
+Induction from $k=1$ and the sign rule therefore give
+\begin{equation}\label{eq:rational-scale}
+ f(rx)=\operatorname{sgn}(r)f(x)\qquad(r\in\Q^\times).
+\end{equation}
+
+\hd{An odd number of steps}
+Fix $a\in F\setminus\{0,1\}$ and put $D(x)=f(x)-f(ax)$. For every
+$r\in\Q^\times$ one has
+\begin{equation}\label{eq:odd-step}
+ D\left(\frac{1+rx}{1+arx}\right)
+ =\operatorname{sgn}(r)D(x)-f(a).
+\end{equation}
+Indeed, in \eqref{eq:movefive} use the pair $v=-rx$, $av$, so
+$p=a$ and $q=(1-v)/(1-av)$. The equation reads
+$D(v)+f(a)+D(q)=0$. It holds also for $v=0,\infty,1,1/a$,
+since $D(0)=D(\infty)=0$, $D(1)=D(1/a)=-f(a)$ and $q$ interchanges
+the two pairs. Now apply \eqref{eq:rational-scale}.
+
+Let $P$ be the minimal polynomial of $a-1$ scaled to have constant
+coefficient one. Use Lemma~\ref{lem:continuant} to obtain $N$ and the
+$c_j$. Choose $r_2,\dots,r_N\in\Q^\times\setminus\{-1\}$ satisfying
+\[
+ c_j=\frac{r_{j-1}}{(1+r_{j-1})(1+r_j)}\qquad(3\le j\le N).
+\]
+Indeed $r_j=r_{j-1}/(c_j(1+r_{j-1}))-1$ is an invertible fractional
+linear function of $r_{j-1}$. Only finitely many rational choices of
+$r_2$ cause any iterate to hit $0,-1,\infty$.
+
+Start at $x_0=0$. The first step with $r_1=1$ gives $x_1=1$.
+Put $A_1=B_1=1$ and take
+\[
+ A_j=B_{j-1}+r_j A_{j-1},\qquad
+ B_j=B_{j-1}+a r_j A_{j-1}\qquad(2\le j\le N).
+\]
+Each step has determinant $r_j(1-a)\ne0$, so $x_j=A_j/B_j$ is
+defined projectively and follows \eqref{eq:odd-step} from $x_{j-1}$.
+For $j\ge3$,
+\[
+ A_j=(1+r_j)A_{j-1}+(a-1)r_{j-1}A_{j-2},\qquad
+ \frac{A_j}{\prod_{k=2}^j(1+r_k)}=P_j(a-1),
+\]
+where the second identity follows by induction from $A_1=1$,
+$A_2=1+r_2$. Thus $x_N=0$. On the other hand $D(x_j)=m_j f(a)$
+with $m_1=-1$, $m_j=\operatorname{sgn}(r_j)m_{j-1}-1$. Hence
+$m_j\equiv j\bmod 2$. Since $N$ is odd, $0=D(0)=m_N f(a)$ forces
+$f(a)=0$. This proves both assertions.
+\end{proof}
+
+For example, for $a^5=a+1$ take $P(z)=1-4z-10z^2-10z^3-5z^4-z^5$
+and $Q(z)=1$. The accompanying \texttt{expt/recurrence.py} verifies
+with rational arithmetic that the normalized numerator after eleven steps
+is $P$ and $m_{11}=1$.
+
+\begin{prop}\label{prop:simultaneous-four}
+For every number field $F$ the map
+\[
+ \Q[F\setminus\{0,1\}]\longrightarrow
+ B_2(F)\oplus B_3(F)\oplus B_4(F),\qquad
+ [x]\longmapsto([x]_2,[x]_3,[x]_4)
+\]
+is onto.
+\end{prop}
+\begin{proof}
+Write $J[x]=[1/x]$. In the rational joint-kernel quotients one has
+\[
+ [1/x]_n=s_n[x]_n,\qquad
+ [u^2]_n=2^{n-1}\big([u]_n+[-u]_n\big)\quad (u^2\ne 1,\ u\ne0).
+\]
+For periods these are \cite[(4.3)--(4.4)]{BBDR}. For boundaries
+the identities follow in weight two by expanding the wedge, then by
+induction since the classes of $1/x,-u,u^2$ in $F^\times\otimes\Q$
+are respectively the negative of the class of $x$, the class of $u$,
+and twice the class of $u$. Consequently $(1+J)/2$ keeps weight three
+and kills weights two and four, while $(1-J)/2$ does the reverse.
+
+For $u^2\ne 1$, $u\ne0$, put
+\[
+ C(u)=\frac{1-J}{2}\,\frac{8([u]+[-u])-[u^2]}{3}.
+\]
+Its image is $([u^2]_2,0,0)$. Lemma~\ref{lem:squares} therefore
+gives arbitrary corrections in weight two alone. Lift a prescribed
+weight-four class and apply $(1-J)/2$. Correct its weight-two
+component using the $C(u)$, then add the projection by $(1+J)/2$
+of a lift of the desired weight-three class.
+\end{proof}
+
+In particular, given three prescribed cycle classes, the resulting
+single sum has zero boundary in all three weights. This construction
+imposes no archimedean support condition.
+\section{Localizing multiple polylogarithms}\label{sec:letters}
+
+For the localization argument itself we use the formal Lie coalgebra
+$L^{\rm f}(E)$ of Charlton, Matveiakin, Radchenko and Rudenko
+\cite{CMRR}. The arithmetic application uses the comparison in the
+preprint of Kupers, Rudenko and Sierra \cite{KRS}.
+By \cite[Corollary 7.13]{KRS}, over each number field $E$ the
+formal realization $\mathcal G_n(E)\to L^{\rm f}_n(E)$ of the
+Goncharov Lie coalgebra is an isomorphism. We consistently work
+modulo products. Write $\operatorname{Cor}$, $I$ and $\operatorname{Li}$
+for correlators, iterated integrals and multiple polylogarithms.
+For a symbol
+$\operatorname{Li}_{k_1,\ldots,k_d}(x_1,\ldots,x_d)$ of weight
+$n=\sum_i k_i$, with $k_i\ge1$ and $x_i\in E^\times$, put
+\[
+ q_i=x_i\cdots x_d,\qquad
+ u_{ij}=x_i\cdots x_j\quad(1\le i\le j\le d).
+\]
+In depth one $q_1$ is the classical argument. In higher depth it is
+the \emph{suffix products} $q_i$ that we localize, so the ratios
+$x_i=q_i/q_{i+1}$ for $i<d$ will be near $1$.
+
+\begin{theorem}\label{thm:letters}
+Let $E$ be a totally imaginary number field of degree $D$ and $n\ge2$.
+Fix finitely many classes in $L^{\rm f}_n(E)$ and an element
+$\rho\in E\setminus\{0,1\}$. For every sufficiently
+large $X$ they can be expressed as rational sums of multiple symbols
+of weight $n$ satisfying
+\begin{equation}\label{eq:letterbounds}
+ \max_{i,\sigma}|\sigma(q_i-\rho)|\ll X^{-1/(2D)},\qquad
+ H_{\rm abs}(q_i)\ll X^{1/D},\qquad H_{\rm abs}(u_{ij})\ll X^{2/D}.
+\end{equation}
+Every $u_{ij}$ and every nonzero $1-u_{ij}$ is an $S_X$-unit, where
+$S_X$ consists of the finite primes of norm at most $X$. The constants
+may depend on $E,n,\rho$ and the classes. The sums may be taken with
+$O(X^{1/D})$ terms and coefficients from a fixed finite subset of
+$\Q$ before collecting repeated terms. In particular a fixed common
+denominator suffices. For primitive classes the resulting sums
+have zero cobracket.
+\end{theorem}
+
+\hd{Regulator comparison}
+By \cite[Theorem 5.12 and \S7.4.3]{KRS}, the natural edge map gives
+\[
+ e_n:V_n(E)\ \xrightarrow{\ \sim\ }\
+ \ker(\delta\mid\mathcal G_n(E)).
+\]
+For the real period $p_{\R}$ use their choice
+$\lambda_n\in\pi^{1-n}\Q^\times$. Then
+$p_{\R}(\sigma e_n(v))$ is a fixed nonzero rational multiple of
+$r_n(v)_\sigma$. Indeed, \cite[Proposition 7.10 and Remark 7.11]{KRS}
+apply to every number field class, and Proposition 7.15 there gives
+the comparison with Zagier's normalization of the Borel regulator.
+The Beilinson convention differs by a rational factor. In particular,
+the parity on these primitives is $(-1)^{n-1}$. The periods of the
+symbols are the corresponding single-valued multiple polylogarithms
+in this normalization \cite[Corollary C and \S7.1]{KRS}.
+
+\hd{Identities used below}
+In the convention of \cite[\S3 and (23)]{CMRR},
+\begin{equation}\label{eq:corrmove}
+ I(a;z_1,\ldots,z_n;b)=
+ \operatorname{Cor}(z_1,\ldots,z_n,b)-
+ \operatorname{Cor}(a,z_1,\ldots,z_n).
+\end{equation}
+Correlators are cyclically invariant, so the right side is additive
+under subdivision of the pair $(a,b)$ and changes sign on exchanging
+the endpoints with the letters fixed. For $y_i=q_i^{-1}$,
+\begin{equation}\label{eq:Liword}
+ I(0;y_1,0^{k_1-1},\ldots,y_d,0^{k_d-1};1)
+ =(-1)^d\operatorname{Li}_{k_1,\ldots,k_d}(x_1,\ldots,x_d).
+\end{equation}
+Here $0^j$ denotes $j$ successive zero letters.
+
+\begin{lemma}[Change of coordinate for formal words]\label{lem:formaltransform}
+Let $F$ be a field of characteristic zero and let $n\ge2$.
+Work in the formal Lie coalgebra $L^{\rm f}(F)$ of \cite{CMRR}.
+Write $[x]$ for a letter, extending $\operatorname{Cor}$ and $I$
+multilinearly in the letters. For
+$T(x)=\alpha/(x-h)+\beta$ with $\alpha\in F^\times$ and $h,\beta\in F$,
+put $D(x)=[T(x)]-[\beta]$ for $x\ne h$. Then
+\begin{equation}\label{eq:cortransform}
+ \operatorname{Cor}(D(x_0),\ldots,D(x_n))
+ =\operatorname{Cor}(x_0,\ldots,x_n).
+\end{equation}
+Consequently, whenever all entries avoid $h$,
+\[
+ I(a;z_1,\ldots,z_n;b)
+ =I\big(T(a);D(z_1),\ldots,D(z_n);T(b)\big).
+\]
+Repetitions, including letters equal to endpoints, are allowed.
+\end{lemma}
+\begin{proof}
+By affine invariance in weight $n\ge2$ it suffices to prove
+\eqref{eq:cortransform} for $T(x)=1/(x-h)$.
+First take the $x_i$ pairwise distinct. We induct on the weight
+over all fields of characteristic zero, writing
+$y_i=1/(x_i-h)$ and $D_i=[y_i]-[0]$.
+For this particular $T$ the identity starts in weight one. Indeed in
+$F^\times\otimes_\Z\Q$, written additively using $\log$, we have
+\[
+ \operatorname{Cor}(D_0,D_1)
+ =\log\frac{y_1-y_0}{y_0y_1}
+ =\log(x_0-x_1)=\operatorname{Cor}(x_0,x_1),
+\]
+since $\log(-1)=0$ and $\operatorname{Cor}(0,0)=0$.
+
+Now let $n\ge2$ and take $h$ to be an indeterminate over $F$.
+Use cyclic indices modulo $n+1$. A cut in the cobracket formula
+\cite[(12)]{CMRR} is indexed by $(i,j)$ with $j=i+k$,
+$1\le k\le n-1$. Put
+\[
+ A_{ij}=\operatorname{Cor}(D_i,D_{i+1},\ldots,D_j),\qquad
+ B_{ij}=\operatorname{Cor}(D_i,D_{j+1},\ldots,D_{i-1}).
+\]
+Let $A^0_{ij},B^0_{ij}$ replace the first letter $D_i$ in each
+by $[0]$. Suppress the indices for one cut. Its shared vertex occurs
+in both factors, so expanding the signed sum at that vertex gives
+\[
+ (A+A^0)\wedge(B+B^0)-A^0\wedge B^0
+ =A\wedge B+A\wedge B^0+A^0\wedge B .
+\]
+The map $(i,j)\mapsto(j,i-1)$ permutes the cuts, replacing $k$ by
+$n-k$. We have $A^0_{j,i-1}=B^0_{ij}$ and, by cyclicity,
+$B_{j,i-1}=A_{ij}$. Thus the last two terms cancel in the sum
+over cuts. By induction over $F(h)$ the remaining sum
+$\sum_{i,j}A_{ij}\wedge B_{ij}$ equals the cobracket of
+$\operatorname{Cor}(x_0,\ldots,x_n)$.
+
+The difference in \eqref{eq:cortransform} is therefore primitive
+over $F(h)$. By \cite[Remark 6 and Corollaries 9 and 11]{CMRR}
+it comes from $F$ and has the same specialization at any admissible
+finite $h$ and at infinity. To compute the latter use $1/h$ as
+parameter. In the term containing all $y_i$, the affine change
+$z\mapsto-h^2(z+1/h)$ sends $y_i$ to $x_i/(1-x_i/h)$, with
+specialization $x_i$. In each term containing both $y_i$'s and zeros
+use $z\mapsto-hz$ instead. Each $y_i$ then specializes to $1$ and
+each zero to $0$. Each normalized list has at least two distinct
+residues, so these are ordinary reductions by \cite[\S2.2]{CMRR}.
+Since constant lists vanish, the mixed terms sum after specialization to
+\[
+ \operatorname{Cor}([1]-[0],\ldots,[1]-[0])=0 .
+\]
+Indeed, the $(1,n-1)$ shuffle of \cite[Proposition 15]{CMRR}
+with all letters equal gives $n$ copies of this expression.
+The difference specializes to zero, proving the identity for
+pairwise distinct entries.
+
+For a list with at least two distinct entries, replace $x_i$ by
+$x_i+i t$ over $F(t)$ and specialize at $t=0$. Apart from the
+identically zero constant term, each list in the expansion still
+has two distinct residues, so \cite[Corollary 9]{CMRR} gives the
+claimed identity. If all entries coincide, both sides vanish by
+the same shuffle. Finally, apply \eqref{eq:cortransform} to the
+two correlators in \eqref{eq:corrmove}. The terms with $[\beta]$
+in the endpoint slot cancel by cyclicity, giving the asserted
+formula for $I$.
+\end{proof}
+
+\begin{lemma}\label{lem:letterpath}
+Let $E$ be any number field. Fix $a,b,z_1,\ldots,z_n\in E$ such that
+at each real embedding the open interval between the images of $a$
+and $b$ contains no image of a $z_i$. Then $I(a;z_1,\ldots,z_n;b)$
+admits the expressions of Theorem~\ref{thm:letters}.
+\end{lemma}
+
+\begin{proof}
+If $a=b$ there is nothing to prove. Choose $u\in E$ by weak
+approximation. At every real embedding choose its image strictly
+between those of $a,b$. At one embedding from each complex pair
+choose it so the straight segments from $a$ to $u$ and from $b$ to
+$u$ avoid every letter except possibly at their initial points. This
+excludes at most finitely many rays and points in each complex plane.
+We may take $u$ distinct from every letter. By \eqref{eq:corrmove}
+subtract the integral from $b$ to $u$ from that from $a$ to $u$.
+
+Consider either segment from $v\in\{a,b\}$ to $u$. Take a large
+integer $M$ and use the subdivision
+\[
+ v,\quad v+\frac{j}{M^2}(u-v)\quad (j=M,M+1,\ldots,M^2).
+\]
+For each successive pair $s,t$ put
+\[
+ \alpha=1/\rho,\qquad h=t-\alpha(t-s),\qquad
+ T(z)=\frac{\alpha(z-s)}{z-h}.
+\]
+Since $t-h=\alpha(t-s)$ we have $T(s)=0$, $T(t)=1$,
+$T(\infty)=\alpha$. For every embedding and
+every letter $z\ne v$ the segment stays a fixed positive distance
+from $z$, while $|t-s|\ll M^{-1}$. For $z=v$ and $s\ne v$,
+$|s-v|\gg M^{-1}$ and $|t-s|\ll M^{-2}$. Hence $h$ is distinct from
+all letters, and for every $z\ne s$ in the word we have, uniformly
+at all embeddings,
+\[
+ \frac{1}{T(z)}-\rho=(1-\rho)\frac{t-s}{z-s}=O(M^{-1}).
+\]
+
+In the multilinear notation for a difference of two letters,
+\begin{equation}\label{eq:mobiusletter}
+ I(s;z_1,\ldots,z_n;t)
+ =I\big(0;[T(z_1)]-[\alpha],\ldots,[T(z_n)]-[\alpha];1\big).
+\end{equation}
+This is Lemma~\ref{lem:formaltransform} since
+$T(z)=\alpha+\alpha(h-s)/(z-h)$. Its statement includes a letter
+equal to $s$, which becomes a zero letter in the first term.
+
+Expand \eqref{eq:mobiusletter}. Its letters are zeros and nonzero
+$y$ with $1/y=\rho+O(M^{-1})$. An all-zero word vanishes by shuffle.
+For a word with $k>0$ initial zeros followed by a nonzero letter,
+shuffle a single zero into the word with one initial zero removed.
+The product vanishes in the Lie coalgebra and the original word
+occurs $k$ times, with every other term having fewer initial zeros.
+Iteration yields \eqref{eq:Liword} without changing any nonzero letter.
+
+For the finite estimates, after clearing a fixed common denominator
+and multiplying by $M^2$, each $z-s,z-h$ becomes an algebraic integer
+of size $O(M^2)$ at all embeddings. Each $q_i$ is a ratio of two
+such bounded integers, up to fixed factors depending on $\rho$, or
+is $\rho$ itself. This gives
+$H_{\rm abs}(q_i)\ll M^2$ and $H_{\rm abs}(u_{ij})\ll M^4$ by the
+projective height formula and $u_{ij}=q_i/q_{j+1}$ with $q_{d+1}=1$.
+The same integers have absolute norm $O(M^{2D})$. For $1-q_i$ the
+numerator is still a bounded linear combination. For $1-q_i/q_{j+1}$
+with two nonconstant letters $z,w$, the cross difference factors as
+\[
+ (z-h)(w-s)-(w-h)(z-s)=(h-s)(z-w).
+\]
+After clearing denominators each factor has size $O(M^2)$, and if
+one ratio is $\rho$ the difference uses only a linear combination.
+Thus every prime needed has norm at most $C M^{2D}$ for a fixed $C$.
+Take $M=\lfloor(X/C)^{1/(2D)}\rfloor$. Each of the $O(M^2)$
+subintervals contributes at most $2^n$ words before shuffling. The
+shuffle recursion uses a bounded number of steps and coefficients
+depending only on $n$, which proves the remaining bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:letters}]
+Iterated integrals span by \cite[Proposition 18]{CMRR}. When $E$
+is totally imaginary the real interval condition is vacuous. Apply
+Lemma~\ref{lem:letterpath} to a fixed finite list of representatives.
+As all changes preserve the classes, they preserve the cobracket.
+\end{proof}
+
+By weak approximation we can choose $\rho$ inside any prescribed
+nonempty open set of $E\otimes_\Q\R$, and then all $q_i$ eventually lie
+in that set. In the special case $\rho=1/2$, every ordinary nested
+series for the displayed arguments converges absolutely for large $X$. In the convention
+$0<m_1<\cdots<m_d$, the numerator $\prod_i x_i^{m_i}$ equals
+$\prod_i q_i^{m_i-m_{i-1}}$ with $m_0=0$, and each $|q_i|$ is at most
+$3/4$. The determinant uses the associated single-valued periods.
+\section{Removing the restriction on real embeddings}\label{sec:realletters}
+
+\begin{theorem}\label{thm:realletters}
+For every $n\ge2$, Theorem~\ref{thm:letters} holds over every
+number field $E$, with the same bounds.
+\end{theorem}
+
+\begin{proof}
+Call a class movable if it has the conclusion about expressions in
+Theorem~\ref{thm:letters} for all sufficiently large $X$, allowing
+constants depending on that class. Fix the center $\rho$ throughout. The movable classes form a rational
+subspace $U$ since only finitely many constants need to be combined
+in a linear combination. Work in $L^{\rm f}_n(E)/U$. We will show that
+all correlators vanish there.
+
+\hd{Dependence on real orders}
+Write $N=n+1$ and $r=r_1(E)$. Label the entries of a correlator
+by $0,\ldots,n$. By cyclic symmetry and \eqref{eq:corrmove}, changing
+one entry from $a$ to $b$ changes the class by an iterated integral
+with the other entries as letters. By Lemma~\ref{lem:letterpath}, this
+change is zero if at every real embedding the open interval traversed
+contains no other entry. In particular any repetition can be split by
+replacing one occurrence by a new field element sufficiently close to
+it at all real places. Thus we can assume the entries distinct.
+
+For distinct entries only their increasing orders at the $r$ real
+embeddings matter. Indeed two sets of coordinates with the same orders
+are joined at the real places by straight interpolation. The minimum
+gap between coordinates stays positive by finiteness and compactness.
+Subdivide finely, approximate the intermediate configurations by
+$E$-points using weak approximation, and between consecutive points
+change one coordinate at a time. Taking the step and errors less than
+one tenth of the minimum gap ensures that these moves are allowed.
+When $r=0$ there is no restriction. Every tuple of orders occurs by
+weak approximation. Denote the resulting class by $F(P)$, with
+$P=(P_v)_{v\ {\rm real}}$ a tuple of ordered lists of the $N$ labels.
+
+\hd{Averaging the distribution identity}
+The quadratic distribution identity \cite[Proposition 12, (15)]{CMRR}
+reads
+\[
+ \operatorname{Cor}(z_0^2,\ldots,z_n^2)
+ =\sum_{\epsilon_1,\ldots,\epsilon_n=\pm1}
+ \operatorname{Cor}(z_0,\epsilon_1z_1,\ldots,\epsilon_n z_n).
+\]
+Choose $z_i\in E^\times$ with strictly increasing absolute values
+in the orders $P_v$ at each real place and prescribe their signs
+there independently. Take the squares distinct. The left side has
+class $F(P)$. Average over all the prescribed signs. For each fixed
+summand the resulting signs of its entries are still independent
+uniform signs, across both labels and places. At one place the new
+order consists of the negative labels in reverse order followed by
+the positive labels in their original order. If $P'$ is obtained by
+this operation independently at every real place, then
+\begin{equation}\label{eq:fold}
+ F(P)=2^n\,\mathbb E F(P').
+\end{equation}
+The expectations are finite rational averages.
+
+\hd{Swapping the two smallest entries}
+Fix a single place $v$. Exchanging the first two labels in its input
+order leaves the distribution of $P'$ unchanged. Indeed, condition on
+the signs of every other label at $v$ and on all signs elsewhere.
+Between the reversed negative list of the remaining labels and their
+positive list, the first two labels appear consecutively. Of their
+four equally likely sign assignments, two give each possible order.
+Thus \eqref{eq:fold} makes $F(P)$ invariant under swapping the two
+smallest entries at one place, with all other orders fixed.
+
+\hd{Moving any adjacent pair to the front}
+Fix two adjacent labels at $v$. Represent the orders by distinct
+field elements. Call the smaller of the selected entries $a$ and the
+other $b$. Replace $a$ by $a'$ just above $b$ at $v$ without crossing
+any other entry, and close enough to $a$ at every other real place
+to preserve the order there. Weak approximation permits these choices.
+By cyclic symmetry the difference of the two correlators is, up to sign,
+\[
+ I(a;z_1,\ldots,z_n;a'),
+\]
+where one letter is $b$ and all others are unchanged. Choose $h\in E$
+strictly below $a$ at $v$ and above every entry less than $a$ there.
+At other real places choose $h$ below all entries, including $a'$.
+Use the coordinate change $T(x)=1/(h-x)$. By Lemma~\ref{lem:formaltransform}, with $T(\infty)=0$, the difference becomes
+\[
+ I\big(T(a);[T(z_1)]-[0],\ldots,[T(z_n)]-[0];T(a')\big).
+\]
+Here the bracket $[0]$ denotes an iterated integral letter. Expand in
+the letters and apply \eqref{eq:corrmove} to each term. Each term is
+the difference of two correlators with a common list of letters and
+variable entry $T(a)$ or $T(a')$. If several zero letters occur,
+separate them by the same small perturbations in the two lists as
+allowed in the first paragraph. Preserve all strict comparisons.
+
+At $v$ the map $T$ is increasing on either side of its pole and is
+negative on the right, positive on the left. Among entries on the right
+the three smallest candidates in order are $T(a),T(b),T(a')$.
+Every inserted zero is greater than all three. If the letter $T(b)$
+was discarded, the two lists have precisely the same order. If retained,
+the variable entry and $T(b)$ are the two smallest entries and exchange
+places. At every other real embedding all comparisons agree. Thus
+each difference vanishes in the quotient by the previous step.
+
+Adjacent transpositions independently generate the full set of orders
+at every real place. The value $F(P)$ is therefore constant. From
+\eqref{eq:fold} this constant equals $2^n$ times itself, and hence is
+zero. This proves the theorem. All the comparison choices in this
+argument are made before taking $X$ large. In particular the quotient
+argument uses only finite rational linear combinations, so it preserves
+the exponents in \eqref{eq:letterbounds} and the asserted bounds on
+the number of terms and the coefficients.
+\end{proof}
+
+\begin{theorem}[Multiple polylogarithms for Artin factors]\label{thm:artinletters}
+Let $E/\Q$ be finite Galois, $D=[E:\Q]$, and $n\ge2$. For every
+sufficiently large $X$ one rational sum $\xi_{n,X}$ of multiple
+polylogarithm symbols over $E$ with zero cobracket and the bounds of
+Theorem~\ref{thm:letters} for $\rho=1/2$ gives
+\[
+ p(g)=p_{\R}(\iota g\,\xi_{n,X}),\qquad
+ T_n(\chi)\simq\det M_n(W,p)
+ \quad\text{for every actual }\chi\in\Perm(G).
+\]
+The other conclusions of Theorem~\ref{thm:det} hold as well.
+\end{theorem}
+\begin{proof}
+Use the formal realization isomorphism \cite[Corollary 7.13]{KRS}.
+Choose $J,e$ as in Lemma~\ref{lem:one}. Represent $e_n(Je)$, scaled
+by the inverse of the rational comparison factor in
+\S\ref{sec:letters}, by a localized sum using Theorems
+\ref{thm:letters} and~\ref{thm:realletters}. In the totally real even-weight case $V_n(E)=0$
+and the empty sum suffices. All bounds
+are preserved by $G$. The asserted formula follows from the regulator
+comparison, Lemma~\ref{lem:one} and Theorem~\ref{thm:det}.
+\end{proof}
+
+For $G=S_d$, Corollary~\ref{cor:exact} again gives equality for all
+positive-rank irreducible blocks. The sums here are chosen separately
+in each weight, and their depths may exceed one. The Galois stability
+of the bounds in this application uses the rational center $1/2$.
+
+\begin{cor}[All number fields]\label{cor:allfields}
+Let $F$ be a number field of any signature. For every $n\ge2$ and all
+sufficiently large $X$, the determinant in \cite[Corollary C]{KRS} can
+be realized by sums over $F$ satisfying \eqref{eq:letterbounds}, with
+$D=[F:\Q]$, including the stated prime restrictions.
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{thm:realletters} to a fixed rational basis of
+$\ker(\delta\mid\mathcal G_n(F))$. This changes representatives while
+preserving all period coordinates of the classes.
+\end{proof}
+\section{A two-by-two determinant for an \texorpdfstring{$S_5$}{S5} field}\label{sec:quintic}
+
+Let $F=\Q(a)$ where $a^5=a+1$, let $E$ be the splitting field, and let
+$W$ be the four-dimensional standard representation. The discriminant
+of $T^5-T-1$ is $5^5-4^4=2869=19\cdot151$, squarefree.
+Modulo $3$ the polynomial is irreducible, as is checked by taking its
+gcd with $T^9-T$ and finding $1$. Modulo $2$ it is
+$(T^2+T+1)(T^3+T^2+1)$. Hence the Galois group contains a five-cycle
+and the cube of a permutation of type $(2,3)$, a transposition.
+Conjugating this transposition by the five-cycle gives the edges of
+a connected graph on five vertices and generates $S_5$. The field
+has signature $(1,2)$, also confirmed by \cite{LMFDB}.
+Complex conjugation is a double transposition, so the negative
+eigenspace in $W$ has dimension two. In this section $a$ denotes the
+field generator.
+
+Write $b=a-1$ and define
+\[
+ \xi_1=[a^{-4}],\qquad \xi_2=[ba^{-6}]+18[a^{-1}].
+\]
+Both $a$ and $b$ are units. The complements of these three arguments
+in order are $a^{-5},\,b^{-1}a^{-12},\,ba^{-1}$, by reduction modulo
+$T^5-T-1$. The coefficients of $a\wedge b$ in their respective
+boundaries are $0,-18,1$, so both sums are cycles.
+Let $\sigma_1,\sigma_2$ send $a$ to the two upper-half-plane roots,
+in order of decreasing real part. Put
+\[
+ R=(P_2(\sigma_i\xi_j))_{1\le i,j\le2}.
+\]
+\begin{prop}\label{prop:five}
+The two classes $\Psi_2(\xi_j)$ are a rational basis of $V_2(F)$ and
+\[
+ 8.289591914000<\det R<8.289591914001,\qquad
+ L(2,W)\simq \frac{\pi^4}{\sqrt{2869}}\det R .
+\]
+\end{prop}
+\begin{proof}
+The accompanying \texttt{expt/certify.py} checks the identities and
+the determinant bounds using integer interval arithmetic. Here are
+the details of the certificate. Center two disks at the complex rational
+approximations in the script, starting with $0.181232+1.083954i$
+and $-0.764884+0.352471i$, and use radius $\rho=10^{-48}$ with the
+full centers. For $f(T)=T^5-T-1$ each center $z$ satisfies
+$|z|<2$, $|f(z)|<\rho/2$ and $|f'(z)|>1$. Terms of Taylor degree at
+least two on the circle have total norm at most $131\rho^2$.
+Rouch\'e's theorem places one root in each disjoint disk, giving the
+two required embeddings and leaving one real root.
+
+Use $P_2(1/z)=P_2(1-z)=-P_2(z)$ to reduce the evaluations to
+$|z|<23/25$. There one has
+\[
+ P_2(z)=\Im\Li_2(z)+\log|z|\,\Im\log(1-z),\qquad
+ \log|z|=\operatorname{arctanh}\frac{|z|^2-1}{|z|^2+1}.
+\]
+The last series has argument of modulus less than $15/16$.
+Sum 440 terms in each series. For the first omitted power $k$ and
+radius bound $q<1$ the tails are at most $q^k/(k^j(1-q))$, with
+$j=2$ for the dilogarithm and $j=1$ otherwise. Rounding outwards on
+the grid $10^{-80}\Z$ gives the displayed bounds. For orientation,
+\[
+ R\simeq\begin{pmatrix}
+   0.8501714068&-17.1807255592\\
+   0.7643753799&-5.6964180091
+ \end{pmatrix}.
+\]
+Thus \eqref{eq:cmp} gives two independent classes in a space of rank two.
+Finally $L(s,W)=\zeta_F(s)/\zeta_\Q(s)$ by the permutation representation
+on the roots. Divide \eqref{eq:borel} by $\zeta_\Q(2)=\pi^2/6$.
+\end{proof}
+
+\hd{Numerical question}
+The separate script \texttt{expt/s5.py} computes $\zeta_F(2)$ using
+the prime ideal Euler factors and the Dedekind zeta functional equation.
+For reproducibility, let $A=\sqrt{2869}/(4\pi^{5/2})$ and
+$\Lambda(s)=A^s\Gamma(s)^2\Gamma(s/2)\zeta_F(s)$.
+The kernel
+\[
+ B(s)=\frac{(s-1/2)s(s-1)}{(s-2)(s+1)}
+\]
+is odd about $1/2$ and cancels the poles of $\Lambda$ at zero and one.
+The integral of $\Lambda(s)B(s)$ on $\Re s>2$ along a vertical line,
+divided by $2\pi i$, equals $\Lambda(2)$ by shifting to the reflected
+line. The two residues at $2,-1$ both equal $\Lambda(2)$.
+The code expands the zeta series on the original line and evaluates the
+inverse Mellin weight numerically by residues. At a cutoff of $21000$
+and internal precision of $248$ digits for the zeta calculation we find
+\[
+ L(2,W)\approx0.67258439899528609360766,\quad
+ \frac{\sqrt{2869}\,L(2,W)}{\pi^4\det R}
+ \approx 0.04461484837922621122342 .
+\]
+This suggests the exact rational factor $128/2869$. We have no proof
+of that value. The numerical Mellin calculation has no certified
+truncation error and plays no role in Proposition~\ref{prop:five}.
+
+\hd{What remains}
+Even an arbitrary supply of classical representatives for $K$-classes
+would leave a separate comparison of individual $L$-values and regulator
+determinants outside the known cases of Gross rationality. Conversely
+the multiple polylogarithm construction does not turn a primitive into
+a sum of depth-one symbols. These are distinct obstacles to the full
+strengthened conjecture.
+\clearpage
+\begin{thebibliography}{CMRR}
+\small
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+
+\bibitem[AL]{AL}
+\emph{Arithmetic localization on the $S$-unit equation}. AI-assisted
+research draft, 16 December 2026. Theorem 10.3 is used only as the
+hypothesis of Corollary~\ref{cor:common}.
+\bibitem[BD]{Bartel}
+A. Bartel and T. Dokchitser.
+\href{https://arxiv.org/abs/1405.6616}{Rational representations and permutation representations of finite groups}.
+Theorem 5.1 and Remark 5.2.
+\bibitem[BBDR]{BBDR}
+A. Besser, P. Buckingham, R. de Jeu and X.-F. Roblot.
+\href{https://math.univ-lyon1.fr/~roblot/resources/beilinson.pdf}{On the $p$-adic Beilinson conjecture for number fields}.
+\emph{Pure Appl. Math. Q.} \textbf{5} (2009), 375--434.
+\bibitem[BDG]{BDG}
+D. Burns, R. de Jeu and H. Gangl.
+\href{https://arxiv.org/abs/1101.5477}{On special elements in higher algebraic $K$-theory and the Lichtenbaum--Gross conjecture}.
+Numbering follows arXiv:1101.5477v1.
+\bibitem[CMRR]{CMRR}
+S. Charlton, A. Matveiakin, D. Radchenko and D. Rudenko.
+\href{https://arxiv.org/abs/2411.15071}{The Hopf algebra of formal multiple polylogarithms}.
+\emph{Int. Math. Res. Not.} (2026), rnaf361. Numbering follows arXiv:2411.15071.
+\bibitem[Cog]{Cog}
+J. W. Cogdell.
+\href{https://people.math.osu.edu/cogdell.1/Artin-www.pdf}{$L$-functions and non-abelian class field theory, from Artin to Langlands}.
+See pp.~14--15.
+\bibitem[Den]{Den}
+C. Deninger. Higher regulators and Hecke $L$-series of imaginary quadratic
+fields II. \emph{Ann. of Math.} (2) \textbf{132} (1990), 131--158.
+\bibitem[GR]{GR}
+A. B. Goncharov and D. Rudenko.
+\href{https://arxiv.org/abs/1803.08585}{Motivic correlators, cluster varieties and Zagier's conjecture on $\zeta_F(4)$}.
+arXiv:1803.08585, Theorem 1.2.
+\bibitem[KRS]{KRS}
+A. Kupers, D. Rudenko and I. Sierra.
+\href{https://arxiv.org/abs/2608.26392}{Mixed Tate motives over number fields}.
+arXiv:2608.26392 (2026). We use this preprint for the multiple
+polylogarithm results.
+\bibitem[LMF]{LMFDB}
+The LMFDB Collaboration.
+\href{https://www.lmfdb.org/NumberField/5.1.2869.1}{Number field 5.1.2869.1}.
+\bibitem[Ni]{Nickel}
+A. Nickel.
+\href{https://www.unibw.de/timor/mitarbeiter/univ-prof-dr-andreas-nickel/nickel/p-adic-Beilinson.pdf}{On the $p$-adic Beilinson conjecture and the equivariant Tamagawa number conjecture}.
+See (3.8), Conjecture 3.12 and Theorem 3.14.
+\bibitem[Va]{Val}
+E. Vallejo.
+\href{https://link.springer.com/content/pdf/10.1023/A:1008795704190.pdf}{Plane partitions and characters of the symmetric group}.
+\emph{J. Algebraic Combin.} \textbf{11} (2000), 79--88.
+\bibitem[ZG]{ZG}
+D. Zagier and H. Gangl.
+\href{https://people.mpim-bonn.mpg.de/zagier/files/mpim/00-9/fulltext.pdf}{Classical and elliptic polylogarithms and special values of $L$-series}.
+MPIM preprint 2000-9, \S\S2 and 5.
+\end{thebibliography}
+\end{document}
+\end{document}

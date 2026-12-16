@@ -1,0 +1,7 @@
+Primes: (2, 3, 5, 7, 11, 13, 17, 19)
+Reduced arguments in (1/4,3/4) with denominator <= 361: 729
+Weight 1: 8 prime logarithms
+Weight 2: 28 + 0 = 28 independent columns
+Weight 3: 168 + 1 = 169 independent columns
+Weight 4: 630 + 8 = 638 independent columns
+All finite rank checks passed.
