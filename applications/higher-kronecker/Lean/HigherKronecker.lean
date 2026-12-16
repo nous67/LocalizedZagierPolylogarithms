@@ -55,7 +55,7 @@ theorem diagram_sum (r : V →ₗ[ℚ] target H i) (g : NativeQuot H standard i 
 
 def sign (i : ℕ) : ℝ := (-1 : ℝ) ^ ((i+1)/2)
 
-private theorem normalize (i : ℕ) (D d z p : ℝ)
+theorem normalize (i : ℕ) (D d z p : ℝ)
     (he : ((-1:ℝ)^(i+1)/2) * d =
       sign i * ((i+1).factorial : ℝ) / (2*Real.pi)^(i+1) * p)
     (hf : z = (-1:ℝ)^(i+1) * (2*Real.pi)^(2*(i+2)-1) * D /

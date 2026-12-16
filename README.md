@@ -29,10 +29,12 @@ The four research drafts below have **partial Lean formalizations**. Each guide 
 
 | Preprint | Relationship to the main result | Lean and review notes |
 | --- | --- | --- |
-| [A higher Kronecker limit formula](applications/higher-kronecker/paper/Higher-Kronecker.pdf) | Applies the main localized basis theorem to one special regulator vector over the Hilbert class field. | [Character descent and the formula](applications/higher-kronecker/) |
-| [Arithmetic localization on the S-unit equation](applications/arithmetic-localization/paper/Arithmetic-Localization.pdf) | Extends the product argument to polynomial relations at a common prime cutoff and proposes simultaneous representatives. | [Cubic ideal, transfer and cycles](applications/arithmetic-localization/) |
-| [Integral depth one with a common prime cutoff](applications/common-prime-cutoff/paper/Common-Prime-Cutoff.pdf) | Uses the same restriction method to test motivic generation over localizations of the integers. | [Valuations, rank and generation](applications/common-prime-cutoff/) |
-| [Artin L-values from one Galois orbit](applications/artin-regulators/paper/Artin-Regulators.pdf) | Separates character blocks. The common sum in weights 2–4 uses a separate argument. The localized finite-range version uses arithmetic localization. | [Orbits, squares and the quintic](applications/artin-regulators/) |
+| [A higher Kronecker limit formula](applications/higher-kronecker/paper/Higher-Kronecker.pdf) | Combines character descent and the simultaneous construction with a proof of the binary theta functional equation. | [Character descent and the formula](applications/higher-kronecker/) |
+| [Arithmetic localization on the S-unit equation](applications/arithmetic-localization/paper/Arithmetic-Localization.pdf) | Studies polynomial relations at a common prime cutoff. The midpoint case of simultaneous representation follows from the main project’s arithmetic inputs. | [Cubic ideal, transfer and cycles](applications/arithmetic-localization/) |
+| [Integral depth one with a common prime cutoff](applications/common-prime-cutoff/paper/Common-Prime-Cutoff.pdf) | Derives real column independence from the common grid restriction for bounded triples. | [Valuations, rank and generation](applications/common-prime-cutoff/) |
+| [Artin L-values from one Galois orbit](applications/artin-regulators/paper/Artin-Regulators.pdf) | Proves square spanning in the rational five-term quotient and applies simultaneous representatives to orbit determinants. | [Orbits, squares and the quintic](applications/artin-regulators/) |
+
+**Shared consequence.** For any finite range of weights starting at 2, one finitely supported rational sum can represent an arbitrary tuple of target classes. A single finite set of allowed arguments works for every tuple near $1/2$ and for every sufficiently large prime cutoff. The [proof and hypotheses](applications/arithmetic-localization/Midpoint.md) explain why this follows without a new uniform counting estimate.
 
 [How the modules fit together and how to add a result](applications/README.md)
 

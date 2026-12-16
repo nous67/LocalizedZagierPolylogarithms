@@ -6,12 +6,12 @@ Each folder contains a paper, a guide matching its claims to Lean declarations a
 
 | Result | Start with | Main remaining input |
 | --- | --- | --- |
-| [Higher Kronecker](higher-kronecker/) | [from_zagier](higher-kronecker/Lean/HigherKronecker.lean) and [Characters.special](higher-kronecker/Lean/KroneckerCharacters.lean) | Arithmetic character ratios, regulator conventions and partial zeta functional equation |
-| [Arithmetic localization](arithmetic-localization/) | [criterion](arithmetic-localization/Lean/LocalizationCriterion.lean) and [gridOfMarginals](arithmetic-localization/Lean/MatrixTransfer.lean) | Uniform estimates and grids at large cutoffs |
-| [Common prime cutoff](common-prime-cutoff/) | [full_rank](common-prime-cutoff/Lean/CommonColumns.lean) and [generate](common-prime-cutoff/Lean/CommonGeneration.lean) | Prescribed-factor estimates and motivic realization of the tests |
-| [Artin regulators](artin-regulators/) | [three_weights and localized_orbits](artin-regulators/Lean/ArtinCycles.lean) | General odd returns, comparison theorems and the arithmetic determinant inputs |
+| [Higher Kronecker](higher-kronecker/) | [ordinary_binary](higher-kronecker/Lean/KroneckerMellin.lean) | Ideal-class interpretation of the binary series, regulator ratios and arithmetic comparisons |
+| [Arithmetic localization](arithmetic-localization/) | [simultaneous_cutoff](arithmetic-localization/Lean/WindowCutoff.lean) and [exact_of_padded](arithmetic-localization/Lean/LocalizationFaces.lean) | Uniform counts for growing polynomial spaces and general windows |
+| [Common prime cutoff](common-prime-cutoff/) | [rank_eventually and generate_at](common-prime-cutoff/Lean/CommonCutoffRank.lean) | Prescribed-factor estimates and motivic realization of the tests |
+| [Artin regulators](artin-regulators/) | [Presentation.squares](artin-regulators/Lean/ArtinPresentation.lean) and [window_orbits](artin-regulators/Lean/ArtinWindow.lean) | Arithmetic comparisons, character lattices and determinant inputs |
 
-The main project supplies `SourceZagier` to Higher Kronecker and `FiniteANOVATransfer` to arithmetic localization. The cutoff argument imports arithmetic localization’s polynomial and grid results. The Artin application uses its simultaneous-cycle result for the arbitrary-range version. The main project builds independently of this directory.
+The [midpoint argument](arithmetic-localization/Midpoint.md) uses the main project’s integral boundary and its simultaneous separation of period rows. It supplies the common sum to Higher Kronecker and the classical Artin formulas. The prime cutoff paper instead uses the [interpolation argument](arithmetic-localization/Lean/LocalizationBoxes.lean) for a growing set of prime coordinates. The main project builds independently of this directory.
 
 ## Reproduce the checks
 

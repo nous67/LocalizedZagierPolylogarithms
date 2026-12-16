@@ -10,16 +10,32 @@
 | --- | --- |
 | §3, valuation relations | [CommonPrimeCutoff.lean](Lean/CommonPrimeCutoff.lean) proves `orders_locus` for Mathlib’s rational $p$-adic valuations at actual primes. An expression affine in the second set of variables which vanishes on the cubic locus has zero coefficients. |
 | §2, first family of columns | `recover` reads each coefficient of a bracket column using the minimum index of its multiset. Repeated indices in the tail are allowed. [CommonGrid.lean](Lean/CommonGrid.lean) computes the alternating entries and their degree. |
-| §§2–3, full rank | [CommonColumns.lean](Lean/CommonColumns.lean) proves `full_rank` for finite lists of the two families (2)–(3), indexed by brackets and by a period row with a multiset tail. It assumes `Covers` for the observations consisting of the constant row and the period rows. |
-| Proposition 2.1, passage to generators | `span_of_tests` obtains rational spanning from independent real tests and an upper bound on dimension. [CommonGeneration.lean](Lean/CommonGeneration.lean) proves `generate` by induction on degree, assuming the test maps on each quotient, the dimension and rank bounds, generation in low degrees and decomposability of the kernel. |
+| §3, interpolation | [CommonFaces.lean](Lean/CommonFaces.lean) and [CommonPaired.lean](Lean/CommonPaired.lean) prove column independence from two families of translated grids. This argument uses [box interpolation](../arithmetic-localization/Lean/LocalizationBoxes.lean) and works for arbitrary outside valuations. The [earlier proof](Lean/CommonColumns.lean) uses the full cubic locus. |
+| §3, admissible triples | [CommonPadding.lean](Lean/CommonPadding.lean) reserves three small primes including 2 if needed. [CommonTriple.lean](Lean/CommonTriple.lean) checks support, parity, coprimality and size. [CommonShifts.lean](Lean/CommonShifts.lean) computes the actual valuations, and [CommonBalanced.lean](Lean/CommonBalanced.lean) supplies the interpolation families. |
+| Proposition 3.1, passage to rational samples | [CommonPoints.lean](Lean/CommonPoints.lean) proves the unit conditions and the height after reduction. [CommonProducts.lean](Lean/CommonProducts.lean) evaluates orders at grid solutions. [CommonSolution.lean](Lean/CommonSolution.lean) translates the restriction on solutions of $aA+bB=cC$ to the interpolation argument. |
+| §3, asymptotic cutoff | [CommonHeight.lean](Lean/CommonHeight.lean) absorbs the fixed constants and exponential factor into one power of $X$. [CommonPrimes.lean](Lean/CommonPrimes.lean) indexes all primes through $X$ and uses the first $n+3$ primes for balancing. |
+| Proposition 2.1, rank and generation | [CommonCutoffRank.lean](Lean/CommonCutoffRank.lean) proves `rank_eventually` and `generate_at`. The latter uses [rational descent](Lean/CommonGrid.lean) and [induction on degree](Lean/CommonGeneration.lean). |
 
-The grid hypothesis uses [arithmetic localization](../arithmetic-localization/Lean/LocalizationCriterion.lean). The common proof of [matrix restriction](../arithmetic-localization/Lean/MatrixTransfer.lean) also applies to a single output row.
+## The remaining counting hypothesis
+
+For fixed $n\ge2$, block length $r$ and constant $C>0$, `rank_eventually` proves that at every sufficiently large integer $X$, `RestrictionAt` implies full column rank on rational points with
+
+$$
+0<x<1,\quad |x-1/2|<\eta,\quad
+H_{\mathbb Q}(x)\le X^{n(n+1)+r+2}.
+$$
+
+Both $x$ and $1-x$ have order zero at primes larger than $X$. The same implication therefore applies at prime cutoffs. The hypothesis in [CommonPrimes.lean](Lean/CommonPrimes.lean) requires a common product grid outside each prescribed set of at most $n+3$ primes. Its third block product must be bounded by $C(X\exp((\log X)^{7/10}))^r$. On that grid, the [restriction in equation (5)](Lean/CommonSolution.lean) must hold for all bounded admissible triples. The formal statement only uses the upper size bound, smoothness, avoidance, a product point and the restriction. It does not require disjoint prime supports across positions.
+
+## Why two placements of a prime suffice
+
+After interpolating away the balancing exponents, place every prescribed prime in the first coefficient. Then move just $i$ to the denominator. Interpolate the original exponents so the two assignments give the same first valuation vector $u$. Their second vectors differ by $u_i e_i$, since the prescribed primes are absent from the product factors. Subtraction isolates $u_i F_i(u)$ on the face. This polynomial has degree at most $n$. On any face missing $i$ take the outside coordinate $u_i=0$. [Finite differences](../arithmetic-localization/Lean/LocalizationTransfer.lean) now give $X_iF_i=0$ identically, hence $F_i=0$. The period rows need only the first placement. This proof permits different tail degrees in the same relation.
 
 ## What still needs review or formalization
 
-* Identify the concrete motivic algebra and quotient maps, prove the free Lie dimension bound, and construct the tangent tests of Lemma 2.2 with the correct signs and period factors.
-* Prove the continuum estimate, the factor laws and the uniform count of Proposition 6.2 with prescribed factors. Construct Proposition 3.1’s grids with the same support for all required choices and establish the height and window bounds. The grid criterion in Lean is at a fixed cutoff.
-* Instantiate the real period rows with the specific odd single-valued polylogarithms. Their analytic independence enters the restriction estimate.
+* Establish `RestrictionAt` uniformly for the period rows in the paper. This requires the continuum estimate, factor laws and prescribed-factor count of Proposition 6.2, plus their transfer to the common grid. The threshold for this input may depend on the window.
+* Instantiate the odd single-valued polylogarithms and verify their analytic independence in the restriction argument.
+* Construct the concrete motivic algebra, graded pieces and quotient maps. Prove the free Lie dimension bound and the tangent evaluations in Lemma 2.2, including signs and periods. Supply the degree-one generators and the kernel condition in `generate_at`.
 
 ## Cutoff 19
 
