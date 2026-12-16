@@ -36,6 +36,8 @@ The four research drafts below have **partial Lean formalizations**. Each guide 
 
 **Shared consequence.** For any finite range of weights starting at 2, one finitely supported rational sum can represent an arbitrary tuple of target classes. A single finite set of allowed arguments works for every tuple near $1/2$ and for every sufficiently large prime cutoff. The [proof and hypotheses](applications/arithmetic-localization/Midpoint.md) explain why this follows without a new uniform counting estimate.
 
+**Shared counting problem.** The [uniform counting guide](applications/arithmetic-localization/Counting.md) connects the two cutoff papers. It identifies the remaining hypotheses of both counting formulas and explains how the [complete character sum estimates at higher prime powers](applications/arithmetic-localization/PrimePowers.md) enter the proof.
+
 [How the modules fit together and how to add a result](applications/README.md)
 
 ## Verification

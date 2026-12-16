@@ -1,10 +1,12 @@
 # Arithmetic localization on the S-unit equation
 
-[Preprint](paper/Arithmetic-Localization.pdf) · [Lean](Lean/) · [Finite check](checks/check_rank.py) · [Project](../../README.md)
+[Preprint](paper/Arithmetic-Localization.pdf) · [Lean](Lean/) · [Counting guide](Counting.md) · [Prime powers](PrimePowers.md) · [Finite check](checks/check_rank.py) · [Project](../../README.md)
 
 At a finite prime, the valuations $u$ of $x$ and $v$ of $1-x$ obey $uv(u-v)=0$. The paper asks whether these cubics generate **all** polynomial relations of bounded degree on a restricted set of arithmetic points once the prime cutoff is large. Its matrix version allows coefficients depending on the archimedean point.
 
 **A shared result for the other papers.** The [midpoint proof of Theorem 10.3](Midpoint.md) gives one rational cycle for a whole tuple of target classes under the original Zagier inputs. Its support can be chosen from a fixed finite set for every sufficiently large cutoff. This bypasses the general polynomial theorem for the midpoint applications.
+
+**Uniform counting.** [Proposition 5.2](Counting.md) and the corresponding [rational count](../common-prime-cutoff/Lean/RationalCount.lean) now have a common conditional proof. The construction of the laws and several estimates for them remain open. [CompleteLocal.lean](Lean/CompleteLocal.lean) proves both character sum bounds for residual exponent at least two.
 
 ## What the Lean proofs establish
 
@@ -15,6 +17,10 @@ At a finite prime, the valuations $u$ of $x$ and $v$ of $1-x$ obey $uv(u-v)=0$. 
 | §2, interpolation | [LocalizationGrid.lean](Lean/LocalizationGrid.lean) checks substitution into a polynomial of bounded degree and interpolation along lines. `Reach` records what follows from $n+1$ distinct samples. Extrapolated points need not solve the original arithmetic equation. |
 | Theorem 1.1 at a fixed cutoff | [LocalizationCriterion.lean](Lean/LocalizationCriterion.lean) proves `exact_of_grids` and the two directions of `criterion`. The latter requires a degree-one logarithm model, the sample identities, surjectivity on the local locus and a construction of covering grids when the archimedean test passes. |
 | §2, balancing and prime directions | [LocalizationBoxes.lean](Lean/LocalizationBoxes.lean) removes the three balancing exponents and then interpolates the original parameters. [LocalizationFaces.lean](Lean/LocalizationFaces.lean) proves that these padded families cover every required face, including free unit coordinates and extra prescribed primes. |
+| §4, prime powers | [PrimePowers.md](PrimePowers.md) gives the hypotheses, complete sums and a proof by polynomial division in the original ring of integers. |
+| §§5–6, counting and localization | [UniformConditional.lean](Lean/UniformConditional.lean) handles moving parameters, conditioning and continuous tests. [CanonicalArcs.lean](Lean/CanonicalArcs.lean) constructs the arcs and [CanonicalSeparation.lean](Lean/CanonicalSeparation.lean) proves disjointness for a sufficiently long block. |
+| §§7–8, evaluating the count | [CanonicalCount.lean](Lean/CanonicalCount.lean) derives the count from explicit estimates. The proof includes [the moment reduction](Lean/SectionMoments.lean), [simultaneous control of centers](Lean/AdmittedPeriods.lean), [uniform singular series estimates](Lean/EulerUniform.lean) and [integration in trace coordinates](Lean/TraceIntegral.lean). |
+| §9, transfer from original laws | [CountTransfer.lean](Lean/CountTransfer.lean) constructs the grid from count estimates, cylinder mass ratios, a comparison with the continuum kernel and a quantitative lower bound. |
 | §9, matrix restriction | [MatrixTransfer.lean](Lean/MatrixTransfer.lean) uses the original [finite decomposition](../../localized-polylogarithms/Lean/FiniteANOVATransfer.lean) and [marginal estimates](../../localized-polylogarithms/Lean/MarginalControl.lean). `gridOfMarginals` constructs the restriction property from positive corrected masses, conditional counts, a comparison error and a lower bound on the **sum** of row kernels. |
 | Theorem 10.3, descent | [SimultaneousCycles.lean](Lean/SimultaneousCycles.lean) proves that real spanning of pure period targets gives surjectivity on rational simultaneous cycles. It uses flatness for the kernel of the combined boundary and faithful flatness for the final descent. It requires injective real boundary and regulator coordinates and a comparison on rational cycles. |
 | Theorem 10.3, midpoint windows | [WindowPublished.lean](Lean/WindowPublished.lean) proves simultaneous integral representation up to a single positive multiple. [WindowCutoff.lean](Lean/WindowCutoff.lean) proves the prime restrictions on $x,1-x$ and height exponent one uniformly in the target tuple. See the [proof guide](Midpoint.md) for the separation argument. |
@@ -22,7 +28,7 @@ At a finite prime, the valuations $u$ of $x$ and $v$ of $1-x$ obey $uv(u-v)=0$. 
 
 ## What still needs review or formalization
 
-* For Theorems 1.1 and 2.1, construct the number-field grids uniformly as the prime set grows. This requires the continuum lower bound in Proposition 3.1, factor laws and conditional counts in Propositions 5.1–5.2, and the transfer estimates. Verify the number-field coefficient, height and window bounds in the same construction. The interpolation step needs one fixed outside assignment per face.
+* For Theorems 1.1 and 2.1, construct the number-field grids uniformly as the prime set grows. This requires the continuum lower bound in Proposition 3.1, factor laws in Proposition 5.1, and the [remaining inputs to the count and transfer](Counting.md#remaining-work-in-proof-order). Verify the number-field coefficient, height and window bounds in the same construction. The interpolation step needs one fixed outside assignment per face.
 * For §10 in arbitrary windows, establish the full matrix restriction and tensor identifications, or extend the separation method beyond the midpoint. The main project's regulator comparison inputs remain explicit.
 * The converse contraction criterion and the weight-two comparison with the five-term presentation are open here. The motivic application in §12 has further requirements described in [Common prime cutoff](../common-prime-cutoff/).
 

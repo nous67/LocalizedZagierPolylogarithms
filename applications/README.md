@@ -7,11 +7,13 @@ Each folder contains a paper, a guide matching its claims to Lean declarations a
 | Result | Start with | Main remaining input |
 | --- | --- | --- |
 | [Higher Kronecker](higher-kronecker/) | [ordinary_binary](higher-kronecker/Lean/KroneckerMellin.lean) | Ideal-class interpretation of the binary series, regulator ratios and arithmetic comparisons |
-| [Arithmetic localization](arithmetic-localization/) | [simultaneous_cutoff](arithmetic-localization/Lean/WindowCutoff.lean) and [exact_of_padded](arithmetic-localization/Lean/LocalizationFaces.lean) | Uniform counts for growing polynomial spaces and general windows |
-| [Common prime cutoff](common-prime-cutoff/) | [rank_eventually and generate_at](common-prime-cutoff/Lean/CommonCutoffRank.lean) | Prescribed-factor estimates and motivic realization of the tests |
+| [Arithmetic localization](arithmetic-localization/) | [Counting guide](arithmetic-localization/Counting.md), [simultaneous_cutoff](arithmetic-localization/Lean/WindowCutoff.lean) and [exact_of_padded](arithmetic-localization/Lean/LocalizationFaces.lean) | Factor laws, analytic estimates and continuum restriction for general windows |
+| [Common prime cutoff](common-prime-cutoff/) | [Count.common](common-prime-cutoff/Lean/RationalCount.lean) and [rank_eventually](common-prime-cutoff/Lean/CommonCutoffRank.lean) | Uniform estimates for the same laws, continuum restriction and motivic realization |
 | [Artin regulators](artin-regulators/) | [Presentation.squares](artin-regulators/Lean/ArtinPresentation.lean) and [window_orbits](artin-regulators/Lean/ArtinWindow.lean) | Arithmetic comparisons, character lattices and determinant inputs |
 
 The [midpoint argument](arithmetic-localization/Midpoint.md) uses the main project’s integral boundary and its simultaneous separation of period rows. It supplies the common sum to Higher Kronecker and the classical Artin formulas. The prime cutoff paper instead uses the [interpolation argument](arithmetic-localization/Lean/LocalizationBoxes.lean) for a growing set of prime coordinates. The main project builds independently of this directory.
+
+Both cutoff papers use [one conditional count](arithmetic-localization/Counting.md). The [prime-power argument](arithmetic-localization/PrimePowers.md) proves a local estimate needed for the construction of the laws. The guides list the additional estimates needed for the global count.
 
 ## Reproduce the checks
 
