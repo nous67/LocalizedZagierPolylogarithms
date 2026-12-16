@@ -58,18 +58,18 @@ The proof uses the [integer annihilator bound](../../localized-polylogarithms/Le
 
 [Lifts.from_pointwise](Lean/GroupLimit.lean) supplies `grouped` at the scales of §6. In this argument $A_i$ are the frozen coefficients, $\mathfrak q$ is the exact conductor of a center, $D_i=N\gcd(\mathfrak q,(A_i))$, and $U=L^\Delta$. At a large point outside the full arcs it suffices to find a center and offset with
 
-$
+$$
 N\mathfrak q\,H(\beta)\le X^{3K+2},\qquad
 |F_1|^2 N\mathfrak q\,H(\beta)\le U D_1.
-$
+$$
 
 [OutsideCofactor.lean](Lean/OutsideCofactor.lean) proves that being outside the arcs implies $|F_1|^2\le U/(D_2D_3 L^B)$. [GcdGroups.lean](Lean/GcdGroups.lean) collects all witnesses with the same last two gcd ideals and intersects with this pointwise bound. These sets are measurable even when the witnesses are nonunique.
 
 For each of blocks 2 and 3, [LiftCollision.lean](Lean/LiftCollision.lean) proves that two lifted images over the same torus point agree. The key inequality compares the project's [trace separation](../../localized-polylogarithms/Lean/TraceSeparation.lean) constant with $(2/Y)^d N(A_i) X^{6K+4}$. The latter tends to zero if $N(A_i)\le X^K$ and $Y^d\ge X^{7K+5}$. Using [FiberCount](../../localized-polylogarithms/Lean/FiberCount.lean) and [HitTransport](../../localized-polylogarithms/Lean/HitTransport.lean), [LocalSquares.lean](Lean/LocalSquares.lean) bounds the number of preimages by $D_i$ and proves (31) on each group $E$,
 
-$
+$$
 Y^d\int_E |F_i|^2\le U D_i.
-$
+$$
 
 The local atom bound used here is $U N(A_i)/Y^d$. The low-frequency calculation in [OutsideEnergy.lean](Lean/OutsideEnergy.lean) uses $UZ/Y^d$, where $Z$ is the scale in the threshold $1/(XZ^2)$ for $|F_1|^2$. Both require total absolute mass at most one.
 
