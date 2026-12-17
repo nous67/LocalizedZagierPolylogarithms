@@ -2,7 +2,7 @@
 
 [Arithmetic Localization, Proposition 5.2](paper/Arithmetic-Localization.pdf#page=17) · [Common Prime Cutoff, Proposition 6.2](../common-prime-cutoff/paper/Common-Prime-Cutoff.pdf#page=16) · [Application index](../README.md)
 
-**Status.** Lean proves both counting formulas from explicit analytic and arithmetic inputs. It also proves several of the estimates used to obtain those inputs, including the complete sums at prime powers with residual exponent at least two. The construction of the factor laws and the remaining estimates for those laws are open. Neither full proposition follows yet from the paper's starting data alone.
+**Status.** Lean proves the two formulas conditional on explicit inputs. The [assignment and outside-integral proof](Assignment.md) now starts from a weighted candidate set, constructs separated laws and proves the estimates needed outside the full arcs. Constructing the initial candidates, evaluating the contribution on the arcs and identifying the surface functional remain open.
 
 ## What the theorem counts
 
@@ -20,28 +20,29 @@ for every $i$ with $X_i$ above that threshold. Both the series and the archimede
 | --- | --- |
 | [Condition.conditional](Lean/UniformConditional.lean) | The displayed statement for all continuous tests, assuming product tests, the Fourier estimates and an identified positive archimedean functional of bounded mass. |
 | [CommonPrimeCutoff.Count.common](../common-prime-cutoff/Lean/RationalCount.lean) | Specialization to $F=\mathbb Q$, with the integer equation, scale $Y$ and the Euler product over ordinary primes. [RationalEuler.lean](../common-prime-cutoff/Lean/RationalEuler.lean) checks the correspondence of primes, norms and divisibility. |
-| [Frequency.Canonical.uniform](Lean/CanonicalCount.lean) | Product-test estimate for an explicit choice of arcs, in terms of a reference Fourier integral. The constructor `estimates` supplies the abstract [Frequency.Estimates](Lean/UniformCount.lean) required by `Condition.Input`. |
+| [Assignment.Experiment.outside](Lean/OutsideTheorem.lean) | Uniform outside-integral estimate and regularity at the original block lengths, for the three blocks constructed from a common assignment. |
+| [Frequency.Factors.uniform](Lean/FactorCount.lean) | Product-test count from the position, moment and continuous-model inputs below. The constructor `Factors.estimates` supplies the [Frequency.Estimates](Lean/UniformCount.lean) required by `Condition.Input`. |
 | [gridOfCounts](Lean/CountTransfer.lean) | A finite transfer from estimates on prescribed marginals to the matrix restriction under the continuum lower bound, a comparison of masses and the stated sampling hypotheses. |
 
 [ConditionalDraw.lean](Lean/ConditionalDraw.lean) defines the count as a finite sum divided by the probability of the prescription **before** imposing the equation. [IndependentBlock.lean](Lean/IndependentBlock.lean) proves that this normalization leaves exactly the product law on the free positions. The third coefficient is stored with a minus sign. Both the original triple and the triple after multiplying by prescribed factors must satisfy [MainData.Coeff](../../localized-polylogarithms/Lean/MainData.lean), including pairwise coprimality and divisibility of the product by every prime of norm two.
 
 ## How to supply the inputs
 
-Use a single type of indices $i$ that includes every admissible choice. The filter `comap X atTop` expresses uniformity across the fibers, even infinite ones. For each product test, construct [Canonical.Inputs](Lean/CanonicalCount.lean). Here $L=\log X$, $H$ is the trace height in §6 and $B$ denotes the paper's $B_*$.
+Use a single type of indices $i$ including every admissible choice. The filter `comap X atTop` expresses uniformity across the fibers, even infinite ones. For each product test construct [Factors.Inputs](Lean/FactorCount.lean). Here $L=\log X$, $E$ is the loss exponent per position, $H$ is the trace height in §6 and $B$ denotes the paper's $B_*$. The [earlier constructor](Lean/CanonicalCount.lean) remains available for a direct proof from grouped estimates.
 
 | Field | Required evidence | Checked tools |
 | --- | --- | --- |
-| `arithmetic` | A fixed bound $J$ on the original prime support, the roughness and smoothness of prescribed factors, and $N(A_1 A_2 A_3)\le X^{3K}$ for the frozen coefficients. | [PrescribedPrimes.lean](Lean/PrescribedPrimes.lean) derives the support conditions when at most $2n$ prescribed ideals each have $\Omega\le20\log L$ and prime norms in $(\exp\sqrt L,X]$. The product identity is an equality of ideals. |
-| `shape` | Choose [the full arcs](Lean/CanonicalArcs.lean) and $Y\ge X^{6K+4}$. | [BlockLength.lean](Lean/BlockLength.lean) proves compatibility with (23) for all sufficiently large block lengths. [CanonicalSeparation.lean](Lean/CanonicalSeparation.lean) supplies disjointness. |
-| `grouped` | The [pointwise inverse estimate (30)](Lean/LargeApproximation.lean) at large points, the two product-atom bounds for each of the other blocks and the scale and arithmetic conditions in [GroupLimit.lean](Lean/GroupLimit.lean). | [Lifts.from_pointwise](Lean/GroupLimit.lean) constructs the measurable cover and proves the local square estimates. For $B\ge 3\Delta+2J_1+4$, [OutsideDecay.lean](Lean/OutsideDecay.lean) bounds the omitted contribution by $L^\Delta/\sqrt X+L^{-2}$. |
-| `blocks` | Avoidance of the primes of the period and [BlockBounds](Lean/SectionMoments.lean) for each of the three shifted blocks at $H(\beta)\le L^B$. | [ConductorRange.lean](Lean/ConductorRange.lean) restricts the necessary primitive conductors. [WindowMoments.lean](Lean/WindowMoments.lean) supplies the moment estimates from the transform inputs described below. |
+| `frozen` | Bounded original support and a list of at most $2n$ prescribed ideals with $\Omega\le20\log L$ and prime norms in $(\exp\sqrt L,X]$. Their product multiplies the original coefficient ideal to the frozen one. | [Experiment.support](Lean/ThreeBlocks.lean) constructs these data. [Frozen.allowed](Lean/FrozenEvidence.lean) gives the moving prime support estimates. |
+| `factors` | The [three free blocks](Lean/FreeBlocks.lean), their box and one-position mass bounds, and the scale and arc definitions. | [Experiment.blocks](Lean/TrialFromPositions.lean) constructs these from [assigned position laws](Assignment.md) at the [paper's scales](Lean/PaperScales.lean). [Factors.section_six](Lean/FrozenEvidence.lean) derives regularity and grouping. |
+| `budget` | With $\Delta=rE+1$ and $J_1=4J+80n$, take $B\ge 3\Delta+2J_1+4$. | [OutsideDecay.lean](Lean/OutsideDecay.lean) gives the bound $L^\Delta/\sqrt X+L^{-2}$. [Experiment.outside](Lean/OutsideTheorem.lean) also permits any larger $\Delta$ if $B$ is adjusted. |
+| `moments` | Avoidance of the primes of the period and [BlockBounds](Lean/SectionMoments.lean) for each of the three shifted blocks at $H(\beta)\le L^B$. | [ConductorRange.lean](Lean/ConductorRange.lean) restricts the necessary primitive conductors. [WindowMoments.lean](Lean/WindowMoments.lean) supplies the moment estimates from the transform inputs described below. |
 | `measurable`, `decay`, `convergence` | A measurable continuous-model term $g_i(\beta)$ bounded by $M(\beta)^3$, with the product of the three discrete principal transforms approaching $g_i(\beta)$ at each fixed $\beta$. The limit is uniform in the moving data. | [TraceIntegral.lean](Lean/TraceIntegral.lean) proves integrability of $M^3$ for $M=C H^{-1/2}$ in the project's trace-dual coordinates, using [HeightIntegral.lean](Lean/HeightIntegral.lean) at real and complex places. [ArcLimits.lean](Lean/ArcLimits.lean) applies dominated convergence to the difference. |
 
 For the final passage to continuous tests, identify $\int g_i=I_i(f)$ by Fourier inversion, supply positivity and a uniform bound on $I_i(1)$, and exhibit a multiplicatively closed family of block tests containing $1$ whose real algebra separates points. [DenseCounts.lean](Lean/DenseCounts.lean) obtains the discrete mass bound from the constant test and applies Stone–Weierstrass. The identification with the draft's surface measure is still required.
 
 ## Four proof choices
 
-### Arcs with a longer block
+### Full arcs at the original block length
 
 [SignedCount.lean](Lean/SignedCount.lean) uses exact Fourier inversion on the project's torus. At offset $\beta$, the denominator $\mathfrak q$ is selected if some nonzero auxiliary ideal $\mathfrak D$ satisfies
 
@@ -52,7 +53,7 @@ $$
 
 Each denominator occurs once even when there are many witnesses. Taking $\mathfrak D=\mathfrak q$ gives the entire range $N\mathfrak q\le L^B/H(\beta)$ needed later. [ArcShapes.lean](Lean/ArcShapes.lean) integrates compact sets that may vary with the denominator.
 
-The proof uses the [integer annihilator bound](../../localized-polylogarithms/Lean/TorusSeparation.lean) for a pair of torus points. Its gap condition holds eventually because the denominator norms are at most $L^B X^{3K}$ and the coordinate radii are at most a field constant times $L^B$. With $T^d\ge X$ and $Y=X^{D/d}T^r$, it suffices to take $D\ge0$ and $r\ge d(6K+4)$. This is an **extra choice of block length** for general number fields. The proof covers the application where $r$ is free. It gives no separation result for shorter $r$ satisfying only the original (23).
+[RationalTorus.lean](Lean/RationalTorus.lean) represents every center of nonzero conductor by a field element in trace-dual coordinates. The same uniqueness argument used for the local square bounds, with multiplier one, proves disjointness in [TraceRegular.lean](Lean/TraceRegular.lean) when $Y^d\ge X^{7K+5}$. At $Y=X^{D/d}T^r$ this follows from $r\ge100K$ in the paper's range. The [integer-annihilator proof](Lean/CanonicalSeparation.lean) remains available for longer blocks.
 
 ### Two gcd labels suffice for the large frequencies
 
@@ -73,7 +74,7 @@ $$
 
 The local atom bound used here is $U N(A_i)/Y^d$. The low-frequency calculation in [OutsideEnergy.lean](Lean/OutsideEnergy.lean) uses $UZ/Y^d$, where $Z$ is the scale in the threshold $1/(XZ^2)$ for $|F_1|^2$. Both require total absolute mass at most one.
 
-[DivisorLabels.lean](Lean/DivisorLabels.lean) counts choices of multiplicities on the original prime support separately from submultisets of the prescribed factors. [LabelGrowth.lean](Lean/LabelGrowth.lean) gives $J_1=4J+80n$ for the pair of gcd labels. The proof allows this larger fixed exponent by choosing $B$ afterwards. The actual analytic step of producing a center satisfying (30) is still open.
+[DivisorLabels.lean](Lean/DivisorLabels.lean) counts choices of multiplicities on the original prime support separately from submultisets of the prescribed factors. [LabelGrowth.lean](Lean/LabelGrowth.lean) gives $J_1=4J+80n$ for the pair of gcd labels. The proof allows this larger fixed exponent by choosing $B$ afterwards. [FreeInverse.lean](Lean/FreeInverse.lean) supplies the center satisfying (30) from the free-position laws.
 
 ### One finite ring for all selected denominators
 
@@ -123,9 +124,9 @@ This avoids changing the free-position weights in the numerator. The theorem req
 
 ## Remaining work in proof order
 
-1. **Cancellation and laws, §§4–5.** [The prime-power guide](PrimePowers.md) covers the complete local sums for residual exponent at least two. Prove the finite-field estimate for exponent one, the differencing and good-shift bounds, and the passage back to boxes. Build a common family of weighted, separated factors with all the deletion, concentration, smoothness, atom and transform bounds of Proposition 5.1.
-2. **Large frequencies, §6.** Construct the pointwise approximation (30) from the bilinear estimate (29), with constants uniform over the allowed factors. Verify the atom and size bounds for the same data. The local square bounds, grouping and outside integral then follow as above.
+1. **Cancellation and laws, §§4–5.** [The prime-power guide](PrimePowers.md) covers the complete local sums for residual exponent at least two. Prove the finite-field case, differencing, good shifts and passage to boxes. Construct the unassigned [candidates](Lean/CandidatePrimes.lean) by sieving and deleting forbidden primes, large primes and large $\Omega$. Prove the uncolored estimates and mass error. Specialize [the Lipschitz transfer](Lean/LipschitzTransfer.lean) to the smooth logarithmic tests in (24)–(25).
+2. **Use the same laws throughout.** In [Factors.Inputs](Lean/FactorCount.lean), use the laws from [Assignment.prepare](Lean/PrepareLaws.lean) for the `factors` field and supply the `moments` field for those very laws. The outside estimate in §6 is already proved on this family.
 3. **Continuous analysis, §§7–8.** Prove the arithmetic Gram row estimate and instantiate the window argument. Establish the local oscillatory estimates at every place. Use the weak limit of the laws for the convergence at fixed offset, and Fourier inversion with the chosen Haar measure for the actual surface functional.
 4. **Arithmetic realization, §§2–3 and 9.** Supply the continuum lower bound, cell transport, row tests and the admissible triples and samples with the required heights. Connect the resulting grid to [the localization criterion](Lean/LocalizationCriterion.lean) and [the rational restriction](../common-prime-cutoff/Lean/CommonPrimes.lean). See the [application guide](README.md) for the separate statements in §§10–12.
 
-For work on §6, start at [Lifts.Approx](Lean/LargeApproximation.lean) and the project’s [slope argument](../../localized-polylogarithms/Lean/SlopeLocal.lean). The existing result uses a different tile scale and a particular law. Isolate its finite estimate with the product atom bound and the two block lengths as variables. A first target over the rationals would test both the large-value threshold and the allowed conductor scale for Common Prime Cutoff.
+The next arithmetic input can be stated before any random assignment. Supply one uncolored weighted set satisfying [Candidates](Lean/CandidatePrimes.lean) with total mass $1+O(L^{-3/10})$, the box lower bound and the estimates (24)–(25) for its weights. [The assignment proof](Assignment.md) explains the uniform passage to the separate laws.

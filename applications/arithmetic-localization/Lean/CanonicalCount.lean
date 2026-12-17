@@ -33,7 +33,8 @@ def Blocks (μ : Measure Ω) (J n : ℕ) (K B C X : ℝ) (p : Trial F) :=
       Nonempty (BlockBounds μ x (InRange X K (rangeBound J n B)) (log X) (envelope C b))
 
 structure Inputs (μ : Measure Ω) (l : Filter ι) (X : ι → ℝ) (d : ι → MainData.Coeff F)
-    (p : ι → Trial F) (g : ι → Space F → ℂ) where
+    (p : ι → Trial F) (g : ι → Space F → ℂ)
+    (geometry : ℝ → ℝ → Arcs F → Prop := fun K X a => X^(6*K+4) ≤ a.Y) where
   J : ℕ
   n : ℕ
   Δ : ℝ
@@ -49,7 +50,7 @@ structure Inputs (μ : Measure Ω) (l : Filter ι) (X : ι → ℝ) (d : ι → 
   arithmetic : ∀ᶠ i in l, Allowed F J n (X i) (d i) (p i).e ∧
     support F (p i).e ⊆ primesUpTo F (X i) ∧ size (p i).e ≤ (X i)^(3*K)
   shape : ∀ᶠ i in l, (p i).a = full (p i).e ((log (X i))^B) (p i).a.Y ∧
-    (X i)^(6*K+4) ≤ (p i).a.Y
+    geometry K (X i) (p i).a
   grouped : ∀ᶠ i in l, (p i).Grouped (X i) Δ groups B
   blocks : ∀ᶠ i in l, Blocks μ J n K B C (X i) (p i)
   measurable : ∀ᶠ i in l, AEStronglyMeasurable (g i) volume
@@ -58,7 +59,11 @@ structure Inputs (μ : Measure Ω) (l : Filter ι) (X : ι → ℝ) (d : ι → 
 
 variable {μ : Measure Ω}
 
-def estimates (h : Inputs μ l X d p g) : Estimates l X d p g where
+/-- The center calculation only uses regularity. Its proof can use
+trace separation or the older integer-annihilator estimate. -/
+def estimatesOfRegular {geometry : ℝ → ℝ → Arcs F → Prop}
+    (h : Inputs μ l X d p g geometry) (hr : ∀ᶠ i in l, (p i).a.Regular) :
+    Estimates l X d p g where
   J := h.J
   n := h.n
   Δ := h.Δ
@@ -71,11 +76,7 @@ def estimates (h : Inputs μ l X d p g) : Estimates l X d p g where
   budget := h.budget
   height_pos := fun b => zero_lt_one.trans_le (ArcHeight.volume_one F b)
   allowed := h.arithmetic.mono fun _ ha => ha.1
-  regular := by
-    filter_upwards [h.arithmetic, h.shape, h.scale.eventually (eventual F h.pos.le h.K)]
-      with i ha hs he
-    rw [hs.1]
-    exact he _ _ ha.2.2 hs.2
+  regular := hr
   grouped := h.grouped
   moments := by
     filter_upwards [h.arithmetic, h.shape, h.blocks, h.scale.eventually
@@ -104,11 +105,19 @@ def estimates (h : Inputs μ l X d p g) : Estimates l X d p g where
   decay := h.decay
   compact_limit := h.convergence
 
+def estimates (h : Inputs μ l X d p g) : Estimates l X d p g :=
+  estimatesOfRegular h (by
+    filter_upwards [h.arithmetic, h.shape, h.scale.eventually (eventual F h.pos.le h.K)]
+      with i ha hs he
+    rw [hs.1]
+    exact he _ _ ha.2.2 hs.2)
+
 theorem uniform (h : Inputs μ (comap X atTop) X d p g) {ε : ℝ} (he : 0 < ε) :
     ∀ᶠ x in atTop, ∀ i, X i = x →
       ‖(p i).count - MainData.series (d i) * ∫ b, g i b‖ < ε :=
   uniform_count (estimates h) he
 
 end ArithmeticLocalization.Frequency.Canonical
+#print axioms ArithmeticLocalization.Frequency.Canonical.estimatesOfRegular
 #print axioms ArithmeticLocalization.Frequency.Canonical.estimates
 #print axioms ArithmeticLocalization.Frequency.Canonical.uniform
