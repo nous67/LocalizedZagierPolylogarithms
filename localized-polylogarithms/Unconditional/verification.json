@@ -1,0 +1,662 @@
+{
+  "Project": {
+    "compiler": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+    "upstream": "94925049187a7c7239cc0af433aed4c841639914",
+    "mathlib": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+    "modules": {
+      "BaseChange": {
+        "sha256": "de599b26b8ec9096ad1057b61b9b77b29892b9756a15d54a65bd51d8dd6dc6d7",
+        "audit": {
+          "BBDR.BaseChange.reg_injective": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "BBDR.BaseChange.periods": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "BBDR.BaseChange.preserves": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "ScalarDescent": {
+        "sha256": "1280499770d1a0be7826e0fd2b28cbe5e96553ae148e629781554f48f8ce0d2f",
+        "audit": {
+          "BBDR.ScalarDescent.coordinates": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "UpperRank": {
+        "sha256": "4b3817f56ab2a6c0d586dd9fd896b5b8b0b2a4711bb09ddee539ccfb3fded5b0",
+        "audit": {
+          "BBDR.UpperRank.through_weight": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "BBDR.UpperRank.exact_rank": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "PeriodDescent": {
+        "sha256": "cd735ca354126f2e5b38f3c2fa3630d3ef083c42edd4ef568e078775af8d992b",
+        "audit": {
+          "BBDR.PeriodDescent.descend": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "BBDR.PeriodDescent.of_imaginary": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "ImaginaryReduction": {
+        "sha256": "a800690ecfaf9ce0911b524d103cc1bad164b4a7b61e035d969a7991768341a2",
+        "audit": {
+          "BBDR.PeriodDescent.rational_of_below": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "BBDR.PeriodDescent.nonvanishing": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "BBDR.PeriodDescent.ratio": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "BBDR.PeriodDescent.equivalence": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    }
+  },
+  "OpenAI": {
+    "compiler": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "upstream": "d8a83e95f2784780115951f4e26343f0de305676",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "modules": {
+      "Descent": {
+        "sha256": "bf4155a23b09cca00bb551ff56b5cf7634c284b41587146dc1f1f6676e8c380c",
+        "audit": {
+          "ZagierRank.degree_bound": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "ProjectDefs": {
+        "sha256": "b304b50f0e6ae89dbb2fc44b00616b4fd4160afee8443c2405ff8ae7f7d157b5",
+        "audit": {
+          "ZagierIntegral.δ_symbol": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "TCPreBloch": {
+        "sha256": "25218cd66eb18d8a84c4b087229585c6ee7fde0bb265e51ea815e7470d3ffa37",
+        "audit": {
+          "TauCeti.preBlochSymbol_fiveTerm": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "CycleSpace": {
+        "sha256": "7a0ea1d3e7413d1c6c2a49667ab16fe927b2a4d1e8b7b68f059f2f0f391bf6e0",
+        "audit": {
+          "ZagierSymbols.contains": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierSymbols.toCover": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "Rank": {
+        "sha256": "2176aeef810eb5f9e4848441f89101a0649ec2fce12f4c4034f0d7929b67a0be",
+        "audit": {
+          "ZagierRank.any_field": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierRank.even_vanish": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierRank.upper": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierRank.upper_real": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierRank.degree_three_quotient": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "ModelCover": {
+        "sha256": "2c44b3e347b76f17f9e2b826d280df401a0667462474ed6b1c7543792d50b36e",
+        "audit": {
+          "ZagierRank.project_upper": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierRank.comparison_suffices": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "SymbolRank": {
+        "sha256": "ae73435954f2f20128cf1dacc9b8ca8bb1d72fee1fe19a2f58ec028ef4036315",
+        "audit": {
+          "ZagierRank.symbol_upper": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierRank.symbol_cover": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "Stabilization": {
+        "sha256": "021f35064843441a8312453d22ff922fa59a274871f6d5825233209b236e9bb4",
+        "audit": {
+          "ZagierRank.comparison_of_kernel": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierRank.rank_of_kernel": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    }
+  },
+  "Tau": {
+    "compiler": "Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "upstream": "3950d3e65adecfd7c8ff05aa7e8f406370c30566",
+    "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+    "modules": {
+      "CharacterValues": {
+        "sha256": "87dc203fc4a1344a0c814d00f05416102f18d35ff0743c02a1b42f8b60fb4bc2",
+        "audit": {
+          "ZagierBridge.character_rational": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "Normalization": {
+        "sha256": "a1a22c63c54e58688897640cc2fd56d8e2652ee62f0d8e4af2fc0da23c79d5ff",
+        "audit": {
+          "ZagierBridge.volume_iff_aux": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "ProjectDefs": {
+        "sha256": "b304b50f0e6ae89dbb2fc44b00616b4fd4160afee8443c2405ff8ae7f7d157b5",
+        "audit": {
+          "ZagierIntegral.δ_symbol": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "TCPreBloch": {
+        "sha256": "ec750c23012d00dc5e87c6d6c425e18ba85f242c69263d97263351f536e130c4",
+        "audit": {}
+      },
+      "Tetrahedron": {
+        "sha256": "f8a8a98de6cba2f0c14cdf7cbfb752b3389e7e1ed44e2bb31649e7be5aca3c6a",
+        "audit": {
+          "ZagierBridge.Bar.swap23": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bar.invariant": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "BarCocycle": {
+        "sha256": "bdce90d6d96aa3ed7183457697bcc491351455b5bc27506c4db1bd595787474a",
+        "audit": {
+          "ZagierBridge.Bar.five": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bar.cocycle": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "CycleSpace": {
+        "sha256": "7a0ea1d3e7413d1c6c2a49667ab16fe927b2a4d1e8b7b68f059f2f0f391bf6e0",
+        "audit": {
+          "ZagierSymbols.contains": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierSymbols.toCover": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "EisensteinValues": {
+        "sha256": "aab8b63eb3dfcfcb6c858cfeb61f2e3081e4e001fd5a1300c670352d2e57d6e4",
+        "audit": {
+          "ZagierBridge.Eisenstein.special_value": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "Leading": {
+        "sha256": "f66788f4a060e832ade8b2bf91fecb2ef666e1a6f682c5b60fd670329fca630e",
+        "audit": {
+          "ZagierBridge.volume_iff": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.rank_zero_iff": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "BarHomology": {
+        "sha256": "093cbc59e98afe5ed1411c11f69c0c76d122d57a15362af146e5d4af082a5fb9",
+        "audit": {
+          "ZagierBridge.Bar.zero_boundary": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bar.fromHomology": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bar.on_cycles": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "RealQuadratic": {
+        "sha256": "1aa17e18c8437ce3bacacb9993b0c057b1a9ec91a2b203af09cfbf5f5946b92b",
+        "audit": {
+          "ZagierBridge.quadratic_rational": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.quadratic_even_volume": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.real_quadratic_even": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "BarIndependence": {
+        "sha256": "7f7e19bf09840a12600006b5b11584215b0d6d9eb85f969141826bf3042f9051",
+        "audit": {
+          "ZagierBridge.Bar.coboundary": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bar.independent": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "Eisenstein": {
+        "sha256": "befa21ffa06f5ba7a33fd49f3ab9124457fb1e5f5d9f4b50afdaf8cc20387c9f",
+        "audit": {
+          "ZagierBridge.Eisenstein.six_cycle": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Eisenstein.all_weights": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "RelativeVolume": {
+        "sha256": "79f866f28fbe01d8931853d00244b0f632749685d69948f5e4aa7baf3d39210b",
+        "audit": {
+          "ZagierBridge.volume_transfer": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.imaginary_odd_transfer": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "WindowCore": {
+        "sha256": "bd6574386e8a08673fd4b7bd5d2abc4e222607fc1d5e15d8ab395be5ab68a9a8",
+        "audit": {
+          "GoncharovArch.vanish": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "BlochRealization": {
+        "sha256": "5a16d69f7e9af7155dca54f88698eacff1fc704f5195e9e336df0dedf258c433",
+        "audit": {
+          "ZagierBridge.Bloch.realization": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bloch.class_mem": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bloch.same_column": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "ImaginaryQuadratic": {
+        "sha256": "7c2a12d89286935dd858018683b3758ea410f3d329bd36274a7aad385183adc9",
+        "audit": {
+          "ZagierBridge.rational_odd_volume": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.imaginary_quadratic_odd": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "PositiveCore": {
+        "sha256": "0935620084c3924ac4fcd68cf3cf9cfa985bab27a8fd372c188683018f2dff58",
+        "audit": {
+          "GoncharovDilogr.FiveRelation.same_mul": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "GoncharovDilogr.positive_aux": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "Window": {
+        "sha256": "17ac4a6ec54fd598e184b2aa9a4e7998c5cb62a68695c5c1311a2e936929b166",
+        "audit": {
+          "ZagierBridge.Bloch.window_top": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bloch.local_cycle": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "IntegralSigns": {
+        "sha256": "9e6fa88c0c11bce5c5e4420383ec83b32cdc96cbf78c532eb3eddc12105fb40e",
+        "audit": {
+          "ZagierBridge.Signs.twice_positive": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "LocalizedTwo": {
+        "sha256": "d0f3250c465d9b50519ee6020e654909204080c6f1d9a5040c93f88a62e140f9",
+        "audit": {
+          "ZagierBridge.Bloch.localize": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bloch.localized_eisenstein": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "Fourfold": {
+        "sha256": "6465e048b9273e3b5883504034c652fad4a6f7aacb2aafc5a587ccaa325a4d9d",
+        "audit": {
+          "ZagierBridge.Signs.four_symbol": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Signs.four_class": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "ProjectComparison": {
+        "sha256": "700f5a1fce1cd867b3768310d63eb4ae51e3b919aa8be5fc836f0577a40d8ef7",
+        "audit": {
+          "ZagierBridge.Compare.closed": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Compare.global_two": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Compare.boundary": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Compare.window_column": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Compare.global_column": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "Results": {
+        "sha256": "6a0be6d42647fe22f5105a184e06b204853a3853aaaf4ae0cad5d097f35cfe99",
+        "audit": {
+          "ZagierBridge.Results.eisenstein": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Results.imaginary_odd": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Results.real_even": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Results.window_two": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Results.eisenstein_local": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "BlochVolume": {
+        "sha256": "cea0786a6405b3b0167c72827340bbcf0d5673bd43625dd3a0542c743ce7e7d3",
+        "audit": {
+          "ZagierBridge.Bloch.regulator_symbol": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bloch.four_columns": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bloch.global_iff_local": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bloch.leading_iff_local": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "SymbolPeriods": {
+        "sha256": "501e369062a8a88a556d02292536aefeb679167a9a1c6839741afc6e5c0412a5",
+        "audit": {
+          "ZagierBridge.Bloch.compatible": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bloch.space_eq": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bloch.below_one": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "BarQuotient": {
+        "sha256": "87dc3a7df220b87fa98ee31dcf49b36c82181335733fea6f10464c27d93fb1de",
+        "audit": {
+          "ZagierBridge.Bar.fixed_line": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bar.reducedMap": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bar.real_cycle": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "ZagierBridge.Bar.rank_of_homology": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      }
+    }
+  }
+}
